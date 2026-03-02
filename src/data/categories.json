@@ -1,0 +1,60 @@
+[
+  {
+    "id": "ai-creative",
+    "name": "AI创作工具类",
+    "icon": "ai",
+    "children": [
+      { "id": "ai-writing", "name": "AI写作工具" },
+      { "id": "ai-music", "name": "AI音乐工具" },
+      { "id": "ai-image", "name": "AI图像工具" },
+      { "id": "ai-efficiency", "name": "AI效率增强工具" }
+    ],
+    "description": "提供多款AI驱动的创作工具，涵盖写作、音乐、图像等多个方向，助力创作者释放无限潜能。"
+  },
+  {
+    "id": "creator-tools",
+    "name": "创作者工具类",
+    "icon": "edit",
+    "children": [
+      { "id": "text-edit", "name": "文本编辑工具" },
+      { "id": "audio-tools", "name": "音频处理工具" },
+      { "id": "video-tools", "name": "视频辅助工具" },
+      { "id": "creation-mgmt", "name": "创作管理工具" }
+    ],
+    "description": "专业的创作者辅助软件，为内容生产提供高效的编辑、处理与管理工具。"
+  },
+  {
+    "id": "productivity",
+    "name": "效率与生产力工具",
+    "icon": "productivity",
+    "children": [
+      { "id": "input-method", "name": "输入法" },
+      { "id": "desktop-tools", "name": "桌面效率工具" },
+      { "id": "file-mgmt", "name": "文件管理工具" },
+      { "id": "automation", "name": "自动化工具" }
+    ],
+    "description": "提升日常办公与创作效率的实用工具，让工作更流畅、更高效。"
+  },
+  {
+    "id": "entertainment",
+    "name": "娱乐与互动类",
+    "icon": "game",
+    "children": [
+      { "id": "game-assist", "name": "游戏辅助工具" },
+      { "id": "light-apps", "name": "轻量互动应用" },
+      { "id": "creative-play", "name": "创意玩法软件" }
+    ],
+    "description": "轻量有趣的娱乐与互动应用，丰富您的数字生活。"
+  },
+  {
+    "id": "open-source",
+    "name": "开源实验产品区",
+    "icon": "code",
+    "children": [
+      { "id": "open-tools", "name": "开源工具合集" },
+      { "id": "tech-experiment", "name": "技术实验性产品" },
+      { "id": "beta", "name": "Beta测试产品" }
+    ],
+    "description": "开源工具与技术实验产品的展示区，欢迎参与测试与贡献。"
+  }
+]

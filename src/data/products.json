@@ -1,0 +1,42 @@
+[
+  {
+    "id": "writing-hub",
+    "name": "优雅草·写作中枢",
+    "description": "AI小说优化、开篇6000字诊断、AI成分检测、封面简介检测、原创保护",
+    "category": "ai-writing",
+    "categoryName": "AI创作工具类",
+    "subCategory": "AI写作工具",
+    "tags": ["AI小说优化", "开篇6000字诊断", "AI成分检测", "封面简介检测", "原创保护"],
+    "platforms": ["Windows", "Web应用"],
+    "link": "https://xiezuo.youyacao.com",
+    "featured": true,
+    "logo": "/logos/writing-hub.svg"
+  },
+  {
+    "id": "supernatural-music",
+    "name": "优雅草·超自然AI音乐平台",
+    "description": "AI音乐检测、AI音乐优化、音频工程分析、合规辅助、音频结构检测",
+    "category": "ai-music",
+    "categoryName": "AI创作工具类",
+    "subCategory": "AI音乐工具",
+    "tags": ["AI音乐检测", "AI音乐优化", "音频工程分析", "合规辅助", "音频结构检测"],
+    "platforms": ["Windows", "Web应用"],
+    "link": "https://music.youyacao.com",
+    "featured": true,
+    "logo": "/logos/music.svg"
+  },
+  {
+    "id": "yeditor",
+    "name": "yeditor 轻量 HTML 编辑器 SDK",
+    "description": "优雅草科技推出的轻量级 HTML 富文本编辑器 SDK，便于集成到各类 Web 与创作应用中。",
+    "category": "text-edit",
+    "categoryName": "创作者工具类",
+    "subCategory": "文本编辑工具",
+    "tags": ["HTML 编辑器", "富文本", "SDK", "轻量", "Web 集成"],
+    "platforms": ["Web应用"],
+    "link": "https://yeditor.youyacao.com",
+    "featured": true,
+    "logo": "/logos/yeditor.svg",
+    "releaseDate": "2025-02-26"
+  }
+]

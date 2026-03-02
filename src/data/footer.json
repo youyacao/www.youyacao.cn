@@ -1,0 +1,32 @@
+{
+  "aboutUs": {
+    "title": "关于我们",
+    "links": [
+      { "label": "公司介绍", "href": "/about" },
+      { "label": "平台说明", "href": "/about#platform" },
+      { "label": "安全说明", "href": "/about#safety" },
+      { "label": "加入我们", "href": "/about#join" }
+    ]
+  },
+  "products": {
+    "title": "旗下软件",
+    "links": [
+      { "label": "优雅草·写作中枢", "href": "https://xiezuo.youyacao.com" },
+      { "label": "优雅草·超自然AI音乐平台", "href": "https://music.youyacao.com" },
+      { "label": "yeditor 轻量 HTML 编辑器 SDK", "href": "https://yeditor.youyacao.com" }
+    ]
+  },
+  "contact": {
+    "title": "联系我们",
+    "customerService": "在线客服：联系客服",
+    "businessCooperation": "商务合作：422108995@qq.com",
+    "userGroup": "官方用户交流群：929353806"
+  },
+  "copyright": "优雅草科技 版权所有",
+  "icp": "",
+  "legalLinks": [
+    { "label": "注册协议", "href": "#" },
+    { "label": "隐私政策", "href": "#" },
+    { "label": "站点地图", "href": "/sitemap" }
+  ]
+}
