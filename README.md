@@ -310,21 +310,25 @@ ADMIN_PASSWORD=你的强密码
 ### 五、使用 PM2 管理进程
 
 1. 宝塔 **软件商店** → 搜索 **PM2 管理器**，安装。
-2. 打开 PM2 管理器 → **添加项目**：
-   - **启动文件**：`npm`
+2. 打开 PM2 管理器 → **添加项目**（注意：启动文件必须填项目内真实存在的可执行文件路径，不能填 `npm`）：
+   - **启动文件**：`node_modules/.bin/next`（或完整路径 `/www/wwwroot/www.youyacao.cn/node_modules/.bin/next`）
    - **运行目录**：`/www/wwwroot/www.youyacao.cn`
    - **项目名称**：`youyacao-web`
    - **运行参数**：`start`
    - **环境变量**：`NODE_ENV=production`、`PORT=8080`（或自定义端口）
 
-或通过 SSH/终端：
+若出现提示「【node v22.22.0】中未安装【pnpm】,已为您切换到npm创建」：表示当前 Node 环境下未安装 pnpm，PM2 管理器已自动改用 npm 创建项目。**可直接确认**，不影响部署；本项目使用 npm 即可。npm 与 pnpm 的区别见下方说明。
+
+或通过 SSH/终端添加（无需在面板填启动文件）：
 
 ```bash
 cd /www/wwwroot/www.youyacao.cn
-pm2 start npm --name youyacao-web -- start
+NODE_ENV=production PORT=8080 pm2 start node_modules/.bin/next --name youyacao-web -- start
 pm2 save
 pm2 startup
 ```
+
+**npm 与 pnpm 简要区别**：npm 是 Node.js 自带的包管理器，随 Node 安装；pnpm 是第三方包管理器，需单独安装（如 `npm install -g pnpm`）。两者都能安装依赖、运行脚本，本项目用 npm 或 pnpm 均可。宝塔 PM2 在未检测到 pnpm 时会自动用 npm，行为一致。
 
 ### 六、配置 Nginx 反向代理
 
@@ -361,6 +365,8 @@ location / {
 - **端口**：本程序 `npm start` 默认使用 **8080**，PM2 与 Nginx 中 `proxy_pass` 需与此一致。
 - **目录权限**：确保 `src/data/footer.json` 及所在目录对运行用户有写权限（宝塔默认 `www` 用户）。
 - **更新**：拉取新代码后执行 `npm install`、`npm run build`，再在 PM2 管理器中 **重启** `youyacao-web`。
+
+**关于「未安装 pnpm，已切换到 npm」**：宝塔 PM2 会优先检测 pnpm；若当前 Node 版本下未安装 pnpm，会提示并改用 npm 创建项目。npm 随 Node 自带，pnpm 需单独安装；两者对本项目的安装与运行效果相同，选其一即可，无需再装 pnpm。
 
 ---
 
