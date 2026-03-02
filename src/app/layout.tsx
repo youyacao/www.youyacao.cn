@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN" className={notoSans.variable}>
-      <body className="font-sans min-h-screen flex flex-col">
+      <body className="font-sans min-h-screen flex flex-col bg-tech-black text-gray-100">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

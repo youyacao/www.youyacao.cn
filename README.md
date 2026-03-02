@@ -109,6 +109,45 @@ ADMIN_PASSWORD=你的密码
 - **Node.js**：v18.x 或 v20.x（建议用 nvm 或官方二进制安装）。  
 - **运行用户**：建议使用非 root 用户运行应用，并保证对项目目录及 `src/data` 有读写权限。
 
+---
+
+### 手动启动本项目的完整流程（逐步说明）
+
+下面按顺序说明在服务端**从零到能访问**的每一步在做什么，便于排查问题或不用 PM2 时手动跑通。
+
+| 步骤 | 命令或操作 | 说明 |
+|------|------------|------|
+| 1 | `cd /www/wwwroot/www.youyacao.cn` | 进入项目根目录（路径按你服务器实际修改）。所有后续命令都在此目录下执行。 |
+| 2 | `git clone https://gitee.com/youyacao/www.youyacao.cn.git .` | 克隆仓库到当前目录（若已有代码可跳过）。最后的 `.` 表示克隆到当前目录而非新建子目录。 |
+| 3 | `npm install` | 根据 `package.json` 安装依赖到 `node_modules`。必须执行成功，否则没有 `next` 可执行文件。 |
+| 4 | `npm run build` | 执行 Next.js 生产构建，生成 `.next` 目录（服务端渲染与静态资源）。**未执行此步则 `next start` 会立刻退出。** |
+| 5 | （可选）在项目根目录创建 `.env.local`，写入 `ADMIN_USERNAME=admin`、`ADMIN_PASSWORD=你的密码` | 配置后台管理员账号；不配置则使用默认账号密码。 |
+| 6 | `NODE_ENV=production PORT=8080 node node_modules/.bin/next start` | 以生产模式启动 Next，监听本机 8080 端口。进程需常驻；关掉终端或 Ctrl+C 会停止服务。 |
+| 7 | 在 Nginx 中为该站点配置反向代理，目标 `http://127.0.0.1:8080` | 让外网通过 80/443 访问时，请求被转发到本机 8080，由 Next 进程响应，而不是 Nginx 直接读网站根目录里的文件。 |
+
+**手动启动单条命令示例（在项目根目录执行）：**
+
+```bash
+cd /www/wwwroot/www.youyacao.cn
+NODE_ENV=production PORT=8080 node node_modules/.bin/next start
+```
+
+终端出现 `✓ Ready in xxx ms` 且无报错，表示 Next 已在本地 8080 端口监听。此时：
+
+- **仅在本机**可访问：`curl http://localhost:8080` 或浏览器访问 `http://服务器内网IP:8080`。
+- **外网用域名访问**：必须在该域名的 Nginx 配置里添加反向代理到 `http://127.0.0.1:8080`，否则浏览器访问域名时仍是 Nginx 直接读网站根目录（例如返回根目录下的 `index.html`），不会走到 Next。
+
+---
+
+### 为什么访问到的是根目录的 index.html？真正处理请求的是谁？
+
+- **现象**：在宝塔里把站点根目录设为 `/www/wwwroot/www.youyacao.cn` 后，用域名访问，打开的是该目录下的 **index.html**。
+- **原因**：未配置反向代理时，Nginx 会把该站点当作**静态网站**：收到请求后直接在根目录里找文件（如 index.html）并返回，**请求没有转发到 Next（8080）**。
+- **正确方式**：本应用是 **Next.js 服务端应用**，应由 **Next 进程**根据 `.next/` 中的构建结果在内存中渲染页面，没有“一个固定的首页 html 文件”。因此需要在 Nginx 中为该站点配置 **反向代理**，将 `location /` 的请求转发到 `http://127.0.0.1:8080`。配置成功后，访问域名时由 Nginx 转发到 Next，返回的才是本项目首页。
+- **总结**：运行目录应填**项目根目录**（如 `/www/wwwroot/www.youyacao.cn`），不能填 `.next`；真正“处理访问”的是 **Next 进程（监听 8080）**，Nginx 只做转发，不直接读项目里的某个 html。
+
+---
+
 ### 步骤一：上传代码并安装依赖
 
 ```bash
@@ -121,13 +160,15 @@ npm ci
 # npm install
 ```
 
+**说明**：`npm ci` 根据 `package-lock.json` 安装依赖，保证环境一致；执行后项目下会出现 `node_modules` 和可执行文件 `node_modules/.bin/next`。
+
 ### 步骤二：生产构建
 
 ```bash
 npm run build
 ```
 
-构建成功后会在项目根目录生成 `.next` 目录，为 Next.js 生产产物。
+**说明**：执行 Next.js 生产构建，在项目根目录生成 `.next` 目录（包含服务端与前端构建产物）。未执行此步就运行 `next start` 会报错或立即退出。
 
 ### 步骤三：配置环境变量
 
@@ -139,19 +180,21 @@ ADMIN_USERNAME=admin
 ADMIN_PASSWORD=你的强密码
 ```
 
-使用 PM2 时，也可在 `ecosystem.config.js` 的 `env` 中直接写 `ADMIN_USERNAME`、`ADMIN_PASSWORD`，避免把密码放在文件中。
+**说明**：应用启动时会读取该文件；使用 PM2 时也可在 `ecosystem.config.js` 的 `env` 中直接写 `ADMIN_USERNAME`、`ADMIN_PASSWORD`。
 
 ### 步骤四：运行方式
 
 #### 方式 A：直接运行（适合临时或简单部署）
 
 ```bash
-# 前台运行（关闭终端会停止服务）
+# 前台运行（关闭终端会停止服务）；本项目 npm start 默认端口 8080
 npm start
 
-# 默认监听 3000 端口，可指定端口
-PORT=3001 npm start
+# 指定端口（若 8080 被占用）
+PORT=8081 npm start
 ```
+
+**说明**：进程在前台运行，关掉终端或 Ctrl+C 即停止；仅本机或同机 Nginx 反代后可被外网访问。
 
 #### 方式 B：使用 PM2（推荐，便于守护进程与重启）
 
@@ -159,13 +202,13 @@ PORT=3001 npm start
 # 安装 PM2（若未安装）
 npm install -g pm2
 
-# 在项目根目录下启动
-pm2 start npm --name "youyacao-web" -- start
-
-# 指定端口（通过环境变量）
-pm2 start npm --name "youyacao-web" -- start -- -p 3000
-# 或使用 ecosystem 配置（见下方）
+# 在项目根目录下启动（启动文件用 next 可执行文件，见上方「手动启动」）
+NODE_ENV=production PORT=8080 pm2 start node_modules/.bin/next --name "youyacao-web" -- start
+pm2 save
+pm2 startup
 ```
+
+**说明**：`node_modules/.bin/next` 为项目内 Next 可执行文件；`-- start` 为传入参数；`PORT=8080` 需与 Nginx 中 `proxy_pass` 端口一致。
 
 **PM2 配置文件示例**（`ecosystem.config.js`，放在项目根目录）：
 
@@ -175,11 +218,11 @@ module.exports = {
     {
       name: "youyacao-web",
       cwd: "/path/to/www.youyacao.cn",  // 改为实际路径
-      script: "npm",
+      script: "node_modules/.bin/next",
       args: "start",
       env: {
         NODE_ENV: "production",
-        PORT: 3000,
+        PORT: 8080,
       },
       instances: 1,
       autorestart: true,
@@ -214,14 +257,14 @@ User=www-data
 WorkingDirectory=/path/to/www.youyacao.cn
 ExecStart=/usr/bin/node node_modules/.bin/next start
 Environment=NODE_ENV=production
-Environment=PORT=3000
+Environment=PORT=8080
 Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-然后执行：
+**说明**：`WorkingDirectory` 必须为项目根目录；`PORT=8080` 与 Nginx 反代一致。然后执行：
 
 ```bash
 sudo systemctl daemon-reload
@@ -230,9 +273,11 @@ sudo systemctl start youyacao-web
 sudo systemctl status youyacao-web
 ```
 
-### 步骤五：Nginx 反向代理（可选）
+### 步骤五：Nginx 反向代理（必做，否则访问到的是根目录 index.html）
 
-若希望通过 80/443 对外提供访问，可用 Nginx 反向代理到 Node 端口（如 3000）：
+本应用由 Next 进程提供页面，**必须**用 Nginx 将域名请求转发到 Node 端口，否则 Nginx 会按静态站处理，直接返回网站根目录下的 index.html，而不是 Next 渲染的首页。
+
+若希望通过 80/443 用域名访问，在对应站点的 Nginx 配置中添加反向代理（端口与步骤四中 Node 监听一致，如 8080）：
 
 ```nginx
 server {
@@ -240,7 +285,7 @@ server {
     server_name www.youyacao.cn youyacao.cn;
 
     location / {
-        proxy_pass http://127.0.0.1:3000;
+        proxy_pass http://127.0.0.1:8080;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -253,7 +298,7 @@ server {
 }
 ```
 
-配置后重载 Nginx：`sudo nginx -t && sudo nginx -s reload`。若需 HTTPS，可使用 Let's Encrypt 等申请证书并配置 `listen 443 ssl`。
+**说明**：`proxy_pass http://127.0.0.1:8080` 表示把当前站点的请求转发到本机 8080 端口，由 Next 进程处理并返回页面。配置后执行 `sudo nginx -t && sudo nginx -s reload` 重载 Nginx。若需 HTTPS，可使用 Let's Encrypt 等申请证书并配置 `listen 443 ssl`。
 
 ### 服务端注意事项
 
@@ -330,7 +375,9 @@ pm2 startup
 
 **npm 与 pnpm 简要区别**：npm 是 Node.js 自带的包管理器，随 Node 安装；pnpm 是第三方包管理器，需单独安装（如 `npm install -g pnpm`）。两者都能安装依赖、运行脚本，本项目用 npm 或 pnpm 均可。宝塔 PM2 在未检测到 pnpm 时会自动用 npm，行为一致。
 
-### 六、配置 Nginx 反向代理
+### 六、配置 Nginx 反向代理（必做）
+
+若不配置反向代理，访问域名时 Nginx 会按**静态站点**处理：在网站根目录（如 `/www/wwwroot/www.youyacao.cn`）下查找文件并返回，因此你会看到该目录下的 **index.html**，而不是 Next 渲染的首页。本应用由 **Next 进程（监听 8080）** 提供页面，必须把请求转发到 8080。
 
 1. 宝塔 **网站** → 找到对应站点 → **设置** → **反向代理**。
 2. 添加反向代理：
@@ -354,7 +401,7 @@ location / {
 }
 ```
 
-保存后重载 Nginx。
+保存后重载 Nginx。配置完成后，访问域名时请求会转发到 Next，返回的才是本项目页面；运行目录应填**项目根目录**，不能填 `.next`。
 
 ### 七、配置 SSL（可选）
 
@@ -367,6 +414,42 @@ location / {
 - **更新**：拉取新代码后执行 `npm install`、`npm run build`，再在 PM2 管理器中 **重启** `youyacao-web`。
 
 **关于「未安装 pnpm，已切换到 npm」**：宝塔 PM2 会优先检测 pnpm；若当前 Node 版本下未安装 pnpm，会提示并改用 npm 创建项目。npm 随 Node 自带，pnpm 需单独安装；两者对本项目的安装与运行效果相同，选其一即可，无需再装 pnpm。
+
+### 九、PM2 进程反复重启（崩溃）的排查
+
+若 PM2 里进程状态为 **online** 但 **↺ 重启次数** 一直增加（如 107、200…），说明进程在反复崩溃后被 PM2 自动拉起，属于**启动失败、循环重启**，并非真正运行成功。
+
+**第一步：看崩溃原因**
+
+在服务器 SSH 或宝塔终端执行（进程名若为 `next` 或 `youyacao-web` 请替换）：
+
+```bash
+pm2 logs next --lines 50
+# 或
+pm2 logs youyacao-web --lines 50
+```
+
+重点看 **Error**、**EADDRINUSE**、**Cannot find module**、**no such file** 等报错。
+
+**第二步：按常见原因逐项检查**
+
+| 可能原因 | 处理办法 |
+|----------|----------|
+| **未构建** | 在项目目录执行 `npm run build`，确认存在 `.next` 目录后再用 PM2 启动。 |
+| **端口被占用** | 换端口：环境变量设 `PORT=8081`（或其它未占用端口），Nginx 反向代理也改为同一端口。 |
+| **运行目录错误** | PM2「运行目录」必须为项目根目录（如 `/www/wwwroot/www.youyacao.cn`），且该目录下要有 `node_modules` 和 `.next`。 |
+| **启动文件路径** | 启动文件填 `node_modules/.bin/next`，或填绝对路径如 `/www/wwwroot/www.youyacao.cn/node_modules/.bin/next`。 |
+
+**第三步：先手动跑一次确认**
+
+在项目目录执行：
+
+```bash
+cd /www/wwwroot/www.youyacao.cn
+NODE_ENV=production PORT=8080 node node_modules/.bin/next start
+```
+
+若终端里报错（如端口占用、找不到 .next），按报错修好后再用 PM2 启动；若手动运行正常，再在 PM2 中检查运行目录、启动文件、环境变量是否与上面一致。
 
 ---
 
@@ -417,6 +500,25 @@ ADMIN_PASSWORD=你的强密码
 ```
 
 > 注意：API 写入依赖 Node.js 文件系统，部署至 Vercel 等 serverless 平台时需接入数据库或外部存储。
+
+---
+
+## 服务端搭建流程（程序员简要版）
+
+面向有经验的开发者，仅列必要步骤与命令，细节见上文「服务端部署与运行」与「宝塔面板部署」。
+
+| 步骤 | 操作 |
+|------|------|
+| 1 | 服务器安装 Node.js 18+，进入站点目录（如 `/www/wwwroot/www.youyacao.cn`） |
+| 2 | `git clone <仓库地址> .` → `npm install` → `npm run build` |
+| 3 | 项目根目录新建 `.env.local`，配置 `ADMIN_USERNAME`、`ADMIN_PASSWORD`（生产务必改默认密码） |
+| 4 | 启动：`NODE_ENV=production PORT=8080 node node_modules/.bin/next start`，或用 PM2：`pm2 start node_modules/.bin/next --name youyacao-web -- start`，环境变量 `NODE_ENV=production`、`PORT=8080` |
+| 5 | Nginx 为该站点配置反向代理，`location /` → `proxy_pass http://127.0.0.1:8080`，重载 Nginx |
+| 6 | 防火墙放行 80/443；若仅通过 Nginx 访问，可不放行 8080 |
+
+**要点**：运行目录为项目根目录（含 `package.json`、`.next`），启动文件为 `node_modules/.bin/next` 且参数为 `start`；未配置反代时访问域名会落到根目录静态文件（如 index.html），需配反代才能访问 Next 应用。
+
+---
 
 ## 参与贡献
 

@@ -2,27 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 基础回退，确保 Tailwind 未加载时仍有可读样式 */
+/* 科技黑主题 - 基础回退 */
 html {
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
   min-height: 100vh;
-  color: #1f2937;
-  background-color: #fff;
+  color: #fafafa;
+  background-color: #0a0a0a;
   font-family: system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   :root {
-    --color-elegant-grass: #2d6a4f;
-    --color-elegant-mint: #40916c;
-    --color-elegant-forest: #1b4332;
+    --color-tech-black: #0a0a0a;
+    --color-accent: #22d3ee;
+    --color-accent-hover: #06b6d4;
   }
 
   body {
-    @apply text-gray-800 bg-white antialiased;
+    @apply bg-tech-black text-gray-100 antialiased;
   }
 
   html {
@@ -32,22 +32,22 @@ body {
 
 @layer components {
   .section-title {
-    @apply text-2xl md:text-3xl font-bold text-elegant-forest;
+    @apply text-2xl md:text-3xl font-bold text-white;
   }
 
   .btn-primary {
     @apply inline-flex items-center justify-center px-6 py-2.5 rounded-lg
-           bg-elegant-grass text-white font-medium
-           hover:bg-elegant-mint transition-colors duration-200;
+           bg-accent text-tech-black font-semibold
+           hover:bg-accent-hover transition-colors duration-200;
   }
 
   .btn-outline {
     @apply inline-flex items-center justify-center px-6 py-2.5 rounded-lg
-           border-2 border-elegant-grass text-elegant-grass font-medium
-           hover:bg-elegant-grass hover:text-white transition-all duration-200;
+           border-2 border-accent text-accent font-medium
+           hover:bg-accent hover:text-tech-black transition-all duration-200;
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5;
   }
 }

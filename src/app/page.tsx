@@ -9,21 +9,22 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-elegant-forest via-elegant-grass to-elegant-mint text-white overflow-hidden">
+      <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
+        <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
               优雅草软件大全
             </h1>
-            <p className="text-xl text-elegant-cream/90 mb-8 leading-relaxed">
+            <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
               优雅草科技官方C端软件聚合平台。本站收录优雅草科技自研原创软件产品，
               涵盖AI创作工具、效率工具、创作者工具等多个方向。
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/products" className="btn-primary bg-white text-elegant-grass hover:bg-elegant-cream">
+              <Link href="/products" className="btn-primary">
                 浏览全部产品
               </Link>
-              <Link href="/about" className="btn-outline border-white text-white hover:bg-white hover:text-elegant-grass">
+              <Link href="/about" className="btn-outline">
                 了解更多
               </Link>
             </div>
@@ -32,7 +33,7 @@ export default function HomePage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-tech-darker border-b border-tech-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="section-title text-center mb-12">我们的坚持</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -44,10 +45,10 @@ export default function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-white p-6 rounded-xl shadow-sm text-center card-hover"
+                className="bg-tech-card p-6 rounded-xl border border-tech-border text-center card-hover"
               >
-                <h3 className="font-semibold text-elegant-grass mb-2">{item.title}</h3>
-                <p className="text-gray-600 text-sm">{item.desc}</p>
+                <h3 className="font-semibold text-accent mb-2">{item.title}</h3>
+                <p className="text-tech-muted-light text-sm">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -61,7 +62,7 @@ export default function HomePage() {
             <h2 className="section-title">精选推荐</h2>
             <Link
               href="/products"
-              className="text-elegant-grass hover:text-elegant-mint font-medium"
+              className="text-accent hover:text-accent-hover font-medium"
             >
               查看全部 →
             </Link>
@@ -71,22 +72,22 @@ export default function HomePage() {
               <Link
                 key={product.id}
                 href={product.link || "#"}
-                className="group block bg-white rounded-2xl p-8 border border-gray-100 card-hover"
+                className="group block bg-tech-card rounded-2xl p-8 border border-tech-border card-hover"
               >
                 <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-elegant-grass to-elegant-mint flex items-center justify-center text-white text-2xl font-bold shrink-0">
+                  <div className="w-16 h-16 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent text-2xl font-bold shrink-0">
                     {product.name.charAt(0)}
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-elegant-forest group-hover:text-elegant-grass transition-colors mb-2">
+                    <h3 className="text-xl font-semibold text-white group-hover:text-accent transition-colors mb-2">
                       {product.name}
                     </h3>
-                    <p className="text-gray-600 mb-4">{product.description}</p>
+                    <p className="text-tech-muted-light mb-4">{product.description}</p>
                     <div className="flex flex-wrap gap-2">
                       {product.tags.slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="px-2 py-0.5 text-xs rounded-full bg-elegant-cream text-elegant-grass"
+                          className="px-2 py-0.5 text-xs rounded-full bg-accent-dim text-accent border border-accent/20"
                         >
                           {tag}
                         </span>
@@ -101,27 +102,27 @@ export default function HomePage() {
       </section>
 
       {/* Categories - 全面成熟解决方案 */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-tech-darker border-y border-tech-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="section-title text-center mb-4">全面 mature 解决方案</h2>
-          <p className="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
+          <h2 className="section-title text-center mb-4">全面成熟 解决方案</h2>
+          <p className="text-center text-tech-muted-light mb-16 max-w-2xl mx-auto">
             覆盖AI创作、效率办公、娱乐互动等多方向，为创作者与技术爱好者提供一站式软件生态
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((cat) => (
               <div
                 key={cat.id}
-                className="bg-white rounded-2xl p-6 border border-gray-100 card-hover"
+                className="bg-tech-card rounded-2xl p-6 border border-tech-border card-hover"
               >
-                <h3 className="text-lg font-semibold text-elegant-forest mb-2">
+                <h3 className="text-lg font-semibold text-white mb-2">
                   {cat.name}
                 </h3>
-                <p className="text-gray-600 text-sm mb-4">{cat.description}</p>
+                <p className="text-tech-muted-light text-sm mb-4">{cat.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {cat.children.map((child) => (
                     <span
                       key={child.id}
-                      className="px-2 py-1 text-xs rounded bg-elegant-cream text-elegant-grass"
+                      className="px-2 py-1 text-xs rounded bg-accent-dim text-accent border border-accent/20"
                     >
                       {child.name}
                     </span>
@@ -150,10 +151,10 @@ export default function HomePage() {
               { num: "1对1", label: "专属支持" },
             ].map((item) => (
               <div key={item.label}>
-                <div className="text-3xl md:text-4xl font-bold text-elegant-grass mb-2">
+                <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
                   {item.num}
                 </div>
-                <div className="text-gray-600">{item.label}</div>
+                <div className="text-tech-muted-light">{item.label}</div>
               </div>
             ))}
           </div>
@@ -161,9 +162,9 @@ export default function HomePage() {
       </section>
 
       {/* Slogan */}
-      <section className="py-16 bg-elegant-cream/50">
+      <section className="py-16 bg-tech-card border-t border-tech-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xl md:text-2xl text-elegant-forest font-medium leading-relaxed">
+          <p className="text-xl md:text-2xl text-gray-200 font-medium leading-relaxed">
             优雅草科技始终坚持「代码为生计，文乐养灵魂」的理念，
             构建属于创作者与技术爱好者的优质软件生态。
           </p>

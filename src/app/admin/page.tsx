@@ -161,46 +161,46 @@ export default function AdminPage() {
 
   if (!authChecked || (authenticated && loading)) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-gray-500">加载中...</p>
+      <div className="min-h-screen flex items-center justify-center bg-tech-black">
+        <p className="text-tech-muted-light">加载中...</p>
       </div>
     );
   }
 
   if (!authenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12">
-        <div className="w-full max-w-sm bg-white rounded-2xl shadow-sm p-8">
-          <h1 className="text-xl font-bold text-elegant-forest mb-2">后台登录</h1>
-          <p className="text-gray-500 text-sm mb-6">请使用管理员账号登录</p>
+      <div className="min-h-screen flex items-center justify-center bg-tech-black py-12">
+        <div className="w-full max-w-sm bg-tech-card rounded-2xl border border-tech-border p-8">
+          <h1 className="text-xl font-bold text-white mb-2">后台登录</h1>
+          <p className="text-tech-muted-light text-sm mb-6">请使用管理员账号登录</p>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-sm text-gray-600 mb-1">账号</label>
+              <label className="block text-sm text-tech-muted-light mb-1">账号</label>
               <input
                 type="text"
                 value={loginUsername}
                 onChange={(e) => setLoginUsername(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white placeholder-tech-muted"
                 placeholder="admin"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm text-gray-600 mb-1">密码</label>
+              <label className="block text-sm text-tech-muted-light mb-1">密码</label>
               <input
                 type="password"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                className="w-full px-3 py-2 border rounded-lg"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 required
               />
             </div>
             {loginError && (
-              <p className="text-sm text-red-600">{loginError}</p>
+              <p className="text-sm text-red-400">{loginError}</p>
             )}
             <button
               type="submit"
-              className="w-full py-2.5 rounded-lg bg-elegant-grass text-white hover:bg-elegant-mint"
+              className="w-full py-2.5 rounded-lg btn-primary"
             >
               登录
             </button>
@@ -212,27 +212,27 @@ export default function AdminPage() {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-red-500">加载失败</p>
+      <div className="min-h-screen flex items-center justify-center bg-tech-black">
+        <p className="text-red-400">加载失败</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-tech-black py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl shadow-sm p-8">
+        <div className="bg-tech-card rounded-2xl border border-tech-border p-8">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-2xl font-bold text-elegant-forest mb-2">
+              <h1 className="text-2xl font-bold text-white mb-2">
                 后台管理 - 底部文字内容
               </h1>
-              <p className="text-gray-500">编辑网站底部显示的文字内容</p>
+              <p className="text-tech-muted-light">编辑网站底部显示的文字内容</p>
             </div>
             <button
               type="button"
               onClick={handleLogout}
-              className="text-sm text-gray-500 hover:text-elegant-grass"
+              className="text-sm text-tech-muted-light hover:text-accent"
             >
               退出登录
             </button>
@@ -242,8 +242,8 @@ export default function AdminPage() {
             <div
               className={`mb-6 p-4 rounded-lg ${
                 message.type === "success"
-                  ? "bg-green-50 text-green-700"
-                  : "bg-red-50 text-red-700"
+                  ? "bg-accent-dim border border-accent/30 text-accent"
+                  : "bg-red-500/10 border border-red-500/30 text-red-400"
               }`}
             >
               {message.text}
@@ -252,7 +252,7 @@ export default function AdminPage() {
 
           {/* 关于我们 */}
           <section className="mb-8">
-            <h2 className="text-lg font-semibold text-elegant-grass mb-4">
+            <h2 className="text-lg font-semibold text-accent mb-4">
               关于我们
             </h2>
             <div className="space-y-3">
@@ -265,7 +265,7 @@ export default function AdminPage() {
                       updateLink("aboutUs", i, "label", e.target.value)
                     }
                     placeholder="链接文字"
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="flex-1 px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                   />
                   <input
                     type="text"
@@ -274,7 +274,7 @@ export default function AdminPage() {
                       updateLink("aboutUs", i, "href", e.target.value)
                     }
                     placeholder="链接地址"
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="flex-1 px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                   />
                   <button
                     onClick={() => removeLink("aboutUs", i)}
@@ -286,7 +286,7 @@ export default function AdminPage() {
               ))}
               <button
                 onClick={() => addLink("aboutUs")}
-                className="text-elegant-grass hover:text-elegant-mint text-sm"
+                className="text-accent hover:text-accent-hover text-sm"
               >
                 + 添加链接
               </button>
@@ -295,7 +295,7 @@ export default function AdminPage() {
 
           {/* 旗下软件 */}
           <section className="mb-8">
-            <h2 className="text-lg font-semibold text-elegant-grass mb-4">
+            <h2 className="text-lg font-semibold text-accent mb-4">
               旗下软件
             </h2>
             <div className="space-y-3">
@@ -308,7 +308,7 @@ export default function AdminPage() {
                       updateLink("products", i, "label", e.target.value)
                     }
                     placeholder="软件名称"
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="flex-1 px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                   />
                   <input
                     type="text"
@@ -317,7 +317,7 @@ export default function AdminPage() {
                       updateLink("products", i, "href", e.target.value)
                     }
                     placeholder="链接地址"
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="flex-1 px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                   />
                   <button
                     onClick={() => removeLink("products", i)}
@@ -329,7 +329,7 @@ export default function AdminPage() {
               ))}
               <button
                 onClick={() => addLink("products")}
-                className="text-elegant-grass hover:text-elegant-mint text-sm"
+                className="text-accent hover:text-accent-hover text-sm"
               >
                 + 添加链接
               </button>
@@ -338,12 +338,12 @@ export default function AdminPage() {
 
           {/* 联系我们 */}
           <section className="mb-8">
-            <h2 className="text-lg font-semibold text-elegant-grass mb-4">
+            <h2 className="text-lg font-semibold text-accent mb-4">
               联系我们
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-600 mb-1">
+                <label className="block text-sm text-tech-muted-light mb-1">
                   在线客服
                 </label>
                 <input
@@ -358,11 +358,11 @@ export default function AdminPage() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 border rounded-lg"
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm text-gray-600 mb-1">
+                <label className="block text-sm text-tech-muted-light mb-1">
                   商务合作
                 </label>
                 <input
@@ -377,11 +377,11 @@ export default function AdminPage() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 border rounded-lg"
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm text-gray-600 mb-1">
+                <label className="block text-sm text-tech-muted-light mb-1">
                   用户交流群
                 </label>
                 <input
@@ -396,7 +396,7 @@ export default function AdminPage() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 border rounded-lg"
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
               </div>
             </div>
@@ -404,12 +404,12 @@ export default function AdminPage() {
 
           {/* 版权与备案 */}
           <section className="mb-8">
-            <h2 className="text-lg font-semibold text-elegant-grass mb-4">
+            <h2 className="text-lg font-semibold text-accent mb-4">
               版权与备案
             </h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-600 mb-1">
+                <label className="block text-sm text-tech-muted-light mb-1">
                   版权信息
                 </label>
                 <input
@@ -418,11 +418,11 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setData({ ...data, copyright: e.target.value })
                   }
-                  className="w-full px-3 py-2 border rounded-lg"
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm text-gray-600 mb-1">
+                <label className="block text-sm text-tech-muted-light mb-1">
                   ICP备案号（可选）
                 </label>
                 <input
@@ -430,7 +430,7 @@ export default function AdminPage() {
                   value={data.icp}
                   onChange={(e) => setData({ ...data, icp: e.target.value })}
                   placeholder="如：京ICP备xxx号"
-                  className="w-full px-3 py-2 border rounded-lg"
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
               </div>
             </div>
@@ -438,7 +438,7 @@ export default function AdminPage() {
 
           {/* 法律链接 */}
           <section className="mb-8">
-            <h2 className="text-lg font-semibold text-elegant-grass mb-4">
+            <h2 className="text-lg font-semibold text-accent mb-4">
               法律链接
             </h2>
             <div className="space-y-3">
@@ -451,7 +451,7 @@ export default function AdminPage() {
                       updateLink("legalLinks", i, "label", e.target.value)
                     }
                     placeholder="链接文字"
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="flex-1 px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                   />
                   <input
                     type="text"
@@ -460,7 +460,7 @@ export default function AdminPage() {
                       updateLink("legalLinks", i, "href", e.target.value)
                     }
                     placeholder="链接地址"
-                    className="flex-1 px-3 py-2 border rounded-lg"
+                    className="flex-1 px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                   />
                   <button
                     onClick={() => removeLink("legalLinks", i)}
@@ -472,7 +472,7 @@ export default function AdminPage() {
               ))}
               <button
                 onClick={() => addLink("legalLinks")}
-                className="text-elegant-grass hover:text-elegant-mint text-sm"
+                className="text-accent hover:text-accent-hover text-sm"
               >
                 + 添加链接
               </button>
@@ -483,14 +483,14 @@ export default function AdminPage() {
           <div className="flex justify-end gap-4 pt-6 border-t">
             <a
               href="/"
-              className="px-6 py-2.5 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50"
+              className="px-6 py-2.5 rounded-lg border border-tech-border text-tech-muted-light hover:bg-tech-card"
             >
               返回首页
             </a>
             <button
               onClick={handleSave}
               disabled={saving}
-              className="px-6 py-2.5 rounded-lg bg-elegant-grass text-white hover:bg-elegant-mint disabled:opacity-50"
+              className="px-6 py-2.5 rounded-lg btn-primary disabled:opacity-50"
             >
               {saving ? "保存中..." : "保存"}
             </button>
