@@ -149,31 +149,22 @@ ADMIN_PASSWORD=你的强密码
 
 ### 4. 使用 PM2 启动（推荐）
 
+**务必通过配置文件传入 `PORT=14678`**：若用命令行 `PORT=14678 pm2 start ...`，PM2 可能不会把环境变量传给子进程，Next 会退回到默认 3000 端口，导致 Nginx 反代失败。推荐使用项目根目录下的 `ecosystem.config.js` 启动。
+
+项目已包含 `ecosystem.config.js`（其中 `cwd` 请按实际部署路径修改）。在服务器执行：
+
 ```bash
 cd /www/wwwroot/www.youyacao.cn
-NODE_ENV=production PORT=14678 pm2 start node_modules/.bin/next --name youyacao-web -- start
+# 若已存在同名进程，先删除再启动
+pm2 delete youyacao-web 2>/dev/null || true
+pm2 start ecosystem.config.js
 pm2 save
 pm2 startup
 ```
 
-或使用配置文件 `ecosystem.config.js`（放在项目根目录）：
+按提示执行 `pm2 startup` 输出的那条带 `sudo` 的命令，可开机自启。
 
-```javascript
-module.exports = {
-  apps: [{
-    name: "youyacao-web",
-    cwd: "/www/wwwroot/www.youyacao.cn",
-    script: "node_modules/.bin/next",
-    args: "start",
-    env: { NODE_ENV: "production", PORT: 14678 },
-    instances: 1,
-    autorestart: true,
-    watch: false,
-  }],
-};
-```
-
-执行 `pm2 start ecosystem.config.js` 即可。
+配置文件 `ecosystem.config.js` 已放在项目根目录（内容含 `cwd`、`script`、`args`、`env.PORT: 14678` 等），部署时按实际路径修改其中的 `cwd` 即可。**务必用该方式或等效环境变量传入 PORT**，否则 Next 可能监听 3000，与 Nginx 反代端口不一致导致访问失败。
 
 ### 5. 配置 Nginx（80 + 443 SSL + 反代 14678）
 
@@ -269,21 +260,24 @@ ADMIN_PASSWORD=你的强密码
 
 ### 5. 使用 PM2 管理进程
 
+**务必让 Next 监听 14678**：若在 PM2 里只填启动文件、不填环境变量，Next 会使用默认 3000 端口，Nginx 反代会失败。推荐在服务器用项目自带的 `ecosystem.config.js` 启动（见方式一），或在 PM2 管理器中**环境变量**一栏填写 `NODE_ENV=production`、`PORT=14678`。
+
 - 宝塔 → **软件商店** → 安装 **PM2 管理器**。  
 - 打开 PM2 管理器 → **添加项目**：  
   - **启动文件**：`node_modules/.bin/next` 或 `/www/wwwroot/www.youyacao.cn/node_modules/.bin/next`  
   - **运行目录**：`/www/wwwroot/www.youyacao.cn`  
   - **项目名称**：`youyacao-web`  
   - **运行参数**：`start`  
-  - **环境变量**：`NODE_ENV=production`、`PORT=14678`  
+  - **环境变量**：`NODE_ENV=production`、`PORT=14678`（**必填**，否则 Next 会监听 3000）  
 
 若提示「未安装 pnpm，已切换到 npm」可直接确认，本项目用 npm 即可。
 
-或 SSH 执行：
+或 SSH 执行（推荐，确保端口生效）：
 
 ```bash
 cd /www/wwwroot/www.youyacao.cn
-NODE_ENV=production PORT=14678 pm2 start node_modules/.bin/next --name youyacao-web -- start
+pm2 delete youyacao-web 2>/dev/null || true
+pm2 start ecosystem.config.js
 pm2 save
 pm2 startup
 ```
@@ -384,11 +378,11 @@ ADMIN_PASSWORD=你的强密码
 | 1 | 域名解析到服务器；Node.js 18+ 已安装；进入目录 `cd /www/wwwroot/www.youyacao.cn` |
 | 2 | `git clone https://gitee.com/youyacao/www.youyacao.cn.git .` → `npm install` → `npm run build` |
 | 3 | 项目根目录新建 `.env.local`，配置 `ADMIN_USERNAME`、`ADMIN_PASSWORD`（生产务必改默认密码） |
-| 4 | `NODE_ENV=production PORT=14678 pm2 start node_modules/.bin/next --name youyacao-web -- start`，`pm2 save`、`pm2 startup` |
+| 4 | `pm2 delete youyacao-web 2>/dev/null || true`，`pm2 start ecosystem.config.js`，`pm2 save`，`pm2 startup`（推荐用配置文件，确保 PORT=14678 传入 Next） |
 | 5 | Nginx 为 www.youyacao.cn 配置：80 跳 443，443 配置 SSL 证书并 `location /` 反代 `http://127.0.0.1:14678`，重载 Nginx |
 | 6 | 防火墙放行 80、443；访问 https://www.youyacao.cn 验证 |
 
-**要点**：运行目录为项目根目录；启动文件为 `node_modules/.bin/next`，参数 `start`；未配反代会落到根目录静态文件，需反代到 14678 才能访问 Next。
+**要点**：运行目录为项目根目录；启动文件为 `node_modules/.bin/next`，参数 `start`；**必须**通过 `ecosystem.config.js` 或 PM2 环境变量传入 `PORT=14678`，否则 Next 会监听 3000，Nginx 反代会失败。未配反代会落到根目录静态文件，需反代到 14678 才能访问 Next。
 
 ---
 
