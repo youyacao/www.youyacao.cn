@@ -313,6 +313,43 @@ pm2 startup
 
 ---
 
+## 更新代码与发布
+
+代码更新后，在服务器执行以下步骤完成发布：
+
+```bash
+cd /www/wwwroot/www.youyacao.cn
+
+# 1. 拉取最新代码
+git pull
+
+# 2. 安装依赖（若 package.json 有变动）
+npm install
+
+# 3. 构建生产包
+npm run build
+
+# 4. 重启 PM2 进程
+pm2 restart youyacao-web
+```
+
+### 简要对照
+
+| 步骤 | 命令 | 说明 |
+|------|------|------|
+| 1 | `git pull` | 拉取仓库最新代码 |
+| 2 | `npm install` | 若有依赖变更，需重新安装 |
+| 3 | `npm run build` | 生成 `.next` 生产构建 |
+| 4 | `pm2 restart youyacao-web` | 重启应用使新代码生效 |
+
+### 注意事项
+
+- 若 `package.json` 未变更，可省略 `npm install`。  
+- 若构建报错，可尝试 `rm -rf .next` 后重新执行 `npm run build`。  
+- 使用宝塔时，可在 **PM2 管理器** 中点击 **重启** 替代 `pm2 restart`。
+
+---
+
 ## 为什么访问到的是根目录的 index.html？
 
 未配置反向代理时，Nginx 会把站点当**静态站**：请求直接到网站根目录（如 `/www/wwwroot/www.youyacao.cn`）下找文件并返回，因此会打开 **index.html** 等静态文件。本应用由 **Next 进程（监听 14678）** 动态渲染，需在 Nginx 中为该站点配置 **反向代理**，将 `location /` 转发到 `http://127.0.0.1:14678`，访问域名才会打开 Next 首页。

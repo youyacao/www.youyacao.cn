@@ -18,7 +18,10 @@ export default function HomePage() {
             </h1>
             <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
               优雅草科技官方C端软件聚合平台。本站收录优雅草科技自研原创软件产品，
-              涵盖AI创作工具、效率工具、创作者工具等多个方向。
+              涵盖AI创作工具、效率工具、创作者工具等多个方向。优雅草科技已在2025年一整年解决基本债务问题，
+              2026年起持续上升；未来在软件开发领域的投入与产品发布将更加积极、更加迅速。优雅草科技IP以卓伊凡发布，
+              更多动态可关注抖音号「卓伊凡」。团队业绩突飞猛涨，研发投入将逐渐增多，我们稳扎稳打、边盈利边发展，
+              健康可持续发展，未来将涉及更多领域。优雅草科技研发人员均为可沉下心来安心搞研发的人。
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/products" className="btn-primary">
@@ -142,13 +145,26 @@ export default function HomePage() {
       {/* Why Choose Us */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="section-title text-center mb-16">为什么选择我们</h2>
+          <h2 className="section-title text-center mb-8">为什么选择我们</h2>
+          <div className="max-w-3xl mx-auto mb-16 text-tech-muted-light leading-relaxed space-y-4">
+            <p>
+              我们虽然刚开始做C端产品，但目标是把服务做得更好、把产品做得更精致。正因如此，
+              我们大部分需要联网的产品都是付费的——付费才能支撑更持续、更到位的服务。
+              如果您不愿付费，完全可以不选用我们的产品，我们尊重您的选择。
+            </p>
+            <p>
+              <span className="text-accent font-medium">我们有一个核心坚持：绝不接广告。</span>{" "}
+              优雅草科技旗下的产品绝不会出现第三方产品广告的骚扰。我们不会为了流量变现而在软件里塞满弹窗、
+              横幅或推荐位广告。您付费购买的是干净、专注的使用体验，而不是「免费使用+广告轰炸」的模式。
+              我们相信，用付费支撑研发与服务，比用广告打扰用户更符合长期主义，也更符合我们对「靠谱」的自我要求。
+            </p>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { num: "原创", label: "自研产品" },
               { num: "长期", label: "持续维护" },
               { num: "纯净", label: "无广告体验" },
-              { num: "1对1", label: "专属支持" },
+              { num: "商业支持", label: "有保障" },
             ].map((item) => (
               <div key={item.label}>
                 <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
