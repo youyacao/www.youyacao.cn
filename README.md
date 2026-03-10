@@ -108,7 +108,7 @@ ADMIN_PASSWORD=你的密码
 
 ## 服务端部署（统一说明）
 
-以下部署均以 **域名 www.youyacao.cn**、**已配置 SSL 证书（HTTPS）** 为例；项目目录统一为 `/www/wwwroot/www.youyacao.cn`，Next 进程监听 **8080**，由 Nginx 反向代理并对外提供 80/443 访问。
+以下部署均以 **域名 www.youyacao.cn**、**已配置 SSL 证书（HTTPS）** 为例；项目目录统一为 `/www/wwwroot/www.youyacao.cn`，Next 进程监听 **14678**，由 Nginx 反向代理并对外提供 80/443 访问。
 
 - **方式一**：纯手动（SSH + Nginx 手写配置 + PM2/systemd），适合熟悉 Linux 的开发者。  
 - **方式二**：宝塔面板（界面操作 + 一键 SSL），适合快速上线与日常运维。
@@ -151,7 +151,7 @@ ADMIN_PASSWORD=你的强密码
 
 ```bash
 cd /www/wwwroot/www.youyacao.cn
-NODE_ENV=production PORT=8080 pm2 start node_modules/.bin/next --name youyacao-web -- start
+NODE_ENV=production PORT=14678 pm2 start node_modules/.bin/next --name youyacao-web -- start
 pm2 save
 pm2 startup
 ```
@@ -165,7 +165,7 @@ module.exports = {
     cwd: "/www/wwwroot/www.youyacao.cn",
     script: "node_modules/.bin/next",
     args: "start",
-    env: { NODE_ENV: "production", PORT: 8080 },
+    env: { NODE_ENV: "production", PORT: 14678 },
     instances: 1,
     autorestart: true,
     watch: false,
@@ -175,7 +175,7 @@ module.exports = {
 
 执行 `pm2 start ecosystem.config.js` 即可。
 
-### 5. 配置 Nginx（80 + 443 SSL + 反代 8080）
+### 5. 配置 Nginx（80 + 443 SSL + 反代 14678）
 
 在 Nginx 中为 **www.youyacao.cn** 添加站点配置（证书路径与域名请按实际修改）：
 
@@ -187,7 +187,7 @@ server {
     return 301 https://www.youyacao.cn$request_uri;
 }
 
-# HTTPS：SSL + 反向代理到 Next（8080）
+# HTTPS：SSL + 反向代理到 Next（14678）
 server {
     listen 443 ssl http2;
     server_name www.youyacao.cn youyacao.cn;
@@ -199,7 +199,7 @@ server {
     ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384;
 
     location / {
-        proxy_pass http://127.0.0.1:8080;
+        proxy_pass http://127.0.0.1:14678;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
@@ -216,13 +216,13 @@ server {
 
 ### 6. 验证
 
-- 本机：`curl -I http://127.0.0.1:8080` 应返回 200。  
+- 本机：`curl -I http://127.0.0.1:14678` 应返回 200。  
 - 外网：访问 **https://www.youyacao.cn**，应打开 Next 首页而非静态 index.html。
 
 ### 手动部署注意事项
 
 - **运行目录**：必须为项目根目录（含 `package.json`、`.next`），不能填 `.next`。  
-- **未配反代**：访问域名会落到根目录静态文件（如 index.html），必须配置 `location /` 反代到 `http://127.0.0.1:8080`。  
+- **未配反代**：访问域名会落到根目录静态文件（如 index.html），必须配置 `location /` 反代到 `http://127.0.0.1:14678`。  
 - **更新**：`git pull` → `npm install` → `npm run build` → `pm2 restart youyacao-web`。
 
 ---
@@ -275,7 +275,7 @@ ADMIN_PASSWORD=你的强密码
   - **运行目录**：`/www/wwwroot/www.youyacao.cn`  
   - **项目名称**：`youyacao-web`  
   - **运行参数**：`start`  
-  - **环境变量**：`NODE_ENV=production`、`PORT=8080`  
+  - **环境变量**：`NODE_ENV=production`、`PORT=14678`  
 
 若提示「未安装 pnpm，已切换到 npm」可直接确认，本项目用 npm 即可。
 
@@ -283,7 +283,7 @@ ADMIN_PASSWORD=你的强密码
 
 ```bash
 cd /www/wwwroot/www.youyacao.cn
-NODE_ENV=production PORT=8080 pm2 start node_modules/.bin/next --name youyacao-web -- start
+NODE_ENV=production PORT=14678 pm2 start node_modules/.bin/next --name youyacao-web -- start
 pm2 save
 pm2 startup
 ```
@@ -292,7 +292,7 @@ pm2 startup
 
 - 宝塔 → **网站** → 选中 **www.youyacao.cn** → **设置** → **反向代理** → **添加反向代理**。  
 - **代理名称**：随意（如 `next`）。  
-- **目标 URL**：`http://127.0.0.1:8080`。  
+- **目标 URL**：`http://127.0.0.1:14678`。  
 - 提交并保存，重载 Nginx。
 
 未配置反代时，访问域名会打开站点根目录下的静态文件（如 index.html），不会进入 Next 应用。
@@ -309,19 +309,19 @@ pm2 startup
 
 ### 宝塔部署注意事项
 
-- **端口**：应用监听 **8080**，Nginx 反代目标为 `http://127.0.0.1:8080`，两者一致。  
+- **端口**：应用监听 **14678**，Nginx 反代目标为 `http://127.0.0.1:14678`，两者一致。  
 - **目录权限**：运行用户（如 www）需对 `src/data/footer.json` 及所在目录有写权限。  
 - **更新**：拉取代码后执行 `npm install`、`npm run build`，在 PM2 管理器中 **重启** `youyacao-web`。
 
 ### PM2 进程反复重启的排查
 
-若 PM2 中 **↺ 重启次数** 持续增加，说明进程在崩溃后反复被拉起。可执行 `pm2 logs youyacao-web --lines 50` 查看报错；常见原因：未执行 `npm run build`、端口 8080 被占用、运行目录或启动文件填错。可先在本机执行 `cd /www/wwwroot/www.youyacao.cn && NODE_ENV=production PORT=8080 node node_modules/.bin/next start` 确认能正常启动后再检查 PM2 配置。
+若 PM2 中 **↺ 重启次数** 持续增加，说明进程在崩溃后反复被拉起。可执行 `pm2 logs youyacao-web --lines 50` 查看报错；常见原因：未执行 `npm run build`、端口 14678 被占用、运行目录或启动文件填错。可先在本机执行 `cd /www/wwwroot/www.youyacao.cn && NODE_ENV=production PORT=14678 node node_modules/.bin/next start` 确认能正常启动后再检查 PM2 配置。
 
 ---
 
 ## 为什么访问到的是根目录的 index.html？
 
-未配置反向代理时，Nginx 会把站点当**静态站**：请求直接到网站根目录（如 `/www/wwwroot/www.youyacao.cn`）下找文件并返回，因此会打开 **index.html** 等静态文件。本应用由 **Next 进程（监听 8080）** 动态渲染，需在 Nginx 中为该站点配置 **反向代理**，将 `location /` 转发到 `http://127.0.0.1:8080`，访问域名才会打开 Next 首页。
+未配置反向代理时，Nginx 会把站点当**静态站**：请求直接到网站根目录（如 `/www/wwwroot/www.youyacao.cn`）下找文件并返回，因此会打开 **index.html** 等静态文件。本应用由 **Next 进程（监听 14678）** 动态渲染，需在 Nginx 中为该站点配置 **反向代理**，将 `location /` 转发到 `http://127.0.0.1:14678`，访问域名才会打开 Next 首页。
 
 ---
 
@@ -384,11 +384,11 @@ ADMIN_PASSWORD=你的强密码
 | 1 | 域名解析到服务器；Node.js 18+ 已安装；进入目录 `cd /www/wwwroot/www.youyacao.cn` |
 | 2 | `git clone https://gitee.com/youyacao/www.youyacao.cn.git .` → `npm install` → `npm run build` |
 | 3 | 项目根目录新建 `.env.local`，配置 `ADMIN_USERNAME`、`ADMIN_PASSWORD`（生产务必改默认密码） |
-| 4 | `NODE_ENV=production PORT=8080 pm2 start node_modules/.bin/next --name youyacao-web -- start`，`pm2 save`、`pm2 startup` |
-| 5 | Nginx 为 www.youyacao.cn 配置：80 跳 443，443 配置 SSL 证书并 `location /` 反代 `http://127.0.0.1:8080`，重载 Nginx |
+| 4 | `NODE_ENV=production PORT=14678 pm2 start node_modules/.bin/next --name youyacao-web -- start`，`pm2 save`、`pm2 startup` |
+| 5 | Nginx 为 www.youyacao.cn 配置：80 跳 443，443 配置 SSL 证书并 `location /` 反代 `http://127.0.0.1:14678`，重载 Nginx |
 | 6 | 防火墙放行 80、443；访问 https://www.youyacao.cn 验证 |
 
-**要点**：运行目录为项目根目录；启动文件为 `node_modules/.bin/next`，参数 `start`；未配反代会落到根目录静态文件，需反代到 8080 才能访问 Next。
+**要点**：运行目录为项目根目录；启动文件为 `node_modules/.bin/next`，参数 `start`；未配反代会落到根目录静态文件，需反代到 14678 才能访问 Next。
 
 ---
 
