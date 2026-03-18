@@ -38,5 +38,18 @@
     "featured": true,
     "logo": "/logos/yeditor.svg",
     "releaseDate": "2025-02-26"
+  },
+  {
+    "id": "pushtool",
+    "name": "优雅草推流助手 PushTool",
+    "description": "PC桌面端推流辅助工具：从抖音直播/直播伴侣复制的推流信息中解析标准推流地址与密钥，供 OBS 等推流软件快速填写，减少出错。",
+    "category": "video-tools",
+    "categoryName": "创作者工具类",
+    "subCategory": "视频辅助工具",
+    "tags": ["推流地址解析", "抖音直播", "OBS", "服务器/密钥", "桌面工具"],
+    "platforms": ["Windows"],
+    "link": "https://download.youyacao.com/PushTool1.0.0.zip",
+    "featured": false,
+    "releaseDate": "2026-03-18"
   }
 ]

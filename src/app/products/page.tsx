@@ -102,25 +102,40 @@ export default function ProductsPage() {
                       </span>
                     ))}
                   </div>
-                  <Link
-                    href={product.link || "#"}
-                    className="inline-flex items-center text-accent font-medium hover:text-accent-hover"
-                  >
-                    了解更多
-                    <svg
-                      className="w-4 h-4 ml-1"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 5l7 7-7 7"
-                      />
-                    </svg>
-                  </Link>
+                  {(() => {
+                    const link = product.link || "#";
+                    const isDownload =
+                      /\.(zip|exe|msi|dmg|apk)(\?.*)?$/i.test(link) ||
+                      /download\.youyacao\.com/i.test(link);
+                    const actionText =
+                      // @ts-expect-error allow optional json fields
+                      (product.actionText as string | undefined) ||
+                      (isDownload ? "下载" : "了解更多");
+
+                    return (
+                      <Link
+                        href={link}
+                        className="inline-flex items-center text-accent font-medium hover:text-accent-hover"
+                        target={isDownload ? "_blank" : undefined}
+                        rel={isDownload ? "noreferrer" : undefined}
+                      >
+                        {actionText}
+                        <svg
+                          className="w-4 h-4 ml-1"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </Link>
+                    );
+                  })()}
                 </div>
               </div>
             </article>
