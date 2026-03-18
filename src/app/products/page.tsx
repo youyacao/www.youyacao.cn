@@ -108,9 +108,9 @@ export default function ProductsPage() {
                       /\.(zip|exe|msi|dmg|apk)(\?.*)?$/i.test(link) ||
                       /download\.youyacao\.com/i.test(link);
                     const actionText =
-                      // @ts-expect-error allow optional json fields
-                      (product.actionText as string | undefined) ||
-                      (isDownload ? "下载" : "了解更多");
+                      // `products.json` 中部分产品可能没有 `actionText` 字段
+                      ((product as { actionText?: string }).actionText ||
+                        (isDownload ? "下载" : "了解更多"));
 
                     return (
                       <Link
