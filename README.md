@@ -96,12 +96,14 @@ ADMIN_PASSWORD=你的密码
 | `npm run dev` | 开发模式，支持热更新，默认 http://localhost:3000 |
 | `npm run build` | 生产构建，输出到 `.next` |
 | `npm run start` | 运行已构建的生产包（需先执行 `npm run build`） |
+| `npm run clean` | 清理构建/工具缓存（删除 `.next`、`out`、`build`、`node_modules/.cache`） |
 | `npm run lint` | 执行 ESLint 检查 |
 
 ### 常见问题
 
 - **端口被占用**：可指定端口运行，如 `npm run dev -- -p 3001`。  
 - **依赖安装失败**：尝试切换镜像（如 `npm config set registry https://registry.npmmirror.com`）或删除 `node_modules` 后重新 `npm install`。  
+- **页面/构建疑似缓存**：可执行 `npm run clean` 清理 Next 构建缓存后再 `npm run dev` / `npm run build`。
 - **后台保存失败**：确认在「已登录」状态下操作；本地开发时 `src/data/footer.json` 需有写权限。
 
 ---
@@ -345,7 +347,7 @@ pm2 restart youyacao-web
 ### 注意事项
 
 - 若 `package.json` 未变更，可省略 `npm install`。  
-- 若构建报错，可尝试 `rm -rf .next` 后重新执行 `npm run build`。  
+- 若构建报错或疑似缓存，可先执行 `npm run clean` 再重新 `npm run build`。  
 - 使用宝塔时，可在 **PM2 管理器** 中点击 **重启** 替代 `pm2 restart`。
 
 ---

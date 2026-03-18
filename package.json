@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "clean": "node scripts/clean-cache.mjs",
     "start": "cross-env PORT=14678 next start",
     "start:3000": "next start",
     "lint": "next lint"

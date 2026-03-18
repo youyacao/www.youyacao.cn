@@ -49,7 +49,8 @@
     "tags": ["推流地址解析", "抖音直播", "OBS", "服务器/密钥", "桌面工具"],
     "platforms": ["Windows"],
     "link": "https://download.youyacao.com/PushTool1.0.0.zip",
-    "featured": false,
+    "featured": true,
+    "actionText": "下载",
     "releaseDate": "2026-03-18"
   }
 ]
