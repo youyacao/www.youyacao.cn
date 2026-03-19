@@ -1,10 +1,11 @@
 import Link from "next/link";
-import productsData from "@/data/products.json";
-import categoriesData from "@/data/categories.json";
+import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
+
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
-  const featuredProducts = productsData.filter((p) => p.featured);
-  const categories = categoriesData;
+  const featuredProducts = getFeaturedProducts();
+  const categories = getAllCategories();
 
   return (
     <div>

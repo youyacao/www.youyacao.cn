@@ -1,6 +1,5 @@
 import Link from "next/link";
-import productsData from "@/data/products.json";
-import categoriesData from "@/data/categories.json";
+import { getAllCategories, getAllProducts } from "@/lib/catalog";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
@@ -8,8 +7,10 @@ export const metadata = {
     "浏览优雅草科技全部软件产品，包括AI写作工具、AI音乐处理平台、创作者工具等。",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function ProductsPage() {
-  const products = productsData;
+  const products = getAllProducts();
   const platforms = ["Windows", "macOS", "Android", "Web应用", "跨平台"];
 
   return (
@@ -31,7 +32,7 @@ export default function ProductsPage() {
             产品分类
           </h2>
           <div className="flex flex-wrap gap-2">
-            {categoriesData.map((cat) => (
+            {getAllCategories().map((cat) => (
               <Link
                 key={cat.id}
                 href={`#${cat.id}`}
@@ -108,9 +109,8 @@ export default function ProductsPage() {
                       /\.(zip|exe|msi|dmg|apk)(\?.*)?$/i.test(link) ||
                       /download\.youyacao\.com/i.test(link);
                     const actionText =
-                      // `products.json` 中部分产品可能没有 `actionText` 字段
-                      ((product as { actionText?: string }).actionText ||
-                        (isDownload ? "下载" : "了解更多"));
+                      product.actionText ||
+                      (isDownload ? "下载" : "了解更多");
 
                     return (
                       <Link

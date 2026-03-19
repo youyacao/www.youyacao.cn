@@ -27,3 +27,7 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# sqlite / database files
+*.sqlite
+*.db

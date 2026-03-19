@@ -89,6 +89,25 @@ ADMIN_PASSWORD=你的密码
 
 修改后需重启 `npm run dev` 生效。
 
+### SQLite 数据库（已启用）
+
+本项目目前将 `footer`、`products`、`categories` 的数据存储迁移到 SQLite（单文件数据库），由后台接口与页面运行时读取。
+
+- 默认数据库文件：`src/data/youyacao.sqlite`
+- 可选配置：通过环境变量 `SQLITE_PATH` 指定数据库文件位置
+
+示例（`.env.local` 中加入一项即可）：
+
+```bash
+# 指定数据库路径（可选）
+SQLITE_PATH=./src/data/youyacao.sqlite
+```
+
+首次启动时：会自动从已有的 JSON 文件（`src/data/products.json`、`src/data/categories.json`、`src/data/footer.json`）向数据库进行初始化（seed）。
+
+关于“后台保存”：
+- 现在后台保存的是 SQLite 里的 `footer` 表内容，而不是直接写 `src/data/footer.json`。
+
 ### 本地常用命令
 
 | 命令 | 说明 |
@@ -104,7 +123,7 @@ ADMIN_PASSWORD=你的密码
 - **端口被占用**：可指定端口运行，如 `npm run dev -- -p 3001`。  
 - **依赖安装失败**：尝试切换镜像（如 `npm config set registry https://registry.npmmirror.com`）或删除 `node_modules` 后重新 `npm install`。  
 - **页面/构建疑似缓存**：可执行 `npm run clean` 清理 Next 构建缓存后再 `npm run dev` / `npm run build`。
-- **后台保存失败**：确认在「已登录」状态下操作；本地开发时 `src/data/footer.json` 需有写权限。
+- **后台保存失败**：确认在「已登录」状态下操作；本地开发时 SQLite 数据库文件目录需有写权限（默认 `src/data/youyacao.sqlite`）。
 
 ---
 
