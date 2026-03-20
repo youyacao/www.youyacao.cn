@@ -36,6 +36,22 @@ export type Category = {
   children: CategoryChild[];
 };
 
+export type ProductInput = {
+  id?: string;
+  name: string;
+  description: string;
+  category?: string;
+  categoryName?: string;
+  subCategory?: string;
+  tags?: string[];
+  platforms?: string[];
+  link?: string;
+  featured?: boolean;
+  actionText?: string;
+  releaseDate?: string;
+  logo?: string;
+};
+
 function parseJson<T>(value: any, fallback: T): T {
   try {
     if (value == null) return fallback;
@@ -80,5 +96,67 @@ export function getAllCategories(): Category[] {
     description: r.description ?? undefined,
     children: parseJson<CategoryChild[]>(r.children, []),
   }));
+}
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\u4e00-\u9fa5\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function generateProductId(name: string): string {
+  const base = slugify(name) || `product-${Date.now()}`;
+  const db = getDb();
+  const exists = db
+    .prepare("SELECT id FROM products WHERE id = ?")
+    .get(base) as { id: string } | undefined;
+  if (!exists) return base;
+  return `${base}-${Date.now()}`;
+}
+
+export function createProduct(input: ProductInput): Product {
+  const db = getDb();
+  const id = (input.id || "").trim() || generateProductId(input.name);
+  const product: Product = {
+    id,
+    name: input.name.trim(),
+    description: input.description.trim(),
+    category: input.category?.trim() || undefined,
+    categoryName: input.categoryName?.trim() || undefined,
+    subCategory: input.subCategory?.trim() || undefined,
+    tags: input.tags ?? [],
+    platforms: input.platforms ?? [],
+    link: input.link?.trim() || undefined,
+    featured: Boolean(input.featured),
+    actionText: input.actionText?.trim() || undefined,
+    releaseDate: input.releaseDate?.trim() || undefined,
+    logo: input.logo?.trim() || undefined,
+  };
+
+  db.prepare(`
+      INSERT OR REPLACE INTO products
+      (id, name, description, category, categoryName, subCategory, tags, platforms, link, featured, actionText, releaseDate, logo)
+      VALUES (@id, @name, @description, @category, @categoryName, @subCategory, @tags, @platforms, @link, @featured, @actionText, @releaseDate, @logo)
+    `).run({
+    id: product.id,
+    name: product.name,
+    description: product.description,
+    category: product.category ?? null,
+    categoryName: product.categoryName ?? null,
+    subCategory: product.subCategory ?? null,
+    tags: JSON.stringify(product.tags),
+    platforms: JSON.stringify(product.platforms),
+    link: product.link ?? null,
+    featured: product.featured ? 1 : 0,
+    actionText: product.actionText ?? null,
+    releaseDate: product.releaseDate ?? null,
+    logo: product.logo ?? null,
+  });
+
+  return product;
 }
 

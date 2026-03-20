@@ -103,7 +103,8 @@ ADMIN_PASSWORD=你的密码
 SQLITE_PATH=./src/data/youyacao.sqlite
 ```
 
-首次启动时：会自动从已有的 JSON 文件（`src/data/products.json`、`src/data/categories.json`、`src/data/footer.json`）向数据库进行初始化（seed）。
+首次启动时：会自动从已有的 JSON 文件（`src/data/products.json`、`src/data/categories.json`、`src/data/footer.json`）向数据库进行初始化（seed）。  
+- 数据库文件已在 `.gitignore` 中忽略（`*.sqlite`、`*.db`），**不会随 Git 推送**；因此服务器上的库是本地生成的，若你更新了 JSON 并推代码，服务器需按下方「更新代码与发布」里的说明处理才能看到新内容。
 
 关于“后台保存”：
 - 现在后台保存的是 SQLite 里的 `footer` 表内容，而不是直接写 `src/data/footer.json`。
@@ -325,7 +326,7 @@ pm2 startup
 ### 宝塔部署注意事项
 
 - **端口**：应用监听 **14678**，Nginx 反代目标为 `http://127.0.0.1:14678`，两者一致。  
-- **目录权限**：运行用户（如 www）需对 `src/data/footer.json` 及所在目录有写权限。  
+- **目录权限**：运行用户（如 www）需对 `src/data` 目录有写权限（用于创建/写入 SQLite 数据库文件 `youyacao.sqlite`）。  
 - **更新**：拉取代码后执行 `npm install`、`npm run build`，在 PM2 管理器中 **重启** `youyacao-web`。
 
 ### PM2 进程反复重启的排查
@@ -368,6 +369,23 @@ pm2 restart youyacao-web
 - 若 `package.json` 未变更，可省略 `npm install`。  
 - 若构建报错或疑似缓存，可先执行 `npm run clean` 再重新 `npm run build`。  
 - 使用宝塔时，可在 **PM2 管理器** 中点击 **重启** 替代 `pm2 restart`。
+
+### 为什么推代码后服务器页面没变化？（SQLite 未随 Git 更新）
+
+- 数据库文件 `src/data/youyacao.sqlite` 已加入 `.gitignore`，**不会随 Git 推送**，只存在于服务器本地。
+- 应用**仅在数据库为空时**从 `products.json` / `categories.json` / `footer.json` 做一次初始化；之后只读库，不会自动再跟 JSON 同步。
+- 因此：你改了本地的 `products.json` 或 `categories.json` 并推送到仓库，在服务器上 `git pull` 后，JSON 已更新，但**服务器上已有的 SQLite 里仍是旧数据**，页面看起来“没变化”。
+
+**处理办法**：若本次发布**改动了产品/分类的 JSON**，希望站点展示最新内容，在 `npm run build` 之后、`pm2 restart` 之前执行一次：
+
+```bash
+# 删除旧库，下次请求时会按当前 JSON 重新建库并导入
+rm -f src/data/youyacao.sqlite
+# 若通过 SQLITE_PATH 指定了路径，则删除对应路径下的 .sqlite 文件
+```
+
+然后再执行 `pm2 restart youyacao-web`。  
+注意：删除数据库会清空**后台已保存的底部内容**（footer），若只在后台改过页脚、未改 JSON，可不必删库，仅重启即可。
 
 ---
 

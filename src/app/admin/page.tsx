@@ -27,6 +27,38 @@ interface FooterData {
   legalLinks: FooterLink[];
 }
 
+interface ProductItem {
+  id: string;
+  name: string;
+  description: string;
+  category?: string;
+  categoryName?: string;
+  subCategory?: string;
+  tags: string[];
+  platforms: string[];
+  link?: string;
+  featured: boolean;
+  actionText?: string;
+  releaseDate?: string;
+  logo?: string;
+}
+
+interface ProductFormData {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  categoryName: string;
+  subCategory: string;
+  tags: string;
+  platforms: string;
+  link: string;
+  featured: boolean;
+  actionText: string;
+  releaseDate: string;
+  logo: string;
+}
+
 export default function AdminPage() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
@@ -37,6 +69,26 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [products, setProducts] = useState<ProductItem[]>([]);
+  const [productSaving, setProductSaving] = useState(false);
+  const [productMessage, setProductMessage] = useState<{ type: "success" | "error"; text: string } | null>(
+    null
+  );
+  const [productForm, setProductForm] = useState<ProductFormData>({
+    id: "",
+    name: "",
+    description: "",
+    category: "",
+    categoryName: "",
+    subCategory: "",
+    tags: "",
+    platforms: "",
+    link: "",
+    featured: false,
+    actionText: "",
+    releaseDate: "",
+    logo: "",
+  });
 
   useEffect(() => {
     fetch("/api/admin/check")
@@ -55,9 +107,14 @@ export default function AdminPage() {
       setLoading(false);
       return;
     }
-    fetch("/api/footer")
-      .then((res) => res.json())
-      .then((json) => setData(json))
+    Promise.all([
+      fetch("/api/footer")
+        .then((res) => res.json())
+        .then((json) => setData(json)),
+      fetch("/api/admin/products")
+        .then((res) => res.json())
+        .then((json) => setProducts(Array.isArray(json.items) ? json.items : [])),
+    ])
       .catch(() => setMessage({ type: "error", text: "加载失败" }))
       .finally(() => setLoading(false));
   }, [authenticated]);
@@ -157,6 +214,66 @@ export default function AdminPage() {
     await fetch("/api/admin/logout", { method: "POST" });
     setAuthenticated(false);
     setData(null);
+    setProducts([]);
+  };
+
+  const handleProductInput = (
+    field: keyof ProductFormData,
+    value: string | boolean
+  ) => {
+    setProductForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const resetProductForm = () => {
+    setProductForm({
+      id: "",
+      name: "",
+      description: "",
+      category: "",
+      categoryName: "",
+      subCategory: "",
+      tags: "",
+      platforms: "",
+      link: "",
+      featured: false,
+      actionText: "",
+      releaseDate: "",
+      logo: "",
+    });
+  };
+
+  const refreshProducts = async () => {
+    const res = await fetch("/api/admin/products");
+    const json = await res.json();
+    setProducts(Array.isArray(json.items) ? json.items : []);
+  };
+
+  const handleCreateProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setProductSaving(true);
+    setProductMessage(null);
+    try {
+      const res = await fetch("/api/admin/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(productForm),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setProductMessage({
+          type: "error",
+          text: json.error || "新增产品失败",
+        });
+        return;
+      }
+      setProductMessage({ type: "success", text: "产品已新增" });
+      resetProductForm();
+      await refreshProducts();
+    } catch {
+      setProductMessage({ type: "error", text: "新增产品失败" });
+    } finally {
+      setProductSaving(false);
+    }
   };
 
   if (!authChecked || (authenticated && loading)) {
@@ -494,6 +611,156 @@ export default function AdminPage() {
             >
               {saving ? "保存中..." : "保存"}
             </button>
+          </div>
+        </div>
+
+        <div className="bg-tech-card rounded-2xl border border-tech-border p-8 mt-8">
+          <h2 className="text-2xl font-bold text-white mb-2">后台管理 - 新增产品</h2>
+          <p className="text-tech-muted-light mb-6">新增后会立刻写入数据库，并在前台产品页展示</p>
+
+          {productMessage && (
+            <div
+              className={`mb-6 p-4 rounded-lg ${
+                productMessage.type === "success"
+                  ? "bg-accent-dim border border-accent/30 text-accent"
+                  : "bg-red-500/10 border border-red-500/30 text-red-400"
+              }`}
+            >
+              {productMessage.text}
+            </div>
+          )}
+
+          <form onSubmit={handleCreateProduct} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={productForm.name}
+                onChange={(e) => handleProductInput("name", e.target.value)}
+                placeholder="产品名称（必填）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+                required
+              />
+              <input
+                type="text"
+                value={productForm.id}
+                onChange={(e) => handleProductInput("id", e.target.value)}
+                placeholder="产品ID（可选，不填自动生成）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+            </div>
+            <textarea
+              value={productForm.description}
+              onChange={(e) => handleProductInput("description", e.target.value)}
+              placeholder="产品简介（必填）"
+              className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white min-h-[90px]"
+              required
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <input
+                type="text"
+                value={productForm.category}
+                onChange={(e) => handleProductInput("category", e.target.value)}
+                placeholder="分类ID（如 ai-writing）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+              <input
+                type="text"
+                value={productForm.categoryName}
+                onChange={(e) => handleProductInput("categoryName", e.target.value)}
+                placeholder="分类名称（如 AI创作工具类）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+              <input
+                type="text"
+                value={productForm.subCategory}
+                onChange={(e) => handleProductInput("subCategory", e.target.value)}
+                placeholder="子分类（如 AI写作工具）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={productForm.tags}
+                onChange={(e) => handleProductInput("tags", e.target.value)}
+                placeholder="标签（逗号分隔）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+              <input
+                type="text"
+                value={productForm.platforms}
+                onChange={(e) => handleProductInput("platforms", e.target.value)}
+                placeholder="平台（逗号分隔，如 Windows,Web应用）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={productForm.link}
+                onChange={(e) => handleProductInput("link", e.target.value)}
+                placeholder="产品链接"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+              <input
+                type="text"
+                value={productForm.actionText}
+                onChange={(e) => handleProductInput("actionText", e.target.value)}
+                placeholder="按钮文案（可选）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="date"
+                value={productForm.releaseDate}
+                onChange={(e) => handleProductInput("releaseDate", e.target.value)}
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+              <input
+                type="text"
+                value={productForm.logo}
+                onChange={(e) => handleProductInput("logo", e.target.value)}
+                placeholder="Logo路径（可选）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-tech-muted-light">
+              <input
+                type="checkbox"
+                checked={productForm.featured}
+                onChange={(e) => handleProductInput("featured", e.target.checked)}
+              />
+              设为首页精选
+            </label>
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                disabled={productSaving}
+                className="px-6 py-2.5 rounded-lg btn-primary disabled:opacity-50"
+              >
+                {productSaving ? "提交中..." : "新增产品"}
+              </button>
+            </div>
+          </form>
+
+          <div className="mt-8 border-t border-tech-border pt-6">
+            <h3 className="text-lg font-semibold text-white mb-3">现有产品（{products.length}）</h3>
+            <div className="space-y-2">
+              {products.map((item) => (
+                <div
+                  key={item.id}
+                  className="px-3 py-2 rounded-lg bg-tech-black border border-tech-border text-sm text-tech-muted-light"
+                >
+                  <span className="text-white font-medium">{item.name}</span>
+                  <span className="mx-2">·</span>
+                  <span>{item.id}</span>
+                </div>
+              ))}
+              {products.length === 0 && (
+                <p className="text-tech-muted-light text-sm">暂无产品</p>
+              )}
+            </div>
           </div>
         </div>
       </div>
