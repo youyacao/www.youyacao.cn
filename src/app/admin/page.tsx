@@ -46,8 +46,6 @@ interface ProductItem {
 interface CategoryOption {
   id: string;
   name: string;
-  parentId: string;
-  parentName: string;
 }
 
 interface ProductFormData {
@@ -84,6 +82,7 @@ export default function AdminPage() {
   const [productMessage, setProductMessage] = useState<{ type: "success" | "error"; text: string } | null>(
     null
   );
+  const [syncingProducts, setSyncingProducts] = useState(false);
   const [productForm, setProductForm] = useState<ProductFormData>({
     id: "",
     name: "",
@@ -125,7 +124,9 @@ export default function AdminPage() {
         .then((res) => res.json())
         .then((json) => {
           setProducts(Array.isArray(json.items) ? json.items : []);
-          setCategoryOptions(Array.isArray(json.categoryOptions) ? json.categoryOptions : []);
+          setCategoryOptions(
+            Array.isArray(json.categoryParentOptions) ? json.categoryParentOptions : []
+          );
           setPlatformOptions(Array.isArray(json.platformOptions) ? json.platformOptions : []);
         }),
     ])
@@ -264,26 +265,26 @@ export default function AdminPage() {
     const res = await fetch("/api/admin/products");
     const json = await res.json();
     setProducts(Array.isArray(json.items) ? json.items : []);
-    setCategoryOptions(Array.isArray(json.categoryOptions) ? json.categoryOptions : []);
+    setCategoryOptions(
+      Array.isArray(json.categoryParentOptions) ? json.categoryParentOptions : []
+    );
     setPlatformOptions(Array.isArray(json.platformOptions) ? json.platformOptions : []);
   };
 
-  const applyCategory = (categoryId: string) => {
-    const option = categoryOptions.find((c) => c.id === categoryId);
+  const applyParentCategory = (parentCategoryId: string) => {
+    const option = categoryOptions.find((c) => c.id === parentCategoryId);
     if (!option) {
       setProductForm((prev) => ({
         ...prev,
         category: "",
         categoryName: "",
-        subCategory: "",
       }));
       return;
     }
     setProductForm((prev) => ({
       ...prev,
       category: option.id,
-      categoryName: option.parentName,
-      subCategory: option.name,
+      categoryName: option.name,
     }));
   };
 
@@ -301,12 +302,15 @@ export default function AdminPage() {
 
   const startEditProduct = (item: ProductItem) => {
     setEditingProductId(item.id);
+    const matchedParent = categoryOptions.find(
+      (o) => o.id === item.category || o.name === item.categoryName
+    );
     setProductForm({
       id: item.id,
       name: item.name || "",
       description: item.description || "",
-      category: item.category || "",
-      categoryName: item.categoryName || "",
+      category: matchedParent?.id || item.category || "",
+      categoryName: matchedParent?.name || item.categoryName || "",
       subCategory: item.subCategory || "",
       tags: item.tags.join(","),
       platforms: item.platforms || [],
@@ -374,6 +378,25 @@ export default function AdminPage() {
       setProductMessage({ type: "error", text: editingProductId ? "更新产品失败" : "新增产品失败" });
     } finally {
       setProductSaving(false);
+    }
+  };
+
+  const syncProductsNow = async () => {
+    setSyncingProducts(true);
+    setProductMessage(null);
+    try {
+      const res = await fetch("/api/admin/products/sync", { method: "POST" });
+      const json = await res.json();
+      if (!res.ok) {
+        setProductMessage({ type: "error", text: json.error || "同步失败" });
+        return;
+      }
+      setProductMessage({ type: "success", text: "默认产品已补齐" });
+      await refreshProducts();
+    } catch {
+      setProductMessage({ type: "error", text: "同步失败" });
+    } finally {
+      setSyncingProducts(false);
     }
   };
 
@@ -721,6 +744,17 @@ export default function AdminPage() {
             这里编辑的是统一产品库，首页“精选推荐”和“产品大全”会同步使用同一份数据
           </p>
 
+          <div className="mb-6">
+            <button
+              type="button"
+              onClick={syncProductsNow}
+              disabled={syncingProducts}
+              className="px-4 py-2 rounded-lg btn-outline disabled:opacity-50"
+            >
+              {syncingProducts ? "同步中..." : "补齐默认产品"}
+            </button>
+          </div>
+
           {productMessage && (
             <div
               className={`mb-6 p-4 rounded-lg ${
@@ -758,16 +792,16 @@ export default function AdminPage() {
               className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white min-h-[90px]"
               required
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <select
                 value={productForm.category}
-                onChange={(e) => applyCategory(e.target.value)}
+                onChange={(e) => applyParentCategory(e.target.value)}
                 className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
               >
                 <option value="">请选择产品分类</option>
                 {categoryOptions.map((opt) => (
                   <option key={opt.id} value={opt.id}>
-                    {opt.parentName} / {opt.name}
+                    {opt.name}
                   </option>
                 ))}
               </select>
@@ -776,6 +810,13 @@ export default function AdminPage() {
                 value={productForm.tags}
                 onChange={(e) => handleProductInput("tags", e.target.value)}
                 placeholder="标签（逗号分隔）"
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              />
+              <input
+                type="text"
+                value={productForm.subCategory}
+                onChange={(e) => handleProductInput("subCategory", e.target.value)}
+                placeholder="子分类（展示用，例如 AI写作工具，可选）"
                 className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
               />
             </div>

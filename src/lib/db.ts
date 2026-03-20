@@ -59,6 +59,73 @@ function initSchema(database: Database.Database) {
   `);
 }
 
+function buildCategoryParentMap(categoriesJsonPath: string): Map<string, { id: string; name: string }> {
+  const map = new Map<string, { id: string; name: string }>();
+  try {
+    const categories = readJsonFile<any[]>(categoriesJsonPath, []);
+    for (const parent of categories) {
+      const parentId = String(parent?.id ?? "");
+      const parentName = String(parent?.name ?? "");
+      for (const child of parent?.children ?? []) {
+        const childId = String(child?.id ?? "");
+        if (!childId) continue;
+        map.set(childId, { id: parentId, name: parentName });
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return map;
+}
+
+function seedProductsFromJson(
+  database: Database.Database,
+  productsJsonPath: string,
+  categoryParentMap: Map<string, { id: string; name: string }>,
+  mode: "replace" | "ignore"
+): void {
+  const products = readJsonFile<any[]>(productsJsonPath, []);
+  if (!products.length) return;
+
+  const insertKeyword = mode === "replace" ? "OR REPLACE" : "OR IGNORE";
+  const stmt = database.prepare(`
+    INSERT ${insertKeyword} INTO products
+      (id, name, description, category, categoryName, subCategory, tags, platforms, link, featured, actionText, releaseDate, logo)
+    VALUES
+      (@id, @name, @description, @category, @categoryName, @subCategory, @tags, @platforms, @link, @featured, @actionText, @releaseDate, @logo)
+  `);
+
+  const tx = database.transaction((rows: any[]) => {
+    for (const p of rows) {
+      const inputCategoryChildId = String(p?.category ?? "");
+      const parent = inputCategoryChildId
+        ? categoryParentMap.get(inputCategoryChildId)
+        : undefined;
+
+      const categoryValue = parent?.id || (p?.category ?? null);
+      const categoryNameValue = parent?.name || (p?.categoryName ?? null);
+
+      stmt.run({
+        id: String(p.id),
+        name: String(p.name ?? ""),
+        description: String(p.description ?? ""),
+        category: categoryValue ?? null,
+        categoryName: categoryNameValue ?? null,
+        subCategory: p.subCategory ?? null,
+        tags: JSON.stringify(p.tags ?? []),
+        platforms: JSON.stringify(p.platforms ?? []),
+        link: p.link ?? null,
+        featured: p.featured ? 1 : 0,
+        actionText: p.actionText ?? null,
+        releaseDate: p.releaseDate ?? null,
+        logo: p.logo ?? null,
+      });
+    }
+  });
+
+  tx(products);
+}
+
 function seedIfEmpty(database: Database.Database) {
   const productsCount = (database
     .prepare("SELECT COUNT(*) as c FROM products")
@@ -73,35 +140,16 @@ function seedIfEmpty(database: Database.Database) {
   const productsJsonPath = path.join(process.cwd(), "src", "data", "products.json");
   const categoriesJsonPath = path.join(process.cwd(), "src", "data", "categories.json");
   const footerJsonPath = path.join(process.cwd(), "src", "data", "footer.json");
+  const categoryParentMap = buildCategoryParentMap(categoriesJsonPath);
 
   if (productsCount === 0) {
-    const products = readJsonFile<any[]>(productsJsonPath, []);
-    const stmt = database.prepare(`
-      INSERT OR REPLACE INTO products
-      (id, name, description, category, categoryName, subCategory, tags, platforms, link, featured, actionText, releaseDate, logo)
-      VALUES (@id, @name, @description, @category, @categoryName, @subCategory, @tags, @platforms, @link, @featured, @actionText, @releaseDate, @logo)
-    `);
-
-    const tx = database.transaction((rows: any[]) => {
-      for (const p of rows) {
-        stmt.run({
-          id: String(p.id),
-          name: String(p.name ?? ""),
-          description: String(p.description ?? ""),
-          category: p.category ?? null,
-          categoryName: p.categoryName ?? null,
-          subCategory: p.subCategory ?? null,
-          tags: JSON.stringify(p.tags ?? []),
-          platforms: JSON.stringify(p.platforms ?? []),
-          link: p.link ?? null,
-          featured: p.featured ? 1 : 0,
-          actionText: p.actionText ?? null,
-          releaseDate: p.releaseDate ?? null,
-          logo: p.logo ?? null,
-        });
-      }
-    });
-    tx(products);
+    seedProductsFromJson(database, productsJsonPath, categoryParentMap, "replace");
+  } else {
+    // 如果数据库里产品数量不足（例如缺少部分默认产品），补齐缺失项但不覆盖已有内容
+    const expectedProducts = readJsonFile<any[]>(productsJsonPath, []);
+    if (expectedProducts.length > 0 && productsCount < expectedProducts.length) {
+      seedProductsFromJson(database, productsJsonPath, categoryParentMap, "ignore");
+    }
   }
 
   if (categoriesCount === 0) {
@@ -141,5 +189,21 @@ export function getDb() {
   initSchema(dbSingleton);
   seedIfEmpty(dbSingleton);
   return dbSingleton;
+}
+
+export function syncMissingProductsFromJson(): void {
+  const db = getDb();
+  const productsCount = (db.prepare("SELECT COUNT(*) as c FROM products").get() as any).c as number;
+
+  const productsJsonPath = path.join(process.cwd(), "src", "data", "products.json");
+  const categoriesJsonPath = path.join(process.cwd(), "src", "data", "categories.json");
+
+  const expectedProducts = readJsonFile<any[]>(productsJsonPath, []);
+  if (!expectedProducts.length) return;
+
+  if (productsCount < expectedProducts.length) {
+    const categoryParentMap = buildCategoryParentMap(categoriesJsonPath);
+    seedProductsFromJson(db, productsJsonPath, categoryParentMap, "ignore");
+  }
 }
 

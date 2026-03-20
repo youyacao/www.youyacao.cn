@@ -43,7 +43,7 @@ export type CategoryOption = {
   parentName: string;
 };
 
-export const PLATFORM_OPTIONS = ["Windows", "macOS", "Android", "Web应用", "跨平台"] as const;
+export const PLATFORM_OPTIONS = ["Windows", "macOS", "Android", "Web应用", "IOS应用", "鸿蒙应用"] as const;
 
 export type ProductInput = {
   id?: string;
@@ -59,6 +59,11 @@ export type ProductInput = {
   actionText?: string;
   releaseDate?: string;
   logo?: string;
+};
+
+export type CategoryParentOption = {
+  id: string;
+  name: string;
 };
 
 function parseJson<T>(value: any, fallback: T): T {
@@ -104,6 +109,13 @@ export function getAllCategories(): Category[] {
     icon: r.icon ?? undefined,
     description: r.description ?? undefined,
     children: parseJson<CategoryChild[]>(r.children, []),
+  }));
+}
+
+export function getCategoryParentOptions(): CategoryParentOption[] {
+  return getAllCategories().map((c) => ({
+    id: c.id,
+    name: c.name,
   }));
 }
 

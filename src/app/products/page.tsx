@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllCategories, getAllProducts } from "@/lib/catalog";
+import { PLATFORM_OPTIONS, getAllCategories, getAllProducts } from "@/lib/catalog";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default function ProductsPage() {
   const products = getAllProducts();
-  const platforms = ["Windows", "macOS", "Android", "Web应用", "跨平台"];
+  const platforms = [...PLATFORM_OPTIONS];
 
   return (
     <div className="min-h-screen">

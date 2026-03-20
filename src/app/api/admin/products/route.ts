@@ -3,7 +3,7 @@ import {
   createProduct,
   deleteProduct,
   getAllProducts,
-  getCategoryOptions,
+  getCategoryParentOptions,
   PLATFORM_OPTIONS,
   updateProduct,
   type ProductInput,
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
   }
   return NextResponse.json({
     items: getAllProducts(),
-    categoryOptions: getCategoryOptions(),
+    categoryParentOptions: getCategoryParentOptions(),
     platformOptions: [...PLATFORM_OPTIONS],
   });
 }
