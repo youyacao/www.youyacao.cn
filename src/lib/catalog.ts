@@ -36,6 +36,15 @@ export type Category = {
   children: CategoryChild[];
 };
 
+export type CategoryOption = {
+  id: string;
+  name: string;
+  parentId: string;
+  parentName: string;
+};
+
+export const PLATFORM_OPTIONS = ["Windows", "macOS", "Android", "Web应用", "跨平台"] as const;
+
 export type ProductInput = {
   id?: string;
   name: string;
@@ -98,6 +107,21 @@ export function getAllCategories(): Category[] {
   }));
 }
 
+export function getCategoryOptions(): CategoryOption[] {
+  const list: CategoryOption[] = [];
+  for (const parent of getAllCategories()) {
+    for (const child of parent.children) {
+      list.push({
+        id: child.id,
+        name: child.name,
+        parentId: parent.id,
+        parentName: parent.name,
+      });
+    }
+  }
+  return list;
+}
+
 function slugify(value: string): string {
   return value
     .toLowerCase()
@@ -158,5 +182,71 @@ export function createProduct(input: ProductInput): Product {
   });
 
   return product;
+}
+
+export function updateProduct(id: string, input: ProductInput): Product | null {
+  const db = getDb();
+  const existing = db
+    .prepare("SELECT id FROM products WHERE id = ?")
+    .get(id) as { id: string } | undefined;
+  if (!existing) return null;
+
+  const product: Product = {
+    id: input.id?.trim() || id,
+    name: String(input.name ?? "").trim(),
+    description: String(input.description ?? "").trim(),
+    category: input.category?.trim() || undefined,
+    categoryName: input.categoryName?.trim() || undefined,
+    subCategory: input.subCategory?.trim() || undefined,
+    tags: input.tags ?? [],
+    platforms: input.platforms ?? [],
+    link: input.link?.trim() || undefined,
+    featured: Boolean(input.featured),
+    actionText: input.actionText?.trim() || undefined,
+    releaseDate: input.releaseDate?.trim() || undefined,
+    logo: input.logo?.trim() || undefined,
+  };
+
+  db.prepare(`
+      UPDATE products
+      SET
+        id = @nextId,
+        name = @name,
+        description = @description,
+        category = @category,
+        categoryName = @categoryName,
+        subCategory = @subCategory,
+        tags = @tags,
+        platforms = @platforms,
+        link = @link,
+        featured = @featured,
+        actionText = @actionText,
+        releaseDate = @releaseDate,
+        logo = @logo
+      WHERE id = @id
+    `).run({
+    id,
+    nextId: product.id,
+    name: product.name,
+    description: product.description,
+    category: product.category ?? null,
+    categoryName: product.categoryName ?? null,
+    subCategory: product.subCategory ?? null,
+    tags: JSON.stringify(product.tags),
+    platforms: JSON.stringify(product.platforms),
+    link: product.link ?? null,
+    featured: product.featured ? 1 : 0,
+    actionText: product.actionText ?? null,
+    releaseDate: product.releaseDate ?? null,
+    logo: product.logo ?? null,
+  });
+
+  return product;
+}
+
+export function deleteProduct(id: string): boolean {
+  const db = getDb();
+  const result = db.prepare("DELETE FROM products WHERE id = ?").run(id);
+  return result.changes > 0;
 }
 

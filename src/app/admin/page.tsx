@@ -43,6 +43,13 @@ interface ProductItem {
   logo?: string;
 }
 
+interface CategoryOption {
+  id: string;
+  name: string;
+  parentId: string;
+  parentName: string;
+}
+
 interface ProductFormData {
   id: string;
   name: string;
@@ -51,7 +58,7 @@ interface ProductFormData {
   categoryName: string;
   subCategory: string;
   tags: string;
-  platforms: string;
+  platforms: string[];
   link: string;
   featured: boolean;
   actionText: string;
@@ -70,6 +77,9 @@ export default function AdminPage() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [products, setProducts] = useState<ProductItem[]>([]);
+  const [categoryOptions, setCategoryOptions] = useState<CategoryOption[]>([]);
+  const [platformOptions, setPlatformOptions] = useState<string[]>([]);
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [productSaving, setProductSaving] = useState(false);
   const [productMessage, setProductMessage] = useState<{ type: "success" | "error"; text: string } | null>(
     null
@@ -82,7 +92,7 @@ export default function AdminPage() {
     categoryName: "",
     subCategory: "",
     tags: "",
-    platforms: "",
+    platforms: [],
     link: "",
     featured: false,
     actionText: "",
@@ -113,7 +123,11 @@ export default function AdminPage() {
         .then((json) => setData(json)),
       fetch("/api/admin/products")
         .then((res) => res.json())
-        .then((json) => setProducts(Array.isArray(json.items) ? json.items : [])),
+        .then((json) => {
+          setProducts(Array.isArray(json.items) ? json.items : []);
+          setCategoryOptions(Array.isArray(json.categoryOptions) ? json.categoryOptions : []);
+          setPlatformOptions(Array.isArray(json.platformOptions) ? json.platformOptions : []);
+        }),
     ])
       .catch(() => setMessage({ type: "error", text: "加载失败" }))
       .finally(() => setLoading(false));
@@ -215,6 +229,9 @@ export default function AdminPage() {
     setAuthenticated(false);
     setData(null);
     setProducts([]);
+    setCategoryOptions([]);
+    setPlatformOptions([]);
+    setEditingProductId(null);
   };
 
   const handleProductInput = (
@@ -233,19 +250,93 @@ export default function AdminPage() {
       categoryName: "",
       subCategory: "",
       tags: "",
-      platforms: "",
+      platforms: [],
       link: "",
       featured: false,
       actionText: "",
       releaseDate: "",
       logo: "",
     });
+    setEditingProductId(null);
   };
 
   const refreshProducts = async () => {
     const res = await fetch("/api/admin/products");
     const json = await res.json();
     setProducts(Array.isArray(json.items) ? json.items : []);
+    setCategoryOptions(Array.isArray(json.categoryOptions) ? json.categoryOptions : []);
+    setPlatformOptions(Array.isArray(json.platformOptions) ? json.platformOptions : []);
+  };
+
+  const applyCategory = (categoryId: string) => {
+    const option = categoryOptions.find((c) => c.id === categoryId);
+    if (!option) {
+      setProductForm((prev) => ({
+        ...prev,
+        category: "",
+        categoryName: "",
+        subCategory: "",
+      }));
+      return;
+    }
+    setProductForm((prev) => ({
+      ...prev,
+      category: option.id,
+      categoryName: option.parentName,
+      subCategory: option.name,
+    }));
+  };
+
+  const togglePlatform = (platform: string) => {
+    setProductForm((prev) => {
+      const has = prev.platforms.includes(platform);
+      return {
+        ...prev,
+        platforms: has
+          ? prev.platforms.filter((p) => p !== platform)
+          : [...prev.platforms, platform],
+      };
+    });
+  };
+
+  const startEditProduct = (item: ProductItem) => {
+    setEditingProductId(item.id);
+    setProductForm({
+      id: item.id,
+      name: item.name || "",
+      description: item.description || "",
+      category: item.category || "",
+      categoryName: item.categoryName || "",
+      subCategory: item.subCategory || "",
+      tags: item.tags.join(","),
+      platforms: item.platforms || [],
+      link: item.link || "",
+      featured: item.featured,
+      actionText: item.actionText || "",
+      releaseDate: item.releaseDate || "",
+      logo: item.logo || "",
+    });
+    setProductMessage(null);
+  };
+
+  const handleDeleteProduct = async (id: string) => {
+    if (!confirm("确认删除这个产品吗？")) return;
+    setProductMessage(null);
+    try {
+      const res = await fetch(`/api/admin/products?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setProductMessage({ type: "error", text: json.error || "删除失败" });
+        return;
+      }
+      if (editingProductId === id) resetProductForm();
+      setProductMessage({ type: "success", text: "产品已删除" });
+      await refreshProducts();
+    } catch {
+      setProductMessage({ type: "error", text: "删除失败" });
+    }
   };
 
   const handleCreateProduct = async (e: React.FormEvent) => {
@@ -253,10 +344,17 @@ export default function AdminPage() {
     setProductSaving(true);
     setProductMessage(null);
     try {
+      const payload = {
+        ...productForm,
+        tags: productForm.tags,
+        platforms: productForm.platforms,
+      };
       const res = await fetch("/api/admin/products", {
-        method: "POST",
+        method: editingProductId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(productForm),
+        body: JSON.stringify(
+          editingProductId ? { ...payload, targetId: editingProductId } : payload
+        ),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -266,11 +364,14 @@ export default function AdminPage() {
         });
         return;
       }
-      setProductMessage({ type: "success", text: "产品已新增" });
+      setProductMessage({
+        type: "success",
+        text: editingProductId ? "产品已更新" : "产品已新增",
+      });
       resetProductForm();
       await refreshProducts();
     } catch {
-      setProductMessage({ type: "error", text: "新增产品失败" });
+      setProductMessage({ type: "error", text: editingProductId ? "更新产品失败" : "新增产品失败" });
     } finally {
       setProductSaving(false);
     }
@@ -615,8 +716,10 @@ export default function AdminPage() {
         </div>
 
         <div className="bg-tech-card rounded-2xl border border-tech-border p-8 mt-8">
-          <h2 className="text-2xl font-bold text-white mb-2">后台管理 - 新增产品</h2>
-          <p className="text-tech-muted-light mb-6">新增后会立刻写入数据库，并在前台产品页展示</p>
+          <h2 className="text-2xl font-bold text-white mb-2">后台管理 - 产品管理</h2>
+          <p className="text-tech-muted-light mb-6">
+            这里编辑的是统一产品库，首页“精选推荐”和“产品大全”会同步使用同一份数据
+          </p>
 
           {productMessage && (
             <div
@@ -655,30 +758,19 @@ export default function AdminPage() {
               className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white min-h-[90px]"
               required
             />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <input
-                type="text"
-                value={productForm.category}
-                onChange={(e) => handleProductInput("category", e.target.value)}
-                placeholder="分类ID（如 ai-writing）"
-                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
-              />
-              <input
-                type="text"
-                value={productForm.categoryName}
-                onChange={(e) => handleProductInput("categoryName", e.target.value)}
-                placeholder="分类名称（如 AI创作工具类）"
-                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
-              />
-              <input
-                type="text"
-                value={productForm.subCategory}
-                onChange={(e) => handleProductInput("subCategory", e.target.value)}
-                placeholder="子分类（如 AI写作工具）"
-                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
-              />
-            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <select
+                value={productForm.category}
+                onChange={(e) => applyCategory(e.target.value)}
+                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+              >
+                <option value="">请选择产品分类</option>
+                {categoryOptions.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.parentName} / {opt.name}
+                  </option>
+                ))}
+              </select>
               <input
                 type="text"
                 value={productForm.tags}
@@ -686,13 +778,22 @@ export default function AdminPage() {
                 placeholder="标签（逗号分隔）"
                 className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
               />
-              <input
-                type="text"
-                value={productForm.platforms}
-                onChange={(e) => handleProductInput("platforms", e.target.value)}
-                placeholder="平台（逗号分隔，如 Windows,Web应用）"
-                className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
-              />
+            </div>
+
+            <div className="border border-tech-border rounded-lg p-3">
+              <p className="text-sm text-tech-muted-light mb-2">平台支持（固定可选）</p>
+              <div className="flex flex-wrap gap-3">
+                {platformOptions.map((platform) => (
+                  <label key={platform} className="flex items-center gap-2 text-tech-muted-light text-sm">
+                    <input
+                      type="checkbox"
+                      checked={productForm.platforms.includes(platform)}
+                      onChange={() => togglePlatform(platform)}
+                    />
+                    {platform}
+                  </label>
+                ))}
+              </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input
@@ -734,12 +835,21 @@ export default function AdminPage() {
               设为首页精选
             </label>
             <div className="flex justify-end">
+              {editingProductId && (
+                <button
+                  type="button"
+                  onClick={resetProductForm}
+                  className="px-6 py-2.5 rounded-lg border border-tech-border text-tech-muted-light mr-3"
+                >
+                  取消编辑
+                </button>
+              )}
               <button
                 type="submit"
                 disabled={productSaving}
                 className="px-6 py-2.5 rounded-lg btn-primary disabled:opacity-50"
               >
-                {productSaving ? "提交中..." : "新增产品"}
+                {productSaving ? "提交中..." : editingProductId ? "保存修改" : "新增产品"}
               </button>
             </div>
           </form>
@@ -750,11 +860,32 @@ export default function AdminPage() {
               {products.map((item) => (
                 <div
                   key={item.id}
-                  className="px-3 py-2 rounded-lg bg-tech-black border border-tech-border text-sm text-tech-muted-light"
+                  className="px-3 py-2 rounded-lg bg-tech-black border border-tech-border text-sm text-tech-muted-light flex items-center justify-between gap-2"
                 >
-                  <span className="text-white font-medium">{item.name}</span>
-                  <span className="mx-2">·</span>
-                  <span>{item.id}</span>
+                  <div>
+                    <span className="text-white font-medium">{item.name}</span>
+                    <span className="mx-2">·</span>
+                    <span>{item.id}</span>
+                    {item.featured && (
+                      <span className="ml-2 text-accent">[首页精选]</span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => startEditProduct(item)}
+                      className="text-accent hover:text-accent-hover"
+                    >
+                      编辑
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteProduct(item.id)}
+                      className="text-red-400 hover:text-red-300"
+                    >
+                      删除
+                    </button>
+                  </div>
                 </div>
               ))}
               {products.length === 0 && (
