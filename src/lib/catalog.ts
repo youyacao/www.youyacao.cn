@@ -1,6 +1,12 @@
 import "server-only";
 
+import fs from "fs";
+import path from "path";
+
 import { getDb } from "@/lib/db";
+
+const PRODUCTS_JSON = path.join(process.cwd(), "src", "data", "products.json");
+const CATEGORIES_JSON = path.join(process.cwd(), "src", "data", "categories.json");
 
 export type FooterLink = {
   label: string;
@@ -93,29 +99,75 @@ function asCategoryChildren(value: unknown): CategoryChild[] {
     });
 }
 
-export function getAllProducts(): Product[] {
-  const db = getDb();
-  const rows = db.prepare("SELECT * FROM products").all();
+/** DB 不可用时从静态 JSON 读取（与 seed 数据源一致），避免首页 500 */
+function loadProductsFromJsonFallback(): Product[] {
+  try {
+    const raw = JSON.parse(fs.readFileSync(PRODUCTS_JSON, "utf-8")) as unknown;
+    if (!Array.isArray(raw)) return [];
+    return raw.map((p: any) => ({
+      id: String(p?.id ?? ""),
+      name: String(p?.name ?? ""),
+      description: String(p?.description ?? ""),
+      category: p?.category ?? undefined,
+      categoryName: p?.categoryName ?? undefined,
+      subCategory: p?.subCategory ?? undefined,
+      tags: asStringArray(p?.tags),
+      platforms: asStringArray(p?.platforms),
+      link: p?.link ?? undefined,
+      featured: Boolean(p?.featured),
+      actionText: p?.actionText ?? undefined,
+      releaseDate: p?.releaseDate ?? undefined,
+      logo: p?.logo ?? undefined,
+    }));
+  } catch {
+    return [];
+  }
+}
 
-  return rows.map((r: any) => {
-    const tagsParsed = parseJson<unknown>(r.tags, []);
-    const platformsParsed = parseJson<unknown>(r.platforms, []);
-    return {
-      id: String(r.id),
-      name: String(r.name ?? ""),
-      description: String(r.description ?? ""),
-      category: r.category ?? undefined,
-      categoryName: r.categoryName ?? undefined,
-      subCategory: r.subCategory ?? undefined,
-      tags: asStringArray(tagsParsed),
-      platforms: asStringArray(platformsParsed),
-      link: r.link ?? undefined,
-      featured: Boolean(r.featured),
-      actionText: r.actionText ?? undefined,
-      releaseDate: r.releaseDate ?? undefined,
-      logo: r.logo ?? undefined,
-    };
-  });
+function loadCategoriesFromJsonFallback(): Category[] {
+  try {
+    const raw = JSON.parse(fs.readFileSync(CATEGORIES_JSON, "utf-8")) as unknown;
+    if (!Array.isArray(raw)) return [];
+    return raw.map((c: any) => ({
+      id: String(c?.id ?? ""),
+      name: String(c?.name ?? ""),
+      icon: c?.icon ?? undefined,
+      description: c?.description ?? undefined,
+      children: asCategoryChildren(c?.children),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export function getAllProducts(): Product[] {
+  try {
+    const db = getDb();
+    const rows = db.prepare("SELECT * FROM products").all();
+
+    return rows.map((r: any) => {
+      const tagsParsed = parseJson<unknown>(r.tags, []);
+      const platformsParsed = parseJson<unknown>(r.platforms, []);
+      return {
+        id: String(r.id),
+        name: String(r.name ?? ""),
+        description: String(r.description ?? ""),
+        category: r.category ?? undefined,
+        categoryName: r.categoryName ?? undefined,
+        subCategory: r.subCategory ?? undefined,
+        tags: asStringArray(tagsParsed),
+        platforms: asStringArray(platformsParsed),
+        link: r.link ?? undefined,
+        featured: Boolean(r.featured),
+        actionText: r.actionText ?? undefined,
+        releaseDate: r.releaseDate ?? undefined,
+        logo: r.logo ?? undefined,
+      };
+    });
+  } catch (err) {
+    console.error("[catalog] getAllProducts: SQLite failed, using JSON fallback", err);
+    return loadProductsFromJsonFallback();
+  }
 }
 
 export function getFeaturedProducts(): Product[] {
@@ -123,15 +175,20 @@ export function getFeaturedProducts(): Product[] {
 }
 
 export function getAllCategories(): Category[] {
-  const db = getDb();
-  const rows = db.prepare("SELECT * FROM categories").all();
-  return rows.map((r: any) => ({
-    id: String(r.id),
-    name: String(r.name),
-    icon: r.icon ?? undefined,
-    description: r.description ?? undefined,
-    children: asCategoryChildren(parseJson<unknown>(r.children, [])),
-  }));
+  try {
+    const db = getDb();
+    const rows = db.prepare("SELECT * FROM categories").all();
+    return rows.map((r: any) => ({
+      id: String(r.id),
+      name: String(r.name),
+      icon: r.icon ?? undefined,
+      description: r.description ?? undefined,
+      children: asCategoryChildren(parseJson<unknown>(r.children, [])),
+    }));
+  } catch (err) {
+    console.error("[catalog] getAllCategories: SQLite failed, using JSON fallback", err);
+    return loadCategoriesFromJsonFallback();
+  }
 }
 
 export function getCategoryParentOptions(): CategoryParentOption[] {
