@@ -46,20 +46,71 @@ function getEmptyFooterData(): FooterData {
   };
 }
 
+export function normalizeFooterData(raw: unknown): FooterData {
+  const empty = getEmptyFooterData();
+  if (!raw || typeof raw !== "object") return empty;
+
+  const o = raw as Record<string, unknown>;
+  const normalizeLinks = (v: unknown): FooterLink[] => {
+    if (!Array.isArray(v)) return [];
+    return v
+      .filter((x) => x && typeof x === "object")
+      .map((x) => {
+        const l = x as Record<string, unknown>;
+        return {
+          label: typeof l.label === "string" ? l.label : "",
+          href: typeof l.href === "string" ? l.href : "#",
+        };
+      });
+  };
+
+  const aboutUs = o.aboutUs && typeof o.aboutUs === "object" ? (o.aboutUs as Record<string, unknown>) : {};
+  const productsBlock = o.products && typeof o.products === "object" ? (o.products as Record<string, unknown>) : {};
+  const contact = o.contact && typeof o.contact === "object" ? (o.contact as Record<string, unknown>) : {};
+
+  return {
+    aboutUs: {
+      title: typeof aboutUs.title === "string" ? aboutUs.title : empty.aboutUs.title,
+      links: normalizeLinks(aboutUs.links),
+    },
+    products: {
+      title: typeof productsBlock.title === "string" ? productsBlock.title : empty.products.title,
+      links: normalizeLinks(productsBlock.links),
+    },
+    contact: {
+      title: typeof contact.title === "string" ? contact.title : empty.contact.title,
+      customerService:
+        typeof contact.customerService === "string" ? contact.customerService : "",
+      businessCooperation:
+        typeof contact.businessCooperation === "string" ? contact.businessCooperation : "",
+      userGroup: typeof contact.userGroup === "string" ? contact.userGroup : "",
+    },
+    copyright: typeof o.copyright === "string" ? o.copyright : empty.copyright,
+    icp: typeof o.icp === "string" ? o.icp : "",
+    legalLinks: normalizeLinks(o.legalLinks),
+  };
+}
+
 export function getFooterData(): FooterData {
   try {
     const db = getDb();
     const row = db.prepare("SELECT data FROM footer WHERE id = 1").get() as
       | { data: string }
       | undefined;
-    if (row?.data) return JSON.parse(row.data) as FooterData;
+    if (row?.data) {
+      try {
+        return normalizeFooterData(JSON.parse(row.data));
+      } catch {
+        return getEmptyFooterData();
+      }
+    }
   } catch {
     // Fallback: 以 json 兜底（例如首次启动、或数据库不可写的场景）
   }
 
   try {
     const content = fs.readFileSync(FOOTER_PATH, "utf-8");
-    return JSON.parse(content) as FooterData;
+    return normalizeFooterData(JSON.parse(content));
   } catch {
     return getEmptyFooterData();
   }

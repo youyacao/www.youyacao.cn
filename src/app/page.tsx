@@ -80,7 +80,7 @@ export default function HomePage() {
               >
                 <div className="flex items-start gap-6">
                   <div className="w-16 h-16 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent text-2xl font-bold shrink-0">
-                    {product.name.charAt(0)}
+                    {(product.name || "产").charAt(0)}
                   </div>
                   <div className="flex-1">
                     <h3 className="text-xl font-semibold text-white group-hover:text-accent transition-colors mb-2">
@@ -88,7 +88,9 @@ export default function HomePage() {
                     </h3>
                     <p className="text-tech-muted-light mb-4">{product.description}</p>
                     <div className="flex flex-wrap gap-2">
-                      {product.tags.slice(0, 4).map((tag) => (
+                      {(Array.isArray(product.tags) ? product.tags : [])
+                        .slice(0, 4)
+                        .map((tag) => (
                         <span
                           key={tag}
                           className="px-2 py-0.5 text-xs rounded-full bg-accent-dim text-accent border border-accent/20"

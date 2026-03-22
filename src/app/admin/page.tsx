@@ -64,6 +64,20 @@ interface ProductFormData {
   logo: string;
 }
 
+const EMPTY_FOOTER_DATA: FooterData = {
+  aboutUs: { title: "关于我们", links: [] },
+  products: { title: "旗下软件", links: [] },
+  contact: {
+    title: "联系我们",
+    customerService: "",
+    businessCooperation: "",
+    userGroup: "",
+  },
+  copyright: "",
+  icp: "",
+  legalLinks: [],
+};
+
 export default function AdminPage() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
@@ -135,7 +149,10 @@ export default function AdminPage() {
   }, [authenticated]);
 
   const handleSave = async () => {
-    if (!data) return;
+    if (!data) {
+      setMessage({ type: "error", text: "页脚数据未加载完成，无法保存" });
+      return;
+    }
     setSaving(true);
     setMessage(null);
     try {
@@ -451,13 +468,7 @@ export default function AdminPage() {
     );
   }
 
-  if (!data) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-tech-black">
-        <p className="text-red-400">加载失败</p>
-      </div>
-    );
-  }
+  const footerData = data ?? EMPTY_FOOTER_DATA;
 
   return (
     <div className="min-h-screen bg-tech-black py-12">
@@ -497,7 +508,7 @@ export default function AdminPage() {
               关于我们
             </h2>
             <div className="space-y-3">
-              {data.aboutUs.links.map((link, i) => (
+              {footerData.aboutUs.links.map((link, i) => (
                 <div key={i} className="flex gap-2 items-center">
                   <input
                     type="text"
@@ -540,7 +551,7 @@ export default function AdminPage() {
               旗下软件
             </h2>
             <div className="space-y-3">
-              {data.products.links.map((link, i) => (
+              {footerData.products.links.map((link, i) => (
                 <div key={i} className="flex gap-2 items-center">
                   <input
                     type="text"
@@ -589,14 +600,17 @@ export default function AdminPage() {
                 </label>
                 <input
                   type="text"
-                  value={data.contact.customerService}
+                  value={footerData.contact.customerService}
                   onChange={(e) =>
-                    setData({
-                      ...data,
-                      contact: {
-                        ...data.contact,
-                        customerService: e.target.value,
-                      },
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return {
+                        ...base,
+                        contact: {
+                          ...base.contact,
+                          customerService: e.target.value,
+                        },
+                      };
                     })
                   }
                   className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
@@ -608,14 +622,17 @@ export default function AdminPage() {
                 </label>
                 <input
                   type="text"
-                  value={data.contact.businessCooperation}
+                  value={footerData.contact.businessCooperation}
                   onChange={(e) =>
-                    setData({
-                      ...data,
-                      contact: {
-                        ...data.contact,
-                        businessCooperation: e.target.value,
-                      },
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return {
+                        ...base,
+                        contact: {
+                          ...base.contact,
+                          businessCooperation: e.target.value,
+                        },
+                      };
                     })
                   }
                   className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
@@ -627,14 +644,17 @@ export default function AdminPage() {
                 </label>
                 <input
                   type="text"
-                  value={data.contact.userGroup}
+                  value={footerData.contact.userGroup}
                   onChange={(e) =>
-                    setData({
-                      ...data,
-                      contact: {
-                        ...data.contact,
-                        userGroup: e.target.value,
-                      },
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return {
+                        ...base,
+                        contact: {
+                          ...base.contact,
+                          userGroup: e.target.value,
+                        },
+                      };
                     })
                   }
                   className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
@@ -655,9 +675,12 @@ export default function AdminPage() {
                 </label>
                 <input
                   type="text"
-                  value={data.copyright}
+                  value={footerData.copyright}
                   onChange={(e) =>
-                    setData({ ...data, copyright: e.target.value })
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return { ...base, copyright: e.target.value };
+                    })
                   }
                   className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
@@ -668,8 +691,13 @@ export default function AdminPage() {
                 </label>
                 <input
                   type="text"
-                  value={data.icp}
-                  onChange={(e) => setData({ ...data, icp: e.target.value })}
+                  value={footerData.icp}
+                  onChange={(e) =>
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return { ...base, icp: e.target.value };
+                    })
+                  }
                   placeholder="如：京ICP备xxx号"
                   className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
                 />
@@ -683,7 +711,7 @@ export default function AdminPage() {
               法律链接
             </h2>
             <div className="space-y-3">
-              {data.legalLinks.map((link, i) => (
+              {footerData.legalLinks.map((link, i) => (
                 <div key={i} className="flex gap-2 items-center">
                   <input
                     type="text"

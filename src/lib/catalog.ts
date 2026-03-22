@@ -75,25 +75,47 @@ function parseJson<T>(value: any, fallback: T): T {
   }
 }
 
+function asStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map((v) => String(v));
+  return [];
+}
+
+function asCategoryChildren(value: unknown): CategoryChild[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((c) => c && typeof c === "object")
+    .map((c) => {
+      const o = c as Record<string, unknown>;
+      return {
+        id: typeof o.id === "string" ? o.id : String(o.id ?? ""),
+        name: typeof o.name === "string" ? o.name : String(o.name ?? ""),
+      };
+    });
+}
+
 export function getAllProducts(): Product[] {
   const db = getDb();
   const rows = db.prepare("SELECT * FROM products").all();
 
-  return rows.map((r: any) => ({
-    id: String(r.id),
-    name: String(r.name),
-    description: String(r.description),
-    category: r.category ?? undefined,
-    categoryName: r.categoryName ?? undefined,
-    subCategory: r.subCategory ?? undefined,
-    tags: parseJson<string[]>(r.tags, []),
-    platforms: parseJson<string[]>(r.platforms, []),
-    link: r.link ?? undefined,
-    featured: Boolean(r.featured),
-    actionText: r.actionText ?? undefined,
-    releaseDate: r.releaseDate ?? undefined,
-    logo: r.logo ?? undefined,
-  }));
+  return rows.map((r: any) => {
+    const tagsParsed = parseJson<unknown>(r.tags, []);
+    const platformsParsed = parseJson<unknown>(r.platforms, []);
+    return {
+      id: String(r.id),
+      name: String(r.name ?? ""),
+      description: String(r.description ?? ""),
+      category: r.category ?? undefined,
+      categoryName: r.categoryName ?? undefined,
+      subCategory: r.subCategory ?? undefined,
+      tags: asStringArray(tagsParsed),
+      platforms: asStringArray(platformsParsed),
+      link: r.link ?? undefined,
+      featured: Boolean(r.featured),
+      actionText: r.actionText ?? undefined,
+      releaseDate: r.releaseDate ?? undefined,
+      logo: r.logo ?? undefined,
+    };
+  });
 }
 
 export function getFeaturedProducts(): Product[] {
@@ -108,7 +130,7 @@ export function getAllCategories(): Category[] {
     name: String(r.name),
     icon: r.icon ?? undefined,
     description: r.description ?? undefined,
-    children: parseJson<CategoryChild[]>(r.children, []),
+    children: asCategoryChildren(parseJson<unknown>(r.children, [])),
   }));
 }
 
