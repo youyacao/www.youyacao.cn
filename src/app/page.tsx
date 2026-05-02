@@ -1,7 +1,72 @@
 import Link from "next/link";
+import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
+import { YOUYACAO_VIEWER_DOWNLOAD_URL } from "@/lib/site-constants";
 
 export const dynamic = "force-dynamic";
+
+function productCardOpensInNewTab(href: string): boolean {
+  return (
+    /^https?:\/\//i.test(href) &&
+    (/lanzouq\.com/i.test(href) ||
+      /\.(zip|exe|msi)(\?|$)/i.test(href) ||
+      /download\.youyacao\.com/i.test(href))
+  );
+}
+
+function FeaturedProductCard({ product }: { product: Product }) {
+  const href = product.link || "#";
+  const className =
+    "group block bg-tech-card rounded-2xl p-8 border border-tech-border card-hover";
+  const inner = (
+    <>
+      <div className="flex items-start gap-6">
+        <div className="w-16 h-16 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent text-2xl font-bold shrink-0">
+          {(product.name || "产").charAt(0)}
+        </div>
+        <div className="flex-1">
+          <h3 className="text-xl font-semibold text-white group-hover:text-accent transition-colors mb-2">
+            {product.name}
+          </h3>
+          <p className="text-tech-muted-light mb-4">{product.description}</p>
+          <div className="flex flex-wrap gap-2">
+            {(Array.isArray(product.tags) ? product.tags : [])
+              .slice(0, 4)
+              .map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 text-xs rounded-full bg-accent-dim text-accent border border-accent/20"
+                >
+                  {tag}
+                </span>
+              ))}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+
+  if (productCardOpensInNewTab(href)) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {inner}
+      </a>
+    );
+  }
+  if (/^https?:\/\//i.test(href)) {
+    return (
+      <a href={href} rel="noopener noreferrer" className={className}>
+        {inner}
+      </a>
+    );
+  }
+  return <Link href={href} className={className}>{inner}</Link>;
+}
 
 export default function HomePage() {
   const featuredProducts = getFeaturedProducts();
@@ -9,6 +74,37 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* 看图软件 · 显眼推荐条 */}
+      <section className="relative border-b border-accent/35 bg-gradient-to-r from-accent/25 via-accent/10 to-tech-black overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_120%_at_20%_-20%,rgba(34,211,238,0.12),transparent)] pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-1">
+              新品 · 免费桌面端
+            </p>
+            <h2 className="text-xl md:text-2xl font-bold text-white">
+              优雅草免费看图软件 <span className="text-tech-muted-light font-normal text-base">v1.0.0</span>
+            </h2>
+            <p className="text-tech-muted-light text-sm mt-1 max-w-2xl">
+              Windows 本地看图，无广告、无捆绑；多格式浏览与文件夹翻页，NSIS 安装。点击即可前往官方下载页。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={YOUYACAO_VIEWER_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary inline-flex items-center justify-center"
+            >
+              立即下载
+            </a>
+            <Link href="/products" className="btn-outline inline-flex items-center justify-center">
+              在产品大全中查看
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
@@ -28,6 +124,14 @@ export default function HomePage() {
               <Link href="/products" className="btn-primary">
                 浏览全部产品
               </Link>
+              <a
+                href={YOUYACAO_VIEWER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                免费看图软件下载
+              </a>
               <Link href="/about" className="btn-outline">
                 了解更多
               </Link>
@@ -73,35 +177,7 @@ export default function HomePage() {
           </div>
           <div className="grid md:grid-cols-2 gap-8">
             {featuredProducts.map((product) => (
-              <Link
-                key={product.id}
-                href={product.link || "#"}
-                className="group block bg-tech-card rounded-2xl p-8 border border-tech-border card-hover"
-              >
-                <div className="flex items-start gap-6">
-                  <div className="w-16 h-16 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent text-2xl font-bold shrink-0">
-                    {(product.name || "产").charAt(0)}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-white group-hover:text-accent transition-colors mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-tech-muted-light mb-4">{product.description}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {(Array.isArray(product.tags) ? product.tags : [])
-                        .slice(0, 4)
-                        .map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 text-xs rounded-full bg-accent-dim text-accent border border-accent/20"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </Link>
+              <FeaturedProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>

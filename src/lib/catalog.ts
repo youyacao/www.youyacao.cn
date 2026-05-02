@@ -170,8 +170,15 @@ export function getAllProducts(): Product[] {
   }
 }
 
+const FEATURED_FIRST_ID = "youyacao-picture-viewer";
+
 export function getFeaturedProducts(): Product[] {
-  return getAllProducts().filter((p) => p.featured);
+  const list = getAllProducts().filter((p) => p.featured);
+  return list.sort((a, b) => {
+    if (a.id === FEATURED_FIRST_ID) return -1;
+    if (b.id === FEATURED_FIRST_ID) return 1;
+    return 0;
+  });
 }
 
 export function getAllCategories(): Category[] {

@@ -1,5 +1,19 @@
 [
   {
+    "id": "youyacao-picture-viewer",
+    "name": "优雅草免费看图软件",
+    "description": "Windows 桌面本地看图工具，简洁无广告、无多余捆绑。支持 PNG、JPG/GIF（含动图）、WebP、BMP、ICO、SVG；可打开单图或整文件夹、拖放打开；上一张/下一张、缩放与平移。NSIS 安装包，可卸载，可与系统图片格式关联。",
+    "category": "file-mgmt",
+    "categoryName": "效率与生产力工具",
+    "subCategory": "文件管理工具",
+    "tags": ["免费", "无广告", "Windows", "本地看图", "v1.0.0"],
+    "platforms": ["Windows"],
+    "link": "https://youyacao.lanzouq.com/iVL4J3ojfc4d",
+    "featured": true,
+    "actionText": "免费下载",
+    "releaseDate": "2026-05-01"
+  },
+  {
     "id": "writing-hub",
     "name": "优雅草·写作中枢",
     "description": "AI小说优化、开篇6000字诊断、AI成分检测、封面简介检测、原创保护",

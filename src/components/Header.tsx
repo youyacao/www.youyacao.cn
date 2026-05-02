@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { YOUYACAO_VIEWER_DOWNLOAD_URL } from "@/lib/site-constants";
+
 const navLinks = [
   { label: "首页", href: "/" },
   { label: "产品大全", href: "/products" },
@@ -27,7 +29,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -37,6 +39,14 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <a
+              href={YOUYACAO_VIEWER_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-accent/15 border border-accent/40 text-accent font-semibold text-sm hover:bg-accent/25 hover:border-accent/60 transition-colors"
+            >
+              免费看图软件
+            </a>
           </nav>
 
           {/* Mobile menu button */}
@@ -83,6 +93,15 @@ export default function Header() {
                   {link.label}
                 </Link>
               ))}
+              <a
+                href={YOUYACAO_VIEWER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 mx-2 rounded-lg bg-accent/15 border border-accent/40 text-accent font-semibold text-center"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                免费看图软件 · 下载
+              </a>
             </div>
           </nav>
         )}

@@ -107,7 +107,8 @@ export default function ProductsPage() {
                     const link = product.link || "#";
                     const isDownload =
                       /\.(zip|exe|msi|dmg|apk)(\?.*)?$/i.test(link) ||
-                      /download\.youyacao\.com/i.test(link);
+                      /download\.youyacao\.com/i.test(link) ||
+                      /lanzouq\.com/i.test(link);
                     const actionText =
                       product.actionText ||
                       (isDownload ? "下载" : "了解更多");
