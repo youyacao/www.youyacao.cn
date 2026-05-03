@@ -29,6 +29,9 @@ yarn-error.log*
 # vercel
 .vercel
 
-# sqlite / database files
+# sqlite / database files（默认忽略；仓库内仅跟踪一份与 JSON 同步的库）
 *.sqlite
+!src/data/youyacao.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.db
