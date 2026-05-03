@@ -15,6 +15,9 @@ const notoSans = Noto_Sans_SC({
 
 export const metadata: Metadata = {
   title: "优雅草软件大全 - 优雅草科技官方C端软件聚合平台",
+  icons: {
+    icon: "/icon.svg",
+  },
   description:
     "优雅草软件大全是优雅草科技官方C端软件聚合平台，收录自研原创软件产品，涵盖AI创作工具、效率工具、创作者工具等。优雅草科技已在2025年解决基本债务问题，2026年起持续上升，研发投入与产品发布将更积极。本站坚持纯净无广告、长期维护，绝不接第三方广告，致力于构建高质量创作与生产力生态。",
   keywords:
