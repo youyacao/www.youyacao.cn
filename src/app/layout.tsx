@@ -4,6 +4,9 @@ import { Noto_Sans_SC } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+/** 全站读 SQLite / 动态页，避免构建期或 CDN 把带数据的 HTML 当成静态页缓存 */
+export const dynamic = "force-dynamic";
+
 const notoSans = Noto_Sans_SC({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],

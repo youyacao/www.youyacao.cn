@@ -4,10 +4,13 @@ import Database from "better-sqlite3";
 import fs from "fs";
 import path from "path";
 
-const DB_PATH =
-  process.env.SQLITE_PATH || path.join(process.cwd(), "src", "data", "youyacao.sqlite");
+function resolveDbPath(): string {
+  return process.env.SQLITE_PATH || path.join(process.cwd(), "src", "data", "youyacao.sqlite");
+}
 
 let dbSingleton: Database.Database | null = null;
+/** 与当前连接对应的库文件 mtime；文件被部署替换后需重连才能读到新数据 */
+let dbSingletonMtimeMs = 0;
 
 function readJsonFile<T>(filePath: string, fallback: T): T {
   try {
@@ -182,12 +185,34 @@ function seedIfEmpty(database: Database.Database) {
   }
 }
 
+function statMtimeMs(filePath: string): number {
+  try {
+    return fs.statSync(filePath).mtimeMs;
+  } catch {
+    return 0;
+  }
+}
+
 export function getDb() {
+  const dbPath = resolveDbPath();
+  const diskMtime = statMtimeMs(dbPath);
+
+  if (dbSingleton && diskMtime !== dbSingletonMtimeMs) {
+    try {
+      dbSingleton.close();
+    } catch {
+      // ignore
+    }
+    dbSingleton = null;
+  }
+
   if (dbSingleton) return dbSingleton;
-  ensureDirExists(DB_PATH);
-  dbSingleton = new Database(DB_PATH);
+
+  ensureDirExists(dbPath);
+  dbSingleton = new Database(dbPath);
   initSchema(dbSingleton);
   seedIfEmpty(dbSingleton);
+  dbSingletonMtimeMs = statMtimeMs(dbPath);
   return dbSingleton;
 }
 

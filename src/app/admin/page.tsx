@@ -769,7 +769,8 @@ export default function AdminPage() {
         <div className="bg-tech-card rounded-2xl border border-tech-border p-8 mt-8">
           <h2 className="text-2xl font-bold text-white mb-2">后台管理 - 产品管理</h2>
           <p className="text-tech-muted-light mb-6">
-            这里编辑的是统一产品库，首页“精选推荐”和“产品大全”会同步使用同一份数据
+            统一产品库：「产品大全」展示<strong className="text-gray-200">全部</strong>产品；首页「精选推荐」
+            <strong className="text-gray-200">仅展示</strong>勾选了「设为首页精选」的产品，新加产品若未勾选则不会出现在首页。
           </p>
 
           <div className="mb-6">
