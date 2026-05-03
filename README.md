@@ -35,6 +35,22 @@
 - 📄 **关于我们**：平台说明、安全说明、更新机制
 - 🔧 **后台管理**：底部文字内容管理（`/admin`）
 
+## 截图演示
+
+以下为线上或管理相关界面截图（外链图床；若地址失效可将图片放入仓库 `docs/screenshots/` 后改为相对路径引用）。
+
+![截图 1](https://qiniudoccun.youyacao.com/showdoc_0366ad3353a2918416273b230be698e0.png)
+
+![截图 2](https://qiniudoccun.youyacao.com/showdoc_90a992db378e39a5cd97e1387d865826.png)
+
+![截图 3](https://qiniudoccun.youyacao.com/showdoc_780cd6b46560c6ca52874836169a4bcd.png)
+
+![截图 4](https://qiniudoccun.youyacao.com/showdoc_e32f4142f4709dd35c666d66639d4d06.png)
+
+![截图 5](https://qiniudoccun.youyacao.com/showdoc_2b37e6ecd05441130e65a41601203d33.png)
+
+![截图 6](https://qiniudoccun.youyacao.com/showdoc_b7defcbc07318b7f8c69cd98a92fe795.png)
+
 ## 本地开发环境与运行
 
 ### 环境要求
