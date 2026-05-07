@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_SC } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import La51Analytics from "@/components/La51Analytics";
 
 /** 全站读 SQLite / 动态页，避免构建期或 CDN 把带数据的 HTML 当成静态页缓存 */
 export const dynamic = "force-dynamic";
@@ -37,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className={notoSans.variable}>
       <body className="font-sans min-h-screen flex flex-col bg-tech-black text-gray-100">
+        <La51Analytics />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
