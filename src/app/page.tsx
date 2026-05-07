@@ -1,7 +1,14 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import { YOUYACAO_VIEWER_DOWNLOAD_URL } from "@/lib/site-constants";
+import GongxinCheckPromo from "@/components/GongxinCheckPromo";
+import {
+  GONGXIN_CHECK_URL_H5,
+  GONGXIN_CHECK_URL_PC,
+  YOUYACAO_VIEWER_DOWNLOAD_URL,
+} from "@/lib/site-constants";
+
+const GONGXIN_PRODUCT_ID = "yacyer-gongxin-check";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +53,35 @@ function FeaturedProductCard({ product }: { product: Product }) {
     </>
   );
 
+  if (product.id === GONGXIN_PRODUCT_ID) {
+    return (
+      <div className="bg-tech-card rounded-2xl p-8 border border-accent/40 card-hover ring-1 ring-accent/20">
+        {inner}
+        <p className="text-tech-muted text-xs mt-4 leading-relaxed border-t border-tech-border pt-4">
+          公测期暂未收费；后续若成本持续走高可能收取少量费用，正式收费前将提前公告。请根据使用场景选择入口：电脑大屏用 PC，外出随手查用手机。
+        </p>
+        <div className="mt-4 flex flex-col sm:flex-row flex-wrap gap-3">
+          <a
+            href={GONGXIN_CHECK_URL_PC}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary inline-flex items-center justify-center text-center"
+          >
+            打开 PC 网页端（gxcpc.youyacao.com）
+          </a>
+          <a
+            href={GONGXIN_CHECK_URL_H5}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline inline-flex items-center justify-center text-center border-accent/50 text-accent"
+          >
+            打开手机 H5（gxch5.youyacao.com）
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   if (productCardOpensInNewTab(href)) {
     return (
       <a
@@ -74,13 +110,15 @@ export default function HomePage() {
 
   return (
     <div>
+      <GongxinCheckPromo variant="banner" />
+
       {/* 看图软件 · 显眼推荐条 */}
-      <section className="relative border-b border-accent/35 bg-gradient-to-r from-accent/25 via-accent/10 to-tech-black overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_120%_at_20%_-20%,rgba(34,211,238,0.12),transparent)] pointer-events-none" />
+      <section className="relative border-b border-tech-border bg-gradient-to-r from-tech-card/90 via-tech-black to-tech-black overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_120%_at_20%_-20%,rgba(34,211,238,0.08),transparent)] pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-1">
-              新品 · 免费桌面端
+            <p className="text-xs font-semibold uppercase tracking-wider text-tech-muted-light mb-1">
+              桌面工具 · 免费看图
             </p>
             <h2 className="text-xl md:text-2xl font-bold text-white">
               优雅草免费看图软件 <span className="text-tech-muted-light font-normal text-base">v1.0.0</span>
@@ -124,6 +162,22 @@ export default function HomePage() {
               <Link href="/products" className="btn-primary">
                 浏览全部产品
               </Link>
+              <a
+                href={GONGXIN_CHECK_URL_PC}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline border-accent/50 text-accent hover:bg-accent/10"
+              >
+                公信查 · PC 网页
+              </a>
+              <a
+                href={GONGXIN_CHECK_URL_H5}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline border-accent/50 text-accent hover:bg-accent/10"
+              >
+                公信查 · 手机 H5
+              </a>
               <a
                 href={YOUYACAO_VIEWER_DOWNLOAD_URL}
                 target="_blank"

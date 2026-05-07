@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { PLATFORM_OPTIONS, getAllCategories, getAllProducts } from "@/lib/catalog";
+import GongxinCheckPromo from "@/components/GongxinCheckPromo";
+import {
+  GONGXIN_CHECK_URL_H5,
+  GONGXIN_CHECK_URL_PC,
+} from "@/lib/site-constants";
+
+const GONGXIN_PRODUCT_ID = "yacyer-gongxin-check";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
@@ -10,17 +17,24 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default function ProductsPage() {
-  const products = getAllProducts();
+  const products = [...getAllProducts()].sort((a, b) => {
+    if (a.id === GONGXIN_PRODUCT_ID) return -1;
+    if (b.id === GONGXIN_PRODUCT_ID) return 1;
+    return 0;
+  });
   const platforms = [...PLATFORM_OPTIONS];
 
   return (
     <div className="min-h-screen">
+      <GongxinCheckPromo variant="banner" />
+
       {/* Header */}
       <div className="border-b border-tech-border bg-tech-darker py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">产品大全</h1>
           <p className="text-tech-muted-light max-w-2xl">
-            优雅草科技自研软件一览，涵盖AI创作工具、创作者工具、效率工具等
+            优雅草科技自研软件一览，涵盖 AI 创作、创作者工具、效率工具与<strong className="text-accent">最新主推 · 优雅草·公信查</strong>
+            （见上方入口与列表首条）等。
           </p>
         </div>
       </div>
@@ -67,7 +81,11 @@ export default function ProductsPage() {
             <article
               key={product.id}
               id={product.category}
-              className="bg-tech-card rounded-2xl p-8 border border-tech-border hover:border-accent/50 transition-colors card-hover"
+              className={`bg-tech-card rounded-2xl p-8 border transition-colors card-hover ${
+                product.id === GONGXIN_PRODUCT_ID
+                  ? "border-accent/45 ring-1 ring-accent/15 hover:border-accent/60"
+                  : "border-tech-border hover:border-accent/50"
+              }`}
             >
               <div className="flex flex-col md:flex-row md:items-start gap-6">
                 <div className="w-20 h-20 rounded-xl bg-accent/20 border border-accent/30 flex items-center justify-center text-accent text-3xl font-bold shrink-0">
@@ -109,16 +127,46 @@ export default function ProductsPage() {
                       /\.(zip|exe|msi|dmg|apk)(\?.*)?$/i.test(link) ||
                       /download\.youyacao\.com/i.test(link) ||
                       /lanzouq\.com/i.test(link);
+                    const isExternalHttp = /^https?:\/\//i.test(link);
+                    const openInNewTab = isDownload || isExternalHttp;
                     const actionText =
                       product.actionText ||
                       (isDownload ? "下载" : "了解更多");
+
+                    if (product.id === GONGXIN_PRODUCT_ID) {
+                      return (
+                        <div className="space-y-3">
+                          <p className="text-tech-muted text-xs leading-relaxed">
+                            公测期暂未收费；后续若成本持续走高可能收取少量费用，正式收费前将提前公告。请按设备选择入口（点击在新标签页打开）。
+                          </p>
+                          <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                            <a
+                              href={GONGXIN_CHECK_URL_PC}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-primary inline-flex items-center justify-center text-sm px-5 py-2.5"
+                            >
+                              打开 PC 网页端
+                            </a>
+                            <a
+                              href={GONGXIN_CHECK_URL_H5}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn-outline inline-flex items-center justify-center text-sm px-5 py-2.5 border-accent/50 text-accent"
+                            >
+                              打开手机 H5
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    }
 
                     return (
                       <Link
                         href={link}
                         className="inline-flex items-center text-accent font-medium hover:text-accent-hover"
-                        target={isDownload ? "_blank" : undefined}
-                        rel={isDownload ? "noreferrer" : undefined}
+                        target={openInNewTab ? "_blank" : undefined}
+                        rel={openInNewTab ? "noopener noreferrer" : undefined}
                       >
                         {actionText}
                         <svg

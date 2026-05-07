@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { YOUYACAO_VIEWER_DOWNLOAD_URL } from "@/lib/site-constants";
+import {
+  GONGXIN_CHECK_URL_H5,
+  GONGXIN_CHECK_URL_PC,
+  YOUYACAO_VIEWER_DOWNLOAD_URL,
+} from "@/lib/site-constants";
 
 const navLinks = [
   { label: "首页", href: "/" },
@@ -39,14 +43,36 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href={YOUYACAO_VIEWER_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg bg-accent/15 border border-accent/40 text-accent font-semibold text-sm hover:bg-accent/25 hover:border-accent/60 transition-colors"
-            >
-              免费看图软件
-            </a>
+            <div className="flex items-center gap-2">
+              <div className="flex rounded-lg border border-accent/45 overflow-hidden shadow-sm shadow-accent/10">
+                <a
+                  href={GONGXIN_CHECK_URL_PC}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1.5 text-xs font-semibold bg-accent/20 text-accent hover:bg-accent/30 transition-colors"
+                  title="公信查 PC 网页端"
+                >
+                  公信查·PC
+                </a>
+                <a
+                  href={GONGXIN_CHECK_URL_H5}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-2.5 py-1.5 text-xs font-semibold bg-tech-card text-accent hover:bg-accent/15 border-l border-accent/30 transition-colors"
+                  title="公信查 手机 H5"
+                >
+                  手机
+                </a>
+              </div>
+              <a
+                href={YOUYACAO_VIEWER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-accent/15 border border-accent/40 text-accent font-semibold text-sm hover:bg-accent/25 hover:border-accent/60 transition-colors"
+              >
+                免费看图软件
+              </a>
+            </div>
           </nav>
 
           {/* Mobile menu button */}
@@ -93,6 +119,26 @@ export default function Header() {
                   {link.label}
                 </Link>
               ))}
+              <div className="flex gap-2 mx-2">
+                <a
+                  href={GONGXIN_CHECK_URL_PC}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-2 rounded-lg bg-accent/20 border border-accent/45 text-accent font-semibold text-center text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  公信查 · PC
+                </a>
+                <a
+                  href={GONGXIN_CHECK_URL_H5}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 py-2 rounded-lg bg-tech-card border border-accent/40 text-accent font-semibold text-center text-sm"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  公信查 · 手机
+                </a>
+              </div>
               <a
                 href={YOUYACAO_VIEWER_DOWNLOAD_URL}
                 target="_blank"

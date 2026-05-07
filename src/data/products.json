@@ -1,5 +1,19 @@
 [
   {
+    "id": "yacyer-gongxin-check",
+    "name": "优雅草·公信查",
+    "description": "非官方、民间参考的公开信息辅助查询：协助防范冒充公职人员等诈骗，对已公开的政务与媒体线索做归纳提示；在合规前提下提供招考与编制结构等公开层面的检索路径说明（重要结论请以官方渠道为准）。当前公测暂未收费。",
+    "category": "beta",
+    "categoryName": "开源实验产品区",
+    "subCategory": "Beta测试产品",
+    "tags": ["最新主推", "公测", "防诈参考", "招考参考", "PC+H5"],
+    "platforms": ["Web应用"],
+    "link": "https://gxcpc.youyacao.com",
+    "featured": true,
+    "actionText": "打开 PC 网页版",
+    "releaseDate": "2026-05-06"
+  },
+  {
     "id": "youyacao-picture-viewer",
     "name": "优雅草免费看图软件",
     "description": "Windows 桌面本地看图工具，简洁无广告、无多余捆绑。支持 PNG、JPG/GIF（含动图）、WebP、BMP、ICO、SVG；可打开单图或整文件夹、拖放打开；上一张/下一张、缩放与平移。NSIS 安装包，可卸载，可与系统图片格式关联。",

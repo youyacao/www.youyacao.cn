@@ -1,13 +1,19 @@
 import Link from "next/link";
 import type { FooterData } from "@/lib/footer";
+import GongxinCheckPromo from "@/components/GongxinCheckPromo";
 
 interface FooterContentProps {
   data: FooterData;
 }
 
+function isExternalHref(href: string) {
+  return /^https?:\/\//i.test(href);
+}
+
 export default function FooterContent({ data }: FooterContentProps) {
   return (
     <footer className="bg-tech-darker border-t border-tech-border text-gray-300">
+      <GongxinCheckPromo variant="footer" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* 关于我们 */}
@@ -33,12 +39,23 @@ export default function FooterContent({ data }: FooterContentProps) {
             <ul className="space-y-2">
               {data.products.links.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-tech-muted-light hover:text-accent transition-colors"
-                  >
-                    {link.label}
-                  </Link>
+                  {isExternalHref(link.href) ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-tech-muted-light hover:text-accent transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-tech-muted-light hover:text-accent transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -170,14 +170,22 @@ export function getAllProducts(): Product[] {
   }
 }
 
-const FEATURED_FIRST_ID = "youyacao-picture-viewer";
+/** 精选区展示顺序：公信查为当前最新主推，其余保持相对稳定 */
+const FEATURED_ORDER: string[] = [
+  "yacyer-gongxin-check",
+  "youyacao-picture-viewer",
+];
 
 export function getFeaturedProducts(): Product[] {
   const list = getAllProducts().filter((p) => p.featured);
+  const orderMap = new Map<string, number>(
+    FEATURED_ORDER.map((id, index) => [id, index])
+  );
   return list.sort((a, b) => {
-    if (a.id === FEATURED_FIRST_ID) return -1;
-    if (b.id === FEATURED_FIRST_ID) return 1;
-    return 0;
+    const ia = orderMap.get(a.id) ?? 100;
+    const ib = orderMap.get(b.id) ?? 100;
+    if (ia !== ib) return ia - ib;
+    return (a.name || "").localeCompare(b.name || "", "zh-CN");
   });
 }
 

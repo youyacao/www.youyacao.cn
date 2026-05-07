@@ -1,3 +1,9 @@
 /** 优雅草免费看图软件 · 官方下载（蓝奏云） */
 export const YOUYACAO_VIEWER_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/iVL4J3ojfc4d" as const;
+
+/** 优雅草·公信查 · PC 网页端 */
+export const GONGXIN_CHECK_URL_PC = "https://gxcpc.youyacao.com" as const;
+
+/** 优雅草·公信查 · 手机 H5 */
+export const GONGXIN_CHECK_URL_H5 = "https://gxch5.youyacao.com" as const;
