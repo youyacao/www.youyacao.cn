@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   GONGXIN_CHECK_URL_H5,
   GONGXIN_CHECK_URL_PC,
+  YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
   YOUYACAO_VIEWER_DOWNLOAD_URL,
 } from "@/lib/site-constants";
 
@@ -44,6 +45,15 @@ export default function Header() {
               </Link>
             ))}
             <div className="flex items-center gap-2">
+              <a
+                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-semibold text-sm hover:bg-emerald-500/30 transition-colors"
+                title="优雅草进程管理器 · 最新发布"
+              >
+                进程管理器
+              </a>
               <div className="flex rounded-lg border border-accent/45 overflow-hidden shadow-sm shadow-accent/10">
                 <a
                   href={GONGXIN_CHECK_URL_PC}
@@ -119,6 +129,15 @@ export default function Header() {
                   {link.label}
                 </Link>
               ))}
+              <a
+                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 mx-2 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-semibold text-center"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                进程管理器 · 下载（最新）
+              </a>
               <div className="flex gap-2 mx-2">
                 <a
                   href={GONGXIN_CHECK_URL_PC}

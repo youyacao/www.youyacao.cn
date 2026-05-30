@@ -170,11 +170,24 @@ export function getAllProducts(): Product[] {
   }
 }
 
-/** 精选区展示顺序：公信查为当前最新主推，其余保持相对稳定 */
-const FEATURED_ORDER: string[] = [
+/** 首页精选与产品大全置顶顺序（靠前为最新主推） */
+export const PRODUCT_DISPLAY_ORDER: string[] = [
+  "youyacao-process-manager",
   "yacyer-gongxin-check",
   "youyacao-picture-viewer",
 ];
+
+const FEATURED_ORDER = PRODUCT_DISPLAY_ORDER;
+
+export function sortProductsForDisplay(products: Product[]): Product[] {
+  const orderMap = new Map(PRODUCT_DISPLAY_ORDER.map((id, index) => [id, index]));
+  return [...products].sort((a, b) => {
+    const ia = orderMap.get(a.id) ?? 100;
+    const ib = orderMap.get(b.id) ?? 100;
+    if (ia !== ib) return ia - ib;
+    return (a.name || "").localeCompare(b.name || "", "zh-CN");
+  });
+}
 
 export function getFeaturedProducts(): Product[] {
   const list = getAllProducts().filter((p) => p.featured);

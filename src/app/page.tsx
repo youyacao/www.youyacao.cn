@@ -2,9 +2,11 @@ import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
 import GongxinCheckPromo from "@/components/GongxinCheckPromo";
+import ProcessManagerPromo from "@/components/ProcessManagerPromo";
 import {
   GONGXIN_CHECK_URL_H5,
   GONGXIN_CHECK_URL_PC,
+  YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
   YOUYACAO_VIEWER_DOWNLOAD_URL,
 } from "@/lib/site-constants";
 
@@ -110,6 +112,7 @@ export default function HomePage() {
 
   return (
     <div>
+      <ProcessManagerPromo variant="banner" />
       <GongxinCheckPromo variant="banner" />
 
       {/* 看图软件 · 显眼推荐条 */}
@@ -159,7 +162,15 @@ export default function HomePage() {
               健康可持续发展，未来将涉及更多领域。优雅草科技研发人员均为可沉下心来安心搞研发的人。
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/products" className="btn-primary">
+              <a
+                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                进程管理器 · 免费下载
+              </a>
+              <Link href="/products" className="btn-outline">
                 浏览全部产品
               </Link>
               <a

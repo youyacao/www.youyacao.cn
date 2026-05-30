@@ -1,12 +1,19 @@
 import Link from "next/link";
-import { PLATFORM_OPTIONS, getAllCategories, getAllProducts } from "@/lib/catalog";
+import {
+  PLATFORM_OPTIONS,
+  getAllCategories,
+  getAllProducts,
+  sortProductsForDisplay,
+} from "@/lib/catalog";
 import GongxinCheckPromo from "@/components/GongxinCheckPromo";
+import ProcessManagerPromo from "@/components/ProcessManagerPromo";
 import {
   GONGXIN_CHECK_URL_H5,
   GONGXIN_CHECK_URL_PC,
 } from "@/lib/site-constants";
 
 const GONGXIN_PRODUCT_ID = "yacyer-gongxin-check";
+const PROCESS_MANAGER_PRODUCT_ID = "youyacao-process-manager";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
@@ -17,15 +24,12 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default function ProductsPage() {
-  const products = [...getAllProducts()].sort((a, b) => {
-    if (a.id === GONGXIN_PRODUCT_ID) return -1;
-    if (b.id === GONGXIN_PRODUCT_ID) return 1;
-    return 0;
-  });
+  const products = sortProductsForDisplay(getAllProducts());
   const platforms = [...PLATFORM_OPTIONS];
 
   return (
     <div className="min-h-screen">
+      <ProcessManagerPromo variant="banner" />
       <GongxinCheckPromo variant="banner" />
 
       {/* Header */}
@@ -33,8 +37,8 @@ export default function ProductsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">产品大全</h1>
           <p className="text-tech-muted-light max-w-2xl">
-            优雅草科技自研软件一览，涵盖 AI 创作、创作者工具、效率工具与<strong className="text-accent">最新主推 · 优雅草·公信查</strong>
-            （见上方入口与列表首条）等。
+            优雅草科技自研软件一览，涵盖 AI 创作、创作者工具、效率工具；<strong className="text-accent">最新发布 · 优雅草进程管理器</strong>
+            见列表首条与上方下载入口，<strong className="text-accent">优雅草·公信查</strong>见上方双端入口。
           </p>
         </div>
       </div>
@@ -80,8 +84,9 @@ export default function ProductsPage() {
           {products.map((product) => (
             <article
               key={product.id}
-              id={product.category}
+              id={product.id}
               className={`bg-tech-card rounded-2xl p-8 border transition-colors card-hover ${
+                product.id === PROCESS_MANAGER_PRODUCT_ID ||
                 product.id === GONGXIN_PRODUCT_ID
                   ? "border-accent/45 ring-1 ring-accent/15 hover:border-accent/60"
                   : "border-tech-border hover:border-accent/50"

@@ -1,5 +1,19 @@
 [
   {
+    "id": "youyacao-process-manager",
+    "name": "优雅草进程管理器",
+    "description": "Windows 10/11（x64）免费单机版进程管理工具：列表查看进程名、PID、CPU、内存、端口与路径，支持实时搜索与自动刷新；可结束异常进程，展示 TCP/UDP 与网络连接；支持按进程或按文件解除占用（需管理员权限），可选资源管理器右键菜单。Inno Setup 安装包，面向开发者与运维日常排障。",
+    "category": "desktop-tools",
+    "categoryName": "效率与生产力工具",
+    "subCategory": "桌面效率工具",
+    "tags": ["最新发布", "免费", "Windows", "进程管理", "解除占用", "v0.1.0"],
+    "platforms": ["Windows"],
+    "link": "https://youyacao.lanzouq.com/imOtj3qot6rg",
+    "featured": true,
+    "actionText": "免费下载",
+    "releaseDate": "2026-05-30"
+  },
+  {
     "id": "yacyer-gongxin-check",
     "name": "优雅草·公信查",
     "description": "非官方、民间参考的公开信息辅助查询：协助防范冒充公职人员等诈骗，对已公开的政务与媒体线索做归纳提示；在合规前提下提供招考与编制结构等公开层面的检索路径说明（重要结论请以官方渠道为准）。当前公测暂未收费。",
