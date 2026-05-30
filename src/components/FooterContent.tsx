@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { FooterData } from "@/lib/footer";
-import GongxinCheckPromo from "@/components/GongxinCheckPromo";
 import ProcessManagerPromo from "@/components/ProcessManagerPromo";
 
 interface FooterContentProps {
@@ -15,7 +14,6 @@ export default function FooterContent({ data }: FooterContentProps) {
   return (
     <footer className="bg-tech-darker border-t border-tech-border text-gray-300">
       <ProcessManagerPromo variant="footer" />
-      <GongxinCheckPromo variant="footer" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* 关于我们 */}

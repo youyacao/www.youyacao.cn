@@ -20,7 +20,7 @@
     "category": "beta",
     "categoryName": "开源实验产品区",
     "subCategory": "Beta测试产品",
-    "tags": ["最新主推", "公测", "防诈参考", "招考参考", "PC+H5"],
+    "tags": ["公测", "防诈参考", "招考参考", "PC+H5"],
     "platforms": ["Web应用"],
     "link": "https://gxcpc.youyacao.com",
     "featured": true,
@@ -80,6 +80,20 @@
     "featured": true,
     "logo": "/logos/yeditor.svg",
     "releaseDate": "2025-02-26"
+  },
+  {
+    "id": "youyacao-md-editor",
+    "name": "优雅草 Markdown 编辑器 SDK",
+    "description": "youyacao-md-editor：专为 Markdown 的轻量可嵌入编辑器 SDK，左侧 textarea 编辑、右侧实时安全预览（HTML 转义与 URL 白名单）。支持工具栏命令、单张/多张图片上传、光标与选区保持、编辑/预览滚动同步；仅需引入 dist 下 CSS 与 UMD JS，零构建依赖即可集成。与 yeditor 同系「轻量、开箱即用」方向，免费开源；官方在线演示与体验见 mdeditor.youyacao.com。",
+    "category": "text-edit",
+    "categoryName": "创作者工具类",
+    "subCategory": "文本编辑工具",
+    "tags": ["Markdown", "SDK", "实时预览", "开源", "零依赖"],
+    "platforms": ["Web应用"],
+    "link": "https://mdeditor.youyacao.com/",
+    "featured": true,
+    "actionText": "打开官方演示",
+    "releaseDate": "2026-03-21"
   },
   {
     "id": "pushtool",

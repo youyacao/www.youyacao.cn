@@ -170,11 +170,16 @@ export function getAllProducts(): Product[] {
   }
 }
 
-/** 首页精选与产品大全置顶顺序（靠前为最新主推） */
+/** 产品大全与精选区排序（靠前优先；md-editor 与 yeditor 相邻，补发产品不置顶） */
 export const PRODUCT_DISPLAY_ORDER: string[] = [
   "youyacao-process-manager",
   "yacyer-gongxin-check",
   "youyacao-picture-viewer",
+  "writing-hub",
+  "supernatural-music",
+  "yeditor",
+  "youyacao-md-editor",
+  "pushtool",
 ];
 
 const FEATURED_ORDER = PRODUCT_DISPLAY_ORDER;

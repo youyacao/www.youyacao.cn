@@ -1,16 +1,11 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import GongxinCheckPromo from "@/components/GongxinCheckPromo";
 import ProcessManagerPromo from "@/components/ProcessManagerPromo";
 import {
-  GONGXIN_CHECK_URL_H5,
-  GONGXIN_CHECK_URL_PC,
   YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
   YOUYACAO_VIEWER_DOWNLOAD_URL,
 } from "@/lib/site-constants";
-
-const GONGXIN_PRODUCT_ID = "yacyer-gongxin-check";
 
 export const dynamic = "force-dynamic";
 
@@ -55,35 +50,6 @@ function FeaturedProductCard({ product }: { product: Product }) {
     </>
   );
 
-  if (product.id === GONGXIN_PRODUCT_ID) {
-    return (
-      <div className="bg-tech-card rounded-2xl p-8 border border-accent/40 card-hover ring-1 ring-accent/20">
-        {inner}
-        <p className="text-tech-muted text-xs mt-4 leading-relaxed border-t border-tech-border pt-4">
-          公测期暂未收费；后续若成本持续走高可能收取少量费用，正式收费前将提前公告。请根据使用场景选择入口：电脑大屏用 PC，外出随手查用手机。
-        </p>
-        <div className="mt-4 flex flex-col sm:flex-row flex-wrap gap-3">
-          <a
-            href={GONGXIN_CHECK_URL_PC}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary inline-flex items-center justify-center text-center"
-          >
-            打开 PC 网页端（gxcpc.youyacao.com）
-          </a>
-          <a
-            href={GONGXIN_CHECK_URL_H5}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline inline-flex items-center justify-center text-center border-accent/50 text-accent"
-          >
-            打开手机 H5（gxch5.youyacao.com）
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   if (productCardOpensInNewTab(href)) {
     return (
       <a
@@ -98,7 +64,12 @@ function FeaturedProductCard({ product }: { product: Product }) {
   }
   if (/^https?:\/\//i.test(href)) {
     return (
-      <a href={href} rel="noopener noreferrer" className={className}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
         {inner}
       </a>
     );
@@ -113,7 +84,6 @@ export default function HomePage() {
   return (
     <div>
       <ProcessManagerPromo variant="banner" />
-      <GongxinCheckPromo variant="banner" />
 
       {/* 看图软件 · 显眼推荐条 */}
       <section className="relative border-b border-tech-border bg-gradient-to-r from-tech-card/90 via-tech-black to-tech-black overflow-hidden">
@@ -173,22 +143,6 @@ export default function HomePage() {
               <Link href="/products" className="btn-outline">
                 浏览全部产品
               </Link>
-              <a
-                href={GONGXIN_CHECK_URL_PC}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline border-accent/50 text-accent hover:bg-accent/10"
-              >
-                公信查 · PC 网页
-              </a>
-              <a
-                href={GONGXIN_CHECK_URL_H5}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline border-accent/50 text-accent hover:bg-accent/10"
-              >
-                公信查 · 手机 H5
-              </a>
               <a
                 href={YOUYACAO_VIEWER_DOWNLOAD_URL}
                 target="_blank"
