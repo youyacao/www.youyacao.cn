@@ -1,3 +1,7 @@
+/** 优雅草断网急救箱 · 官方下载（蓝奏云） */
+export const YOUYACAO_NET_REVIVER_DOWNLOAD_URL =
+  "https://youyacao.lanzouq.com/iQlXu3ry78wh" as const;
+
 /** 优雅草进程管理器 · 官方下载（蓝奏云） */
 export const YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/imOtj3qot6rg" as const;

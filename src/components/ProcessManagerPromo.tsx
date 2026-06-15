@@ -15,7 +15,7 @@ export default function ProcessManagerPromo({
       <div className="border-b border-tech-border bg-tech-black/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <p className="text-sm text-tech-muted-light">
-            <span className="font-semibold text-white">最新 · 优雅草进程管理器</span>
+            <span className="font-semibold text-white">优雅草进程管理器</span>
             <span className="hidden sm:inline"> — Windows 进程 / 端口 / 解除文件占用，免费单机版 v0.1.0</span>
           </p>
           <a
@@ -37,7 +37,7 @@ export default function ProcessManagerPromo({
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1.5">
-            最新发布 · 2026年5月30日 · 免费 Windows 桌面端
+            桌面工具 · 2026年5月30日 · 免费 Windows 桌面端
           </p>
           <h2 className="text-2xl md:text-3xl font-bold text-white">
             优雅草进程管理器

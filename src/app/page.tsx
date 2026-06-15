@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import ProcessManagerPromo from "@/components/ProcessManagerPromo";
+import NetReviverPromo from "@/components/NetReviverPromo";
 import {
+  YOUYACAO_NET_REVIVER_DOWNLOAD_URL,
   YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
   YOUYACAO_VIEWER_DOWNLOAD_URL,
 } from "@/lib/site-constants";
@@ -83,7 +84,34 @@ export default function HomePage() {
 
   return (
     <div>
-      <ProcessManagerPromo variant="banner" />
+      <NetReviverPromo variant="banner" />
+
+      {/* 进程管理器 · 次要推荐条 */}
+      <section className="relative border-b border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-tech-black to-tech-black overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400/90 mb-1">
+              桌面工具 · 进程管理
+            </p>
+            <h2 className="text-xl md:text-2xl font-bold text-white">
+              优雅草进程管理器 <span className="text-tech-muted-light font-normal text-base">v0.1.0</span>
+            </h2>
+            <p className="text-tech-muted-light text-sm mt-1 max-w-2xl">
+              查看进程与端口、结束异常进程、解除文件占用；Inno Setup 安装包，点击前往官方下载。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <a
+              href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/10 inline-flex items-center justify-center"
+            >
+              立即下载
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* 看图软件 · 显眼推荐条 */}
       <section className="relative border-b border-tech-border bg-gradient-to-r from-tech-card/90 via-tech-black to-tech-black overflow-hidden">
@@ -133,16 +161,24 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
+                href={YOUYACAO_NET_REVIVER_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
-                进程管理器 · 免费下载
+                断网急救箱 · 免费下载
               </a>
               <Link href="/products" className="btn-outline">
                 浏览全部产品
               </Link>
+              <a
+                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                进程管理器下载
+              </a>
               <a
                 href={YOUYACAO_VIEWER_DOWNLOAD_URL}
                 target="_blank"

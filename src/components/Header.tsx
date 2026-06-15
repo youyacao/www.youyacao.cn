@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   GONGXIN_CHECK_URL_H5,
   GONGXIN_CHECK_URL_PC,
+  YOUYACAO_NET_REVIVER_DOWNLOAD_URL,
   YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
   YOUYACAO_VIEWER_DOWNLOAD_URL,
 } from "@/lib/site-constants";
@@ -46,11 +47,20 @@ export default function Header() {
             ))}
             <div className="flex items-center gap-2">
               <a
+                href={YOUYACAO_NET_REVIVER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/45 text-sky-300 font-semibold text-sm hover:bg-sky-500/30 transition-colors"
+                title="优雅草断网急救箱 · 最新发布"
+              >
+                断网急救箱
+              </a>
+              <a
                 href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-semibold text-sm hover:bg-emerald-500/30 transition-colors"
-                title="优雅草进程管理器 · 最新发布"
+                title="优雅草进程管理器"
               >
                 进程管理器
               </a>
@@ -130,13 +140,22 @@ export default function Header() {
                 </Link>
               ))}
               <a
+                href={YOUYACAO_NET_REVIVER_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 mx-2 rounded-lg bg-sky-500/20 border border-sky-400/45 text-sky-300 font-semibold text-center"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                断网急救箱 · 下载（最新）
+              </a>
+              <a
                 href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 mx-2 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-semibold text-center"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                进程管理器 · 下载（最新）
+                进程管理器 · 下载
               </a>
               <div className="flex gap-2 mx-2">
                 <a
