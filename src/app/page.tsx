@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
+import PictureViewerShowcase from "@/components/PictureViewerShowcase";
 import NetReviverPromo from "@/components/NetReviverPromo";
 import {
   YOUYACAO_NET_REVIVER_DOWNLOAD_URL,
@@ -113,36 +114,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 看图软件 · 显眼推荐条 */}
-      <section className="relative border-b border-tech-border bg-gradient-to-r from-tech-card/90 via-tech-black to-tech-black overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_120%_at_20%_-20%,rgba(34,211,238,0.08),transparent)] pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-tech-muted-light mb-1">
-              桌面工具 · 免费看图
-            </p>
-            <h2 className="text-xl md:text-2xl font-bold text-white">
-              优雅草免费看图软件 <span className="text-tech-muted-light font-normal text-base">v1.0.0</span>
-            </h2>
-            <p className="text-tech-muted-light text-sm mt-1 max-w-2xl">
-              Windows 本地看图，无广告、无捆绑；多格式浏览与文件夹翻页，NSIS 安装。点击即可前往官方下载页。
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <a
-              href={YOUYACAO_VIEWER_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center justify-center"
-            >
-              立即下载
-            </a>
-            <Link href="/products" className="btn-outline inline-flex items-center justify-center">
-              在产品大全中查看
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PictureViewerShowcase />
 
       {/* Hero Section */}
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
@@ -185,7 +157,7 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="btn-outline"
               >
-                免费看图软件下载
+                免费看图软件 v1.0.3 下载
               </a>
               <Link href="/about" className="btn-outline">
                 了解更多

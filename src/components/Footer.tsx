@@ -10,7 +10,7 @@ export default function Footer() {
   } catch {
     const empty: FooterData = {
       aboutUs: { title: "关于我们", links: [] },
-      products: { title: "旗下软件", links: [] },
+      products: { title: "重点软件", links: [] },
       contact: {
         title: "联系我们",
         customerService: "",

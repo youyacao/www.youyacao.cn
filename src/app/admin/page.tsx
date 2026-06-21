@@ -66,7 +66,7 @@ interface ProductFormData {
 
 const EMPTY_FOOTER_DATA: FooterData = {
   aboutUs: { title: "关于我们", links: [] },
-  products: { title: "旗下软件", links: [] },
+  products: { title: "重点软件", links: [] },
   contact: {
     title: "联系我们",
     customerService: "",
@@ -545,10 +545,10 @@ export default function AdminPage() {
             </div>
           </section>
 
-          {/* 旗下软件 */}
+          {/* 重点软件 */}
           <section className="mb-8">
             <h2 className="text-lg font-semibold text-accent mb-4">
-              旗下软件
+              重点软件
             </h2>
             <div className="space-y-3">
               {footerData.products.links.map((link, i) => (

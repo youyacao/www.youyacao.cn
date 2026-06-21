@@ -35,7 +35,7 @@ export default function FooterContent({ data }: FooterContentProps) {
             </ul>
           </div>
 
-          {/* 旗下软件 */}
+          {/* 重点软件 */}
           <div>
             <h4 className="font-semibold text-white mb-4">{data.products.title}</h4>
             <ul className="space-y-2">
@@ -156,7 +156,7 @@ export default function FooterContent({ data }: FooterContentProps) {
               </a>
             </div>
             <p className="text-[12px] leading-relaxed text-white/75 max-w-[980px]">
-              办公地址：成都市青羊工业总部基地H区8栋807号（2024年注册租用地址）。公司已完成整体升级搬迁，2026年将在青羊工业园启用全新办公与研发空间，敬请期待。
+              办公地址：成都市青羊区光华北三路98号16栋9层905号D003号（自编号）。公司在2026年9月前会买好属于自己的写字楼，并且在两年内在青羊工业园里买一栋写字楼。
               <br />
               发展基地：成都市双流区大渡路33号。感谢2025年九江街道办蛟龙社区党群服务中心在企业发展阶段给予的大力支持与帮助，优雅草科技铭记于心。
             </p>

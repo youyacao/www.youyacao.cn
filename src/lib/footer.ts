@@ -33,7 +33,7 @@ const FOOTER_PATH = path.join(process.cwd(), "src", "data", "footer.json");
 function getEmptyFooterData(): FooterData {
   return {
     aboutUs: { title: "关于我们", links: [] },
-    products: { title: "旗下软件", links: [] },
+    products: { title: "重点软件", links: [] },
     contact: {
       title: "联系我们",
       customerService: "",
