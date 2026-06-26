@@ -1,148 +1,196 @@
+import Link from "next/link";
+import LegalDocLayout from "@/components/LegalDocLayout";
+import { COMPANY_LEGAL_NAME, PRIVACY_CONTACT_EMAIL } from "@/lib/privacy-policies";
+
 export const metadata = {
   title: "关于我们 - 优雅草软件大全",
-  description: "了解优雅草软件大全平台说明、安全说明、更新机制。",
+  description:
+    "成都市一颗优雅草科技有限公司 2026 年最新介绍：团队、产品生态、办公与发展规划、国家高新技术企业资质。",
 };
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <div className="border-b border-tech-border bg-tech-darker py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">关于我们</h1>
-          <p className="text-tech-muted-light max-w-2xl">
-            优雅草软件大全是优雅草科技官方推出的C端软件聚合平台
+    <LegalDocLayout
+      title="关于我们"
+      subtitle={`${COMPANY_LEGAL_NAME}（优雅草科技）官方介绍 · 优雅草软件大全（www.youyacao.cn）为面向个人用户的 C 端产品聚合与信任入口。`}
+      lastUpdated="2026-06-21"
+      breadcrumbs={[
+        { label: "首页", href: "/" },
+        { label: "关于我们" },
+      ]}
+    >
+      {/* 公司概况 */}
+      <section id="company" className="mb-14">
+        <h2 className="section-title mb-6">公司概况</h2>
+        <div className="space-y-4 text-tech-muted-light leading-relaxed">
+          <p>
+            <strong className="text-white/95">{COMPANY_LEGAL_NAME}</strong>
+            （品牌：优雅草科技）是一家以自研软件与创作者工具为核心的科技团队，官网{" "}
+            <a
+              href="https://www.youyacao.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:text-accent-hover"
+            >
+              www.youyacao.com
+            </a>
+            ，C 端产品聚合站{" "}
+            <a href="https://www.youyacao.cn" className="text-accent hover:text-accent-hover">
+              www.youyacao.cn
+            </a>
+            （优雅草软件大全）。
+          </p>
+          <p>
+            国家高新技术企业（证书编号：<strong className="text-white/90">GR202251001737</strong>
+            ）。我们坚持「代码为生计，文乐养灵魂」，在 AI 创作、效率工具、创作者 SDK、桌面实用工具等方向持续发布原创产品。
+          </p>
+          <p>
+            创始人 <strong className="text-white/90">卓伊凡</strong> 主导多款核心产品的研发与产品方向；更多动态可关注抖音号「卓伊凡」。
           </p>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* 产品定位 */}
-        <section className="mb-16">
-          <h2 className="section-title mb-6">产品定位</h2>
-          <p className="text-tech-muted-light leading-relaxed mb-4">
-            优雅草软件大全是优雅草科技重磅产品之一，同时也是开源产品之一。
-            本站是优雅草科技官方面向个人用户（C端）打造的软件聚合平台与品牌信任入口，
-            收录优雅草科技自研原创软件产品，涵盖AI创作工具、效率工具、创作者工具等多个方向。
-          </p>
-          <p className="text-tech-muted-light leading-relaxed mb-4">
-            优雅草科技已在2025年一整年时间解决基本债务问题，2026年起持续上升。
-            未来在软件开发领域的投入与产品发布将更加积极、更加迅速。优雅草科技IP以卓伊凡发布，
-            更多动态可关注抖音号「卓伊凡」。团队业绩突飞猛涨，软件研发投入将逐渐增多，
-            我们稳扎稳打、边盈利边发展，健康可持续发展，未来将涉及更多领域。
-            优雅草科技研发人员均为可沉下心来安心搞研发的人。
-          </p>
-          <p className="text-tech-muted-light leading-relaxed">
-            优雅草科技始终坚持「代码为生计，文乐养灵魂」的理念，
-            构建属于创作者与技术爱好者的优质软件生态。
-          </p>
-        </section>
+      {/* 2026 发展现状 */}
+      <section id="status-2026" className="mb-14">
+        <h2 className="section-title mb-6">2026 年最新情况</h2>
+        <div className="grid md:grid-cols-2 gap-4 mb-6">
+          {[
+            {
+              title: "经营与投入",
+              text: "2025 年团队已解决基本债务问题；2026 年起业务与研发投入持续加大，产品发布节奏明显加快，C 端与工具类产品线同步扩张。",
+            },
+            {
+              title: "产品节奏",
+              text: "2026 年已陆续发布或更新断网急救箱、进程管理器、看图软件 v1.0.3、公信查公测等产品；写作中枢、超自然 AI 音乐等平台持续迭代。",
+            },
+            {
+              title: "办公与资产",
+              text: "办公地址已升级至成都市青羊区光华北三路；公司计划在 2026 年 9 月前购置自有写字楼，并力争两年内在青羊工业园购置独栋办公研发楼宇。",
+            },
+            {
+              title: "社区与正版",
+              text: "官方用户交流群 929353806；开源与商业产品可通过 zhengban.youyacao.com 查询正版授权。",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="rounded-xl border border-tech-border bg-tech-card p-5"
+            >
+              <h3 className="font-semibold text-accent mb-2">{item.title}</h3>
+              <p className="text-sm text-tech-muted-light leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-tech-muted-light leading-relaxed">
+          我们稳扎稳打、边盈利边发展，追求健康可持续；不接第三方广告，不以骚扰式变现打扰用户——付费产品支撑更长期的服务与研发。
+        </p>
+      </section>
 
-        {/* 由来与愿景 */}
-        <section className="mb-16">
-          <h2 className="section-title mb-6">由来与愿景</h2>
-          <p className="text-tech-muted-light leading-relaxed mb-4">
-            本开源产品站寄托着一份纪念——献给一位离开的大佬。我们希望通过持续迭代与开源，
-            让更多开发者与用户感受到技术的温度。
-          </p>
-          <p className="text-tech-muted-light leading-relaxed mb-4">
-            早年，卓伊凡在大一接触了新云 ASP 系统，那个系统曾帮助他在校期间赚取生活费，
-            也在很长一段时间里影响着国内下载站生态。时至今日，新云 ASP 仍被不少站点沿用。
-            优雅草科技希望在此基础上，打造一款更符合当下需求的下载站系统，延续那份对技术与产品的热忱。
-          </p>
-          <p className="text-tech-muted-light leading-relaxed">
-            后续，我们将陆续发布更多软件产品，用简单直接的方式证明研发实力，
-            争取更多稳定的合作。正如卓伊凡所说：「其实靠谱的软件研发团队很少。」
-            我们愿意成为那少数的、靠谱的一支。
-          </p>
-        </section>
+      {/* 团队 */}
+      <section id="team" className="mb-14">
+        <h2 className="section-title mb-6">团队情况</h2>
+        <ul className="space-y-3 text-tech-muted-light">
+          <li className="flex gap-2">
+            <span className="text-accent">·</span>
+            <span>
+              研发人员以能沉下心做产品为导向，覆盖 Electron / Web 前端、Node 后端、Windows 桌面、UniApp 移动端与大模型应用集成等方向。
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="text-accent">·</span>
+            <span>
+              产品从「解决团队自身痛点」出发再推向公众（如看图软件、进程管理、断网急救等），强调实用、无广告、可卸载/可审计。
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="text-accent">·</span>
+            <span>
+              2025 年发展期间，九江街道办蛟龙社区党群服务中心曾给予大力支持，优雅草科技铭记于心；双流区大渡路 33 号仍为发展基地之一。
+            </span>
+          </li>
+        </ul>
+      </section>
 
-        {/* 技术栈 */}
-        <section className="mb-16">
-          <h2 className="section-title mb-6">技术栈</h2>
-          <p className="text-tech-muted-light leading-relaxed mb-4">
-            本站采用 Node.js 后端 + TypeScript 前端技术栈，基于 Next.js 构建，
-            追求高性能、易维护与良好的开发者体验。即将正式发布，敬请期待。
+      {/* 产品生态 */}
+      <section id="products" className="mb-14">
+        <h2 className="section-title mb-6">产品与生态</h2>
+        <p className="text-tech-muted-light mb-4 leading-relaxed">
+          优雅草软件大全仅收录<strong className="text-white/90">自研官方产品</strong>，不提供第三方软件下载。当前重点方向包括：
+        </p>
+        <ul className="space-y-2 text-tech-muted-light mb-6">
+          <li>· AI 创作：写作中枢、超自然 AI 音乐平台</li>
+          <li>· 创作者 SDK：yeditor、Markdown 编辑器 SDK</li>
+          <li>· 桌面效率：断网急救箱、进程管理器、免费看图、推流助手等</li>
+          <li>· 公共服务参考：公信查（PC + H5，公测）</li>
+        </ul>
+        <Link href="/products" className="btn-primary inline-flex">
+          浏览全部产品
+        </Link>
+      </section>
+
+      {/* 平台说明 */}
+      <section id="platform" className="mb-14">
+        <h2 className="section-title mb-6">平台说明（软件大全）</h2>
+        <ul className="space-y-3 text-tech-muted-light">
+          {[
+            "本站仅收录优雅草科技自研产品，链接指向官方演示或下载地址",
+            "不提供第三方软件下载，所有版本以本站或产品官网公示为准",
+            "部分产品开源可查，商业产品支持正版授权查询",
+            "更新日志与版本号公开透明，长期维护而非一次性发布",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <span className="text-accent">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 安全与隐私 */}
+      <section id="safety" className="mb-14">
+        <h2 className="section-title mb-6">安全与隐私</h2>
+        <ul className="space-y-3 text-tech-muted-light mb-6">
+          {[
+            "不植入第三方广告，不嵌入恶意代码，不强制捆绑",
+            "各软件隐私处理方式不同：本地工具默认不上传个人文件；联网 AI 产品会说明上传内容与用途",
+            "请按产品查看单独隐私政策，而非「一刀切」",
+          ].map((item) => (
+            <li key={item} className="flex gap-2">
+              <span className="text-accent">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <Link href="/privacy" className="btn-outline inline-flex border-accent/50 text-accent">
+          进入隐私政策中心
+        </Link>
+      </section>
+
+      {/* 办公地址 */}
+      <section id="address" className="mb-14">
+        <h2 className="section-title mb-6">办公与发展地址</h2>
+        <div className="rounded-xl border border-tech-border bg-tech-card p-6 text-tech-muted-light text-sm leading-relaxed space-y-3">
+          <p>
+            <strong className="text-white">办公地址：</strong>
+            成都市青羊区光华北三路98号16栋9层905号D003号（自编号）。公司在 2026 年 9 月前会买好属于自己的写字楼，并且在两年内在青羊工业园里买一栋写字楼。
           </p>
-        </section>
-
-        {/* 平台说明 */}
-        <section id="platform" className="mb-16">
-          <h2 className="section-title mb-6">平台说明</h2>
-          <ul className="space-y-3 text-tech-muted-light">
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>本站仅收录优雅草科技自研产品</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>不提供第三方软件下载</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>所有软件为官方发布版本</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>所有更新记录公开透明</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>部分产品开源可查</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* 安全说明 */}
-        <section id="safety" className="mb-16">
-          <h2 className="section-title mb-6">安全说明</h2>
-          <ul className="space-y-3 text-tech-muted-light">
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">✓</span>
-              <span>不植入广告</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">✓</span>
-              <span>不嵌入恶意代码</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">✓</span>
-              <span>不强制捆绑</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">✓</span>
-              <span>不收集无必要用户信息</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* 更新机制 */}
-        <section className="mb-16">
-          <h2 className="section-title mb-6">更新机制</h2>
-          <ul className="space-y-3 text-tech-muted-light">
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>所有软件支持版本号公示</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>更新日志公开透明</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-accent mt-0.5">•</span>
-              <span>长期维护，不做一次性产品</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* 加入我们 */}
-        <section id="join">
-          <h2 className="section-title mb-6">加入我们</h2>
-          <p className="text-tech-muted-light leading-relaxed">
-            欢迎对创作、技术有热情的朋友加入优雅草科技。如有意向，请通过商务合作邮箱联系我们。
+          <p>
+            <strong className="text-white">发展基地：</strong>
+            成都市双流区大渡路33号。
           </p>
-        </section>
-      </div>
-    </div>
+        </div>
+      </section>
+
+      {/* 加入我们 */}
+      <section id="join">
+        <h2 className="section-title mb-6">加入我们 & 联系我们</h2>
+        <p className="text-tech-muted-light leading-relaxed mb-4">
+          欢迎对创作、工程与产品有热情的朋友交流合作。商务与合作：{PRIVACY_CONTACT_EMAIL}；官方用户交流群：929353806。
+        </p>
+        <p className="text-tech-muted text-sm">
+          正如卓伊凡所说：「其实靠谱的软件研发团队很少。」我们愿意成为那少数的、靠谱的一支。
+        </p>
+      </section>
+    </LegalDocLayout>
   );
 }

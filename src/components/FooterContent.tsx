@@ -73,14 +73,26 @@ export default function FooterContent({ data }: FooterContentProps) {
             </ul>
           </div>
 
-          {/* 品牌 */}
+          {/* 品牌与法律 */}
           <div>
             <h4 className="font-semibold text-white mb-4">优雅草科技</h4>
-            <p className="text-tech-muted-light text-sm leading-relaxed">
+            <p className="text-tech-muted-light text-sm leading-relaxed mb-4">
               代码为生计，文乐养灵魂。
               <br />
               构建属于创作者与技术爱好者的优质软件生态。
             </p>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/about" className="text-tech-muted-light hover:text-accent transition-colors">
+                  关于我们（公司介绍）
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="text-tech-muted-light hover:text-accent transition-colors">
+                  隐私政策中心
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 

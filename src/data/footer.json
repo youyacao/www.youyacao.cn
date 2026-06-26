@@ -2,9 +2,11 @@
   "aboutUs": {
     "title": "关于我们",
     "links": [
-      { "label": "公司介绍", "href": "/about" },
+      { "label": "公司介绍（2026）", "href": "/about" },
+      { "label": "团队与产品生态", "href": "/about#team" },
       { "label": "平台说明", "href": "/about#platform" },
-      { "label": "安全说明", "href": "/about#safety" },
+      { "label": "安全与隐私", "href": "/about#safety" },
+      { "label": "办公地址", "href": "/about#address" },
       { "label": "加入我们", "href": "/about#join" }
     ]
   },
@@ -27,8 +29,8 @@
   "copyright": "优雅草科技 版权所有",
   "icp": "",
   "legalLinks": [
-    { "label": "注册协议", "href": "#" },
-    { "label": "隐私政策", "href": "#" },
+    { "label": "关于我们", "href": "/about" },
+    { "label": "隐私政策", "href": "/privacy" },
     { "label": "站点地图", "href": "/sitemap" }
   ]
 }
