@@ -68,6 +68,33 @@ export function normalizeFooterData(raw: unknown): FooterData {
   const productsBlock = o.products && typeof o.products === "object" ? (o.products as Record<string, unknown>) : {};
   const contact = o.contact && typeof o.contact === "object" ? (o.contact as Record<string, unknown>) : {};
 
+  const legalLinks = normalizeLinks(o.legalLinks);
+  const ensuredLegal: FooterLink[] = [];
+  const pushUnique = (label: string, href: string) => {
+    if (!ensuredLegal.some((l) => l.label === label)) {
+      ensuredLegal.push({ label, href });
+    }
+  };
+
+  // 强制校正：注册协议 / 隐私政策 / 站点地图
+  for (const link of legalLinks) {
+    if (link.label.includes("隐私")) {
+      pushUnique("隐私政策", "/privacy");
+    } else if (link.label.includes("注册") || link.label.includes("用户协议")) {
+      pushUnique("注册协议", "/terms");
+    } else if (link.label.includes("站点地图") || link.label.includes("网站地图")) {
+      pushUnique("站点地图", "/sitemap");
+    } else if (link.label.includes("关于")) {
+      // 法律栏不再混入关于我们；关于我们在左侧栏目
+      continue;
+    } else if (link.href && link.href !== "#") {
+      pushUnique(link.label, link.href);
+    }
+  }
+  pushUnique("注册协议", "/terms");
+  pushUnique("隐私政策", "/privacy");
+  pushUnique("站点地图", "/sitemap");
+
   return {
     aboutUs: {
       title: typeof aboutUs.title === "string" ? aboutUs.title : empty.aboutUs.title,
@@ -87,7 +114,7 @@ export function normalizeFooterData(raw: unknown): FooterData {
     },
     copyright: typeof o.copyright === "string" ? o.copyright : empty.copyright,
     icp: typeof o.icp === "string" ? o.icp : "",
-    legalLinks: normalizeLinks(o.legalLinks),
+    legalLinks: ensuredLegal,
   };
 }
 

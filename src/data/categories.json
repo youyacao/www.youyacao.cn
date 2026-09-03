@@ -31,7 +31,8 @@
       { "id": "input-method", "name": "输入法" },
       { "id": "desktop-tools", "name": "桌面效率工具" },
       { "id": "file-mgmt", "name": "文件管理工具" },
-      { "id": "automation", "name": "自动化工具" }
+      { "id": "automation", "name": "自动化工具" },
+      { "id": "industry-tools", "name": "行业情报工具" }
     ],
     "description": "提升日常办公与创作效率的实用工具，让工作更流畅、更高效。"
   },

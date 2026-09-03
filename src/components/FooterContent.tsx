@@ -1,7 +1,5 @@
 import Link from "next/link";
 import type { FooterData } from "@/lib/footer";
-import NetReviverPromo from "@/components/NetReviverPromo";
-import ProcessManagerPromo from "@/components/ProcessManagerPromo";
 
 interface FooterContentProps {
   data: FooterData;
@@ -14,11 +12,8 @@ function isExternalHref(href: string) {
 export default function FooterContent({ data }: FooterContentProps) {
   return (
     <footer className="bg-tech-darker border-t border-tech-border text-gray-300">
-      <NetReviverPromo variant="footer" />
-      <ProcessManagerPromo variant="footer" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* 关于我们 */}
           <div>
             <h4 className="font-semibold text-white mb-4">{data.aboutUs.title}</h4>
             <ul className="space-y-2">
@@ -35,7 +30,6 @@ export default function FooterContent({ data }: FooterContentProps) {
             </ul>
           </div>
 
-          {/* 重点软件 */}
           <div>
             <h4 className="font-semibold text-white mb-4">{data.products.title}</h4>
             <ul className="space-y-2">
@@ -63,7 +57,6 @@ export default function FooterContent({ data }: FooterContentProps) {
             </ul>
           </div>
 
-          {/* 联系我们 */}
           <div>
             <h4 className="font-semibold text-white mb-4">{data.contact.title}</h4>
             <ul className="space-y-2 text-tech-muted-light text-sm">
@@ -73,7 +66,6 @@ export default function FooterContent({ data }: FooterContentProps) {
             </ul>
           </div>
 
-          {/* 品牌与法律 */}
           <div>
             <h4 className="font-semibold text-white mb-4">优雅草科技</h4>
             <p className="text-tech-muted-light text-sm leading-relaxed mb-4">
@@ -84,7 +76,12 @@ export default function FooterContent({ data }: FooterContentProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/about" className="text-tech-muted-light hover:text-accent transition-colors">
-                  关于我们（公司介绍）
+                  关于我们
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-tech-muted-light hover:text-accent transition-colors">
+                  注册协议中心
                 </Link>
               </li>
               <li>
@@ -96,18 +93,24 @@ export default function FooterContent({ data }: FooterContentProps) {
           </div>
         </div>
 
-        {/* 底部栏 */}
         <div className="mt-12 pt-8 border-t border-tech-border">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-tech-muted text-sm">
               © {new Date().getFullYear()} {data.copyright}
               {data.icp && <span className="ml-2">{data.icp}</span>}
             </p>
-            <div className="flex gap-6">
-              {data.legalLinks.map((link) => (
+            <div className="flex flex-wrap justify-center gap-6">
+              {(data.legalLinks?.length
+                ? data.legalLinks
+                : [
+                    { label: "注册协议", href: "/terms" },
+                    { label: "隐私政策", href: "/privacy" },
+                    { label: "站点地图", href: "/sitemap" },
+                  ]
+              ).map((link) => (
                 <Link
                   key={link.label}
-                  href={link.href}
+                  href={link.href || "#"}
                   className="text-tech-muted hover:text-accent text-sm transition-colors"
                 >
                   {link.label}

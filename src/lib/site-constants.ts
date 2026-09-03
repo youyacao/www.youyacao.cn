@@ -1,3 +1,6 @@
+/** 软标网 SoftBid · 官方网站 */
+export const SOFTBID_URL = "https://ruanbiao.youyacao.com" as const;
+
 /** 优雅草断网急救箱 · 官方下载（蓝奏云） */
 export const YOUYACAO_NET_REVIVER_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/iQlXu3ry78wh" as const;

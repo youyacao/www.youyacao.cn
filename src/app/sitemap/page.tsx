@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getAllPrivacyPolicies } from "@/lib/privacy-policies";
+import { getAllUserAgreements } from "@/lib/user-agreements";
 
 export const metadata = {
   title: "站点地图 - 优雅草软件大全",
@@ -7,6 +8,7 @@ export const metadata = {
 
 export default function SitemapPage() {
   const privacyPolicies = getAllPrivacyPolicies();
+  const agreements = getAllUserAgreements();
 
   return (
     <div className="min-h-screen py-16">
@@ -28,6 +30,17 @@ export default function SitemapPage() {
             <Link href="/privacy" className="block text-tech-muted-light hover:text-accent transition-colors">
               隐私政策中心
             </Link>
+            <Link href="/terms" className="block text-tech-muted-light hover:text-accent transition-colors">
+              注册协议中心
+            </Link>
+            <a
+              href="https://ruanbiao.youyacao.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-amber-300 hover:text-amber-200 transition-colors"
+            >
+              软标网 SoftBid（最新主推）
+            </a>
           </nav>
         </section>
 
@@ -41,6 +54,21 @@ export default function SitemapPage() {
                 className="block text-tech-muted-light hover:text-accent transition-colors text-sm"
               >
                 {p.productName}
+              </Link>
+            ))}
+          </nav>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-lg font-semibold text-accent mb-4">各产品注册 / 用户协议</h2>
+          <nav className="space-y-2">
+            {agreements.map((a) => (
+              <Link
+                key={a.id}
+                href={`/terms/${a.id}`}
+                className="block text-tech-muted-light hover:text-accent transition-colors text-sm"
+              >
+                {a.productName}
               </Link>
             ))}
           </nav>

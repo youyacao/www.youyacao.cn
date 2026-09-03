@@ -5,17 +5,16 @@ import {
   getAllProducts,
   sortProductsForDisplay,
 } from "@/lib/catalog";
-import NetReviverPromo from "@/components/NetReviverPromo";
+import SoftBidShowcase, { SOFTBID_SCREENSHOTS } from "@/components/SoftBidShowcase";
 import { PICTURE_VIEWER_SCREENSHOTS } from "@/components/PictureViewerShowcase";
 
-const NET_REVIVER_PRODUCT_ID = "youyacao-net-reviver";
-const PROCESS_MANAGER_PRODUCT_ID = "youyacao-process-manager";
+const SOFTBID_PRODUCT_ID = "softbid-ruanbiao";
 const PICTURE_VIEWER_PRODUCT_ID = "youyacao-picture-viewer";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
   description:
-    "浏览优雅草科技全部软件产品，包括AI写作工具、AI音乐处理平台、创作者工具等。",
+    "浏览优雅草科技全部软件产品，包括软标网、AI写作、AI音乐、效率工具等。",
 };
 
 export const dynamic = "force-dynamic";
@@ -26,25 +25,22 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen">
-      <NetReviverPromo variant="banner" />
+      <SoftBidShowcase />
 
-      {/* Header */}
       <div className="border-b border-tech-border bg-tech-darker py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">产品大全</h1>
           <p className="text-tech-muted-light max-w-2xl">
-            优雅草科技自研软件一览，涵盖 AI 创作、创作者工具、效率工具与 Markdown/HTML 编辑器 SDK 等；<strong className="text-accent">最新发布 · 优雅草断网急救箱</strong>
-            见列表首条与上方下载入口，其余产品按分类浏览即可。
+            优雅草科技自研软件一览。最新主推{" "}
+            <strong className="text-amber-300">软标网 SoftBid</strong>
+            （川渝软件行业招标情报）；其余产品按列表默认排列。
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Categories sidebar / filter - simplified for now */}
         <div className="mb-12">
-          <h2 className="text-lg font-semibold text-white mb-4">
-            产品分类
-          </h2>
+          <h2 className="text-lg font-semibold text-white mb-4">产品分类</h2>
           <div className="flex flex-wrap gap-2">
             {getAllCategories().map((cat) => (
               <Link
@@ -58,11 +54,8 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        {/* Platform filter */}
         <div className="mb-12">
-          <h2 className="text-lg font-semibold text-white mb-4">
-            平台支持
-          </h2>
+          <h2 className="text-lg font-semibold text-white mb-4">平台支持</h2>
           <div className="flex flex-wrap gap-2">
             {platforms.map((platform) => (
               <span
@@ -75,16 +68,14 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        {/* Product List */}
         <div className="space-y-8">
           {products.map((product) => (
             <article
               key={product.id}
               id={product.id}
               className={`bg-tech-card rounded-2xl p-8 border transition-colors card-hover ${
-                product.id === NET_REVIVER_PRODUCT_ID ||
-                product.id === PROCESS_MANAGER_PRODUCT_ID
-                  ? "border-accent/45 ring-1 ring-accent/15 hover:border-accent/60"
+                product.id === SOFTBID_PRODUCT_ID
+                  ? "border-amber-400/45 ring-1 ring-amber-400/15 hover:border-amber-400/60"
                   : "border-tech-border hover:border-accent/50"
               }`}
             >
@@ -98,9 +89,7 @@ export default function ProductsPage() {
                       {product.categoryName} → {product.subCategory}
                     </span>
                   </div>
-                  <h2 className="text-2xl font-semibold text-white mb-2">
-                    {product.name}
-                  </h2>
+                  <h2 className="text-2xl font-semibold text-white mb-2">{product.name}</h2>
                   <p className="text-tech-muted-light mb-4">{product.description}</p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {product.tags.map((tag) => (
@@ -131,8 +120,7 @@ export default function ProductsPage() {
                     const isExternalHttp = /^https?:\/\//i.test(link);
                     const openInNewTab = isDownload || isExternalHttp;
                     const actionText =
-                      product.actionText ||
-                      (isDownload ? "下载" : "了解更多");
+                      product.actionText || (isDownload ? "下载" : "了解更多");
 
                     return (
                       <Link
@@ -160,6 +148,29 @@ export default function ProductsPage() {
                   })()}
                 </div>
               </div>
+
+              {product.id === SOFTBID_PRODUCT_ID && (
+                <div className="mt-8 pt-8 border-t border-tech-border">
+                  <h3 className="text-sm font-semibold text-white mb-4">平台截图</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {SOFTBID_SCREENSHOTS.map((shot) => (
+                      <figure
+                        key={shot.src}
+                        className="rounded-xl overflow-hidden border border-tech-border bg-tech-black/40"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          loading="lazy"
+                          className="w-full h-auto object-cover object-top"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {product.id === PICTURE_VIEWER_PRODUCT_ID && (
                 <div className="mt-8 pt-8 border-t border-tech-border">
                   <h3 className="text-sm font-semibold text-white mb-4">产品截图</h3>

@@ -1,12 +1,26 @@
 [
   {
+    "id": "softbid-ruanbiao",
+    "name": "软标网 SoftBid",
+    "description": "面向四川省与重庆市软件与信息技术服务业的垂直招标情报平台：统一采集政府采购与公共资源交易平台上的采购意向、招标公告、中标成交、合同公示；按行业/地区/预算筛选，支持收藏、项目雷达订阅推送与会员服务。数据沉淀至优雅草大数据，公测地址 ruanbiao.youyacao.com。",
+    "category": "industry-tools",
+    "categoryName": "效率与生产力工具",
+    "subCategory": "行业情报工具",
+    "tags": ["最新主推", "公测", "川渝", "招标情报", "软标网"],
+    "platforms": ["Web应用"],
+    "link": "https://ruanbiao.youyacao.com",
+    "featured": true,
+    "actionText": "打开软标网",
+    "releaseDate": "2026-08-27"
+  },
+  {
     "id": "youyacao-net-reviver",
     "name": "优雅草断网急救箱",
     "description": "Windows 便携绿色版网络诊断与修复工具（NetReviver v1.0.0，口号「一键诊断，网络即通」）：一键检测网卡/DHCP、DNS 测速与优化、Hosts 劫持、系统代理、Winsock/LSP、延迟与上网连通性等；支持在确认后修复 DNS、Hosts、代理等项，修复前自动备份，全程本地不上传隐私。解压即用、自包含单文件 exe，面向普通用户与 IT 运维。",
     "category": "desktop-tools",
     "categoryName": "效率与生产力工具",
     "subCategory": "桌面效率工具",
-    "tags": ["最新发布", "免费", "Windows", "断网修复", "绿色便携", "v1.0.0"],
+    "tags": ["免费", "Windows", "断网修复", "绿色便携", "v1.0.0"],
     "platforms": ["Windows"],
     "link": "https://youyacao.lanzouq.com/iQlXu3ry78wh",
     "featured": true,

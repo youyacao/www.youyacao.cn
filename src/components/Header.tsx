@@ -2,29 +2,23 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
-import {
-  GONGXIN_CHECK_URL_H5,
-  GONGXIN_CHECK_URL_PC,
-  YOUYACAO_NET_REVIVER_DOWNLOAD_URL,
-  YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
-  YOUYACAO_VIEWER_DOWNLOAD_URL,
-} from "@/lib/site-constants";
+import { NAV_PRODUCTS } from "@/lib/nav-products";
+import { SOFTBID_URL } from "@/lib/site-constants";
 
 const navLinks = [
-  { label: "首页", href: "/" },
   { label: "产品大全", href: "/products" },
   { label: "关于我们", href: "/about" },
+  { label: "隐私政策", href: "/privacy" },
 ];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 bg-tech-black/95 backdrop-blur border-b border-tech-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
             <span className="text-xl font-bold text-accent group-hover:text-accent-hover transition-colors">
               优雅草
@@ -34,7 +28,6 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
@@ -45,67 +38,87 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <div className="flex items-center gap-2">
+
+            {/* 产品下拉：默认显示软标网，悬停展开其他 */}
+            <div
+              className="relative"
+              onMouseEnter={() => setProductsOpen(true)}
+              onMouseLeave={() => setProductsOpen(false)}
+            >
               <a
-                href={YOUYACAO_NET_REVIVER_DOWNLOAD_URL}
+                href={SOFTBID_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/45 text-sky-300 font-semibold text-sm hover:bg-sky-500/30 transition-colors"
-                title="优雅草断网急救箱 · 最新发布"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/45 text-amber-300 font-semibold text-sm hover:bg-amber-400/25 transition-colors"
               >
-                断网急救箱
-              </a>
-              <a
-                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-semibold text-sm hover:bg-emerald-500/30 transition-colors"
-                title="优雅草进程管理器"
-              >
-                进程管理器
-              </a>
-              <div className="flex rounded-lg border border-accent/45 overflow-hidden shadow-sm shadow-accent/10">
-                <a
-                  href={GONGXIN_CHECK_URL_PC}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1.5 text-xs font-semibold bg-accent/20 text-accent hover:bg-accent/30 transition-colors"
-                  title="公信查 PC 网页端"
+                软标网
+                <svg
+                  className={`w-3.5 h-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
                 >
-                  公信查·PC
-                </a>
-                <a
-                  href={GONGXIN_CHECK_URL_H5}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1.5 text-xs font-semibold bg-tech-card text-accent hover:bg-accent/15 border-l border-accent/30 transition-colors"
-                  title="公信查 手机 H5"
-                >
-                  手机
-                </a>
-              </div>
-              <a
-                href={YOUYACAO_VIEWER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-accent/15 border border-accent/40 text-accent font-semibold text-sm hover:bg-accent/25 hover:border-accent/60 transition-colors"
-              >
-                免费看图软件
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
               </a>
+              {productsOpen && (
+                <div className="absolute right-0 top-full pt-2 w-72 z-50">
+                  <div className="rounded-xl border border-tech-border bg-tech-darker shadow-xl shadow-black/40 py-2 overflow-hidden">
+                    {NAV_PRODUCTS.map((item) =>
+                      item.external ? (
+                        <a
+                          key={item.id}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`block px-4 py-2.5 hover:bg-tech-card transition-colors ${
+                            item.id === "softbid-ruanbiao"
+                              ? "bg-amber-400/10 border-b border-tech-border"
+                              : ""
+                          }`}
+                        >
+                          <span
+                            className={`block text-sm font-medium ${
+                              item.id === "softbid-ruanbiao"
+                                ? "text-amber-300"
+                                : "text-gray-200"
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                          {item.desc && (
+                            <span className="block text-xs text-tech-muted mt-0.5">
+                              {item.desc}
+                            </span>
+                          )}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.id}
+                          href={item.href}
+                          className="block px-4 py-2.5 text-sm text-accent hover:bg-tech-card border-t border-tech-border"
+                        >
+                          {item.label}
+                        </Link>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </nav>
 
-          {/* Mobile menu button */}
           <button
             className="md:hidden p-2 text-gray-300"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="菜单"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
                 <path
                   strokeLinecap="round"
@@ -125,10 +138,9 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Mobile Nav */}
         {mobileMenuOpen && (
           <nav className="md:hidden py-4 border-t border-tech-border">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -139,53 +151,36 @@ export default function Header() {
                   {link.label}
                 </Link>
               ))}
-              <a
-                href={YOUYACAO_NET_REVIVER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 mx-2 rounded-lg bg-sky-500/20 border border-sky-400/45 text-sky-300 font-semibold text-center"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                断网急救箱 · 下载（最新）
-              </a>
-              <a
-                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 mx-2 rounded-lg bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 font-semibold text-center"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                进程管理器 · 下载
-              </a>
-              <div className="flex gap-2 mx-2">
-                <a
-                  href={GONGXIN_CHECK_URL_PC}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2 rounded-lg bg-accent/20 border border-accent/45 text-accent font-semibold text-center text-sm"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  公信查 · PC
-                </a>
-                <a
-                  href={GONGXIN_CHECK_URL_H5}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-2 rounded-lg bg-tech-card border border-accent/40 text-accent font-semibold text-center text-sm"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  公信查 · 手机
-                </a>
-              </div>
-              <a
-                href={YOUYACAO_VIEWER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 mx-2 rounded-lg bg-accent/15 border border-accent/40 text-accent font-semibold text-center"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                免费看图软件 · 下载
-              </a>
+              <p className="px-4 pt-3 pb-1 text-xs text-tech-muted uppercase tracking-wider">
+                产品入口
+              </p>
+              {NAV_PRODUCTS.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mx-2 px-4 py-2 rounded-lg text-sm ${
+                      item.id === "softbid-ruanbiao"
+                        ? "bg-amber-400/15 border border-amber-400/40 text-amber-300 font-semibold"
+                        : "text-gray-300 hover:bg-tech-card"
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="mx-2 px-4 py-2 text-accent text-sm"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              )}
             </div>
           </nav>
         )}

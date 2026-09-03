@@ -1,13 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import PictureViewerShowcase from "@/components/PictureViewerShowcase";
-import NetReviverPromo from "@/components/NetReviverPromo";
-import {
-  YOUYACAO_NET_REVIVER_DOWNLOAD_URL,
-  YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL,
-  YOUYACAO_VIEWER_DOWNLOAD_URL,
-} from "@/lib/site-constants";
+import SoftBidShowcase from "@/components/SoftBidShowcase";
+import { SOFTBID_URL } from "@/lib/site-constants";
 
 export const dynamic = "force-dynamic";
 
@@ -52,31 +47,18 @@ function FeaturedProductCard({ product }: { product: Product }) {
     </>
   );
 
-  if (productCardOpensInNewTab(href)) {
+  if (productCardOpensInNewTab(href) || /^https?:\/\//i.test(href)) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
         {inner}
       </a>
     );
   }
-  if (/^https?:\/\//i.test(href)) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-      >
-        {inner}
-      </a>
-    );
-  }
-  return <Link href={href} className={className}>{inner}</Link>;
+  return (
+    <Link href={href} className={className}>
+      {inner}
+    </Link>
+  );
 }
 
 export default function HomePage() {
@@ -85,38 +67,8 @@ export default function HomePage() {
 
   return (
     <div>
-      <NetReviverPromo variant="banner" />
+      <SoftBidShowcase />
 
-      {/* 进程管理器 · 次要推荐条 */}
-      <section className="relative border-b border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-tech-black to-tech-black overflow-hidden">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400/90 mb-1">
-              桌面工具 · 进程管理
-            </p>
-            <h2 className="text-xl md:text-2xl font-bold text-white">
-              优雅草进程管理器 <span className="text-tech-muted-light font-normal text-base">v0.1.0</span>
-            </h2>
-            <p className="text-tech-muted-light text-sm mt-1 max-w-2xl">
-              查看进程与端口、结束异常进程、解除文件占用；Inno Setup 安装包，点击前往官方下载。
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <a
-              href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/10 inline-flex items-center justify-center"
-            >
-              立即下载
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <PictureViewerShowcase />
-
-      {/* Hero Section */}
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
@@ -125,49 +77,38 @@ export default function HomePage() {
               优雅草软件大全
             </h1>
             <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
-              优雅草科技官方C端软件聚合平台。本站收录优雅草科技自研原创软件产品，
-              涵盖AI创作工具、效率工具、创作者工具等多个方向。优雅草科技已在2025年一整年解决基本债务问题，
-              2026年起持续上升；未来在软件开发领域的投入与产品发布将更加积极、更加迅速。优雅草科技IP以卓伊凡发布，
-              更多动态可关注抖音号「卓伊凡」。团队业绩突飞猛涨，研发投入将逐渐增多，我们稳扎稳打、边盈利边发展，
-              健康可持续发展，未来将涉及更多领域。优雅草科技研发人员均为可沉下心来安心搞研发的人。
+              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件，涵盖行业情报、AI
+              创作、效率工具与创作者 SDK 等。2026 年起研发与产品发布持续加速；最新主推{" "}
+              <a
+                href={SOFTBID_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-amber-300 hover:underline"
+              >
+                软标网 SoftBid
+              </a>
+              。更多动态可关注抖音号「卓伊凡」。
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href={YOUYACAO_NET_REVIVER_DOWNLOAD_URL}
+                href={SOFTBID_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-primary bg-amber-400 hover:bg-amber-300 text-tech-black"
               >
-                断网急救箱 · 免费下载
+                进入软标网
               </a>
               <Link href="/products" className="btn-outline">
                 浏览全部产品
               </Link>
-              <a
-                href={YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline"
-              >
-                进程管理器下载
-              </a>
-              <a
-                href={YOUYACAO_VIEWER_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-outline"
-              >
-                免费看图软件 v1.0.3 下载
-              </a>
               <Link href="/about" className="btn-outline">
-                了解更多
+                关于我们
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
       <section className="py-16 bg-tech-darker border-b border-tech-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="section-title text-center mb-12">我们的坚持</h2>
@@ -190,15 +131,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Products */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-12">
             <h2 className="section-title">精选推荐</h2>
-            <Link
-              href="/products"
-              className="text-accent hover:text-accent-hover font-medium"
-            >
+            <Link href="/products" className="text-accent hover:text-accent-hover font-medium">
               查看全部 →
             </Link>
           </div>
@@ -210,12 +147,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Categories - 全面成熟解决方案 */}
       <section className="py-20 bg-tech-darker border-y border-tech-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="section-title text-center mb-4">全面成熟 解决方案</h2>
           <p className="text-center text-tech-muted-light mb-16 max-w-2xl mx-auto">
-            覆盖AI创作、效率办公、娱乐互动等多方向，为创作者与技术爱好者提供一站式软件生态
+            覆盖行业情报、AI 创作、效率办公、创作者工具等多方向
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {categories.map((cat) => (
@@ -223,9 +159,7 @@ export default function HomePage() {
                 key={cat.id}
                 className="bg-tech-card rounded-2xl p-6 border border-tech-border card-hover"
               >
-                <h3 className="text-lg font-semibold text-white mb-2">
-                  {cat.name}
-                </h3>
+                <h3 className="text-lg font-semibold text-white mb-2">{cat.name}</h3>
                 <p className="text-tech-muted-light text-sm mb-4">{cat.description}</p>
                 <div className="flex flex-wrap gap-2">
                   {cat.children.map((child) => (
@@ -248,21 +182,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="section-title text-center mb-8">为什么选择我们</h2>
           <div className="max-w-3xl mx-auto mb-16 text-tech-muted-light leading-relaxed space-y-4">
             <p>
-              我们虽然刚开始做C端产品，但目标是把服务做得更好、把产品做得更精致。正因如此，
-              我们大部分需要联网的产品都是付费的——付费才能支撑更持续、更到位的服务。
-              如果您不愿付费，完全可以不选用我们的产品，我们尊重您的选择。
+              我们目标是把服务做得更好、产品做得更精致。大部分需要联网的产品采用付费模式，以支撑持续服务。
+              如果您不愿付费，可以不选用，我们尊重您的选择。
             </p>
             <p>
-              <span className="text-accent font-medium">我们有一个核心坚持：绝不接广告。</span>{" "}
-              优雅草科技旗下的产品绝不会出现第三方产品广告的骚扰。我们不会为了流量变现而在软件里塞满弹窗、
-              横幅或推荐位广告。您付费购买的是干净、专注的使用体验，而不是「免费使用+广告轰炸」的模式。
-              我们相信，用付费支撑研发与服务，比用广告打扰用户更符合长期主义，也更符合我们对「靠谱」的自我要求。
+              <span className="text-accent font-medium">核心坚持：绝不接第三方广告。</span>{" "}
+              优雅草科技旗下产品不会用弹窗、横幅或推荐位广告骚扰用户。
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -273,9 +203,7 @@ export default function HomePage() {
               { num: "商业支持", label: "有保障" },
             ].map((item) => (
               <div key={item.label}>
-                <div className="text-3xl md:text-4xl font-bold text-accent mb-2">
-                  {item.num}
-                </div>
+                <div className="text-3xl md:text-4xl font-bold text-accent mb-2">{item.num}</div>
                 <div className="text-tech-muted-light">{item.label}</div>
               </div>
             ))}
@@ -283,12 +211,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Slogan */}
       <section className="py-16 bg-tech-card border-t border-tech-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xl md:text-2xl text-gray-200 font-medium leading-relaxed">
-            优雅草科技始终坚持「代码为生计，文乐养灵魂」的理念，
-            构建属于创作者与技术爱好者的优质软件生态。
+            优雅草科技始终坚持「代码为生计，文乐养灵魂」的理念，构建属于创作者与技术爱好者的优质软件生态。
           </p>
         </div>
       </section>
