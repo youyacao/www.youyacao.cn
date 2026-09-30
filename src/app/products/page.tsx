@@ -174,7 +174,7 @@ export default function ProductsPage() {
               {product.id === PICTURE_VIEWER_PRODUCT_ID && (
                 <div className="mt-8 pt-8 border-t border-tech-border">
                   <h3 className="text-sm font-semibold text-white mb-4">产品截图</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {PICTURE_VIEWER_SCREENSHOTS.map((shot) => (
                       <figure
                         key={shot.src}
