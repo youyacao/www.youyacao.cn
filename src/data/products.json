@@ -28,6 +28,20 @@
     "releaseDate": "2026-10-02"
   },
   {
+    "id": "youyacao-aimeigong",
+    "name": "优雅草AI美工平台",
+    "description": "面向电商用户的 AI 视觉创作平台：画布工作流编排（主图、广告物料等模板）、图片生成与对话创作、素材/产品/作品资产管理，以及钱包套餐与算力计费。官网 https://meigong.youyacao.com。",
+    "category": "ai-image",
+    "categoryName": "AI创作工具类",
+    "subCategory": "AI图像工具",
+    "tags": ["新品", "电商美工", "AI绘图", "画布工作流", "算力计费"],
+    "platforms": ["Web应用"],
+    "link": "https://meigong.youyacao.com",
+    "featured": true,
+    "actionText": "打开AI美工平台",
+    "releaseDate": "2026-10-02"
+  },
+  {
     "id": "youyacao-net-reviver",
     "name": "优雅草断网急救箱",
     "description": "Windows 便携绿色版网络诊断与修复工具（NetReviver v1.0.0，口号「一键诊断，网络即通」）：一键检测网卡/DHCP、DNS 测速与优化、Hosts 劫持、系统代理、Winsock/LSP、延迟与上网连通性等；支持在确认后修复 DNS、Hosts、代理等项，修复前自动备份，全程本地不上传隐私。解压即用、自包含单文件 exe，面向普通用户与 IT 运维。",

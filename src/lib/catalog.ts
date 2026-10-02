@@ -174,6 +174,7 @@ export function getAllProducts(): Product[] {
 export const PRODUCT_DISPLAY_ORDER: string[] = [
   "softbid-ruanbiao",
   "youyacao-renjidun",
+  "youyacao-aimeigong",
   "youyacao-net-reviver",
   "youyacao-process-manager",
   "yacyer-gongxin-check",

@@ -23,6 +23,13 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     external: true,
   },
   {
+    id: "youyacao-aimeigong",
+    label: "优雅草AI美工平台",
+    href: "https://meigong.youyacao.com",
+    desc: "电商 AI 视觉创作 · 画布与算力",
+    external: true,
+  },
+  {
     id: "writing-hub",
     label: "优雅草·写作中枢",
     href: "https://xiezuo.youyacao.com",

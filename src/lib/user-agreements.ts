@@ -165,6 +165,52 @@ export const USER_AGREEMENTS: ProductUserAgreement[] = [
     ],
   },
   {
+    id: "youyacao-aimeigong",
+    productName: "优雅草AI美工平台",
+    productType: "Web 平台 · 电商 AI 视觉创作",
+    lastUpdated: "2026-10-02",
+    summary:
+      "注册使用即表示同意本协议；须对上传素材享有合法权利，遵守算力与套餐规则，不得用于违法或侵权内容。",
+    sections: [
+      {
+        title: "1. 协议范围",
+        paragraphs: [
+          "本协议适用于您注册、登录、使用优雅草AI美工平台（https://meigong.youyacao.com）及钱包、套餐、画布与生成相关服务。",
+        ],
+      },
+      {
+        title: "2. 账号与内容",
+        bullets: [
+          "您应提供真实注册信息并妥善保管账号。",
+          "您对上传的产品图、素材及生成作品保证拥有合法权利或授权。",
+          "禁止上传或生成违法、色情、侵权或侵害他人权益的内容。",
+        ],
+      },
+      {
+        title: "3. 服务与计费",
+        bullets: [
+          "平台提供画布工作流、图片生成、对话创作、素材资产与算力计费等功能（以页面展示为准）。",
+          "算力与套餐一经消耗或开通，虚拟服务一般不支持无理由退款（法律另有强制规定除外）。",
+          "费用、额度与有效期以订购页公示为准。",
+        ],
+      },
+      {
+        title: "4. AI 输出说明",
+        paragraphs: [
+          "AI 生成结果仅供创作参考，不保证达到特定商业效果；您应自行复核后再用于电商发布。",
+        ],
+      },
+      {
+        title: "5. 禁止行为",
+        bullets: [
+          "禁止滥用接口刷量、破解计费或干扰服务。",
+          "禁止利用平台批量生成仿冒知名品牌侵权物料。",
+        ],
+      },
+      commonClosing("优雅草AI美工平台"),
+    ],
+  },
+  {
     id: "yacyer-gongxin-check",
     productName: "优雅草·公信查",
     productType: "Web / H5 查询工具",
