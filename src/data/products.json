@@ -1,12 +1,26 @@
 [
   {
+    "id": "youyacao-aimeigong",
+    "name": "优雅草AI美工平台",
+    "description": "面向电商用户的 AI 视觉创作平台：画布工作流编排（主图、广告物料等模板）、图片生成与对话创作、素材/产品/作品资产管理，以及钱包套餐与算力计费。少切工具、成本可控，适合上新改图与多店铺复用。官网 https://meigong.youyacao.com。",
+    "category": "ai-image",
+    "categoryName": "AI创作工具类",
+    "subCategory": "AI图像工具",
+    "tags": ["最新主推", "电商美工", "AI绘图", "画布工作流", "算力计费"],
+    "platforms": ["Web应用"],
+    "link": "https://meigong.youyacao.com",
+    "featured": true,
+    "actionText": "打开AI美工平台",
+    "releaseDate": "2026-10-02"
+  },
+  {
     "id": "softbid-ruanbiao",
     "name": "软标网 SoftBid",
     "description": "面向四川省与重庆市软件与信息技术服务业的垂直招标情报平台：统一采集政府采购与公共资源交易平台上的采购意向、招标公告、中标成交、合同公示；按行业/地区/预算筛选，支持收藏、项目雷达订阅推送与会员服务。数据沉淀至优雅草大数据，公测地址 ruanbiao.youyacao.com。",
     "category": "industry-tools",
     "categoryName": "效率与生产力工具",
     "subCategory": "行业情报工具",
-    "tags": ["最新主推", "公测", "川渝", "招标情报", "软标网"],
+    "tags": ["公测", "川渝", "招标情报", "软标网"],
     "platforms": ["Web应用"],
     "link": "https://ruanbiao.youyacao.com",
     "featured": true,
@@ -28,18 +42,18 @@
     "releaseDate": "2026-10-02"
   },
   {
-    "id": "youyacao-aimeigong",
-    "name": "优雅草AI美工平台",
-    "description": "面向电商用户的 AI 视觉创作平台：画布工作流编排（主图、广告物料等模板）、图片生成与对话创作、素材/产品/作品资产管理，以及钱包套餐与算力计费。官网 https://meigong.youyacao.com。",
-    "category": "ai-image",
-    "categoryName": "AI创作工具类",
-    "subCategory": "AI图像工具",
-    "tags": ["新品", "电商美工", "AI绘图", "画布工作流", "算力计费"],
-    "platforms": ["Web应用"],
-    "link": "https://meigong.youyacao.com",
+    "id": "youyacao-cleaner",
+    "name": "优雅草清理器",
+    "description": "小巧、独立、开源的 Windows PC 清理工具（v1.0，2026-09-14）：浏览器缓存清理（Chrome/Edge/Firefox/Brave，默认保留 Cookies 与登录态）、无用软件与浏览器扩展清理、可调阈值大文件扫描（暂停/停止与实时日志）。非全家桶杀毒套件，干净可控、适合开发与测试同学。下载 https://youyacao.lanzouq.com/ivVks48fwfyj",
+    "category": "desktop-tools",
+    "categoryName": "效率与生产力工具",
+    "subCategory": "桌面效率工具",
+    "tags": ["新品", "免费", "开源", "Windows", "缓存清理", "v1.0"],
+    "platforms": ["Windows"],
+    "link": "https://youyacao.lanzouq.com/ivVks48fwfyj",
     "featured": true,
-    "actionText": "打开AI美工平台",
-    "releaseDate": "2026-10-02"
+    "actionText": "免费下载",
+    "releaseDate": "2026-09-14"
   },
   {
     "id": "youyacao-net-reviver",

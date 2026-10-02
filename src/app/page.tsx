@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import SoftBidShowcase from "@/components/SoftBidShowcase";
-import { SOFTBID_URL } from "@/lib/site-constants";
+import MeigongShowcase from "@/components/MeigongShowcase";
+import { MEIGONG_URL } from "@/lib/site-constants";
 
 export const dynamic = "force-dynamic";
 
@@ -67,7 +67,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <SoftBidShowcase />
+      <MeigongShowcase />
 
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
@@ -77,26 +77,27 @@ export default function HomePage() {
               优雅草软件大全
             </h1>
             <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
-              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件，涵盖行业情报、AI
-              创作、效率工具与创作者 SDK 等。2026 年起研发与产品发布持续加速；最新主推{" "}
+              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件，涵盖电商 AI
+              美工、行业情报、效率工具与人机验证等。2026
+              年起研发与产品发布持续加速；最新主推{" "}
               <a
-                href={SOFTBID_URL}
+                href={MEIGONG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-amber-300 hover:underline"
+                className="text-violet-300 hover:underline"
               >
-                软标网 SoftBid
+                优雅草 AI 美工平台
               </a>
               。更多动态可关注抖音号「卓伊凡」。
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href={SOFTBID_URL}
+                href={MEIGONG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary bg-amber-400 hover:bg-amber-300 text-tech-black"
+                className="btn-primary bg-violet-400 hover:bg-violet-300 text-tech-black"
               >
-                进入软标网
+                进入 AI 美工平台
               </a>
               <Link href="/products" className="btn-outline">
                 浏览全部产品

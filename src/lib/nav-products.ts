@@ -1,4 +1,4 @@
-/** 顶栏产品下拉：软标网置顶，其余为补充入口 */
+/** 顶栏产品下拉：AI 美工置顶，其余为补充入口 */
 export type NavProductItem = {
   id: string;
   label: string;
@@ -9,10 +9,17 @@ export type NavProductItem = {
 
 export const NAV_PRODUCTS: NavProductItem[] = [
   {
+    id: "youyacao-aimeigong",
+    label: "优雅草AI美工平台",
+    href: "https://meigong.youyacao.com",
+    desc: "电商 AI 视觉创作 · 最新主推",
+    external: true,
+  },
+  {
     id: "softbid-ruanbiao",
     label: "软标网 SoftBid",
     href: "https://ruanbiao.youyacao.com",
-    desc: "川渝软件行业招标情报 · 最新主推",
+    desc: "川渝软件行业招标情报",
     external: true,
   },
   {
@@ -23,10 +30,10 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     external: true,
   },
   {
-    id: "youyacao-aimeigong",
-    label: "优雅草AI美工平台",
-    href: "https://meigong.youyacao.com",
-    desc: "电商 AI 视觉创作 · 画布与算力",
+    id: "youyacao-cleaner",
+    label: "优雅草清理器",
+    href: "https://youyacao.lanzouq.com/ivVks48fwfyj",
+    desc: "Windows 缓存 / 插件 / 大文件清理",
     external: true,
   },
   {

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { NAV_PRODUCTS } from "@/lib/nav-products";
-import { SOFTBID_URL } from "@/lib/site-constants";
+import { MEIGONG_URL } from "@/lib/site-constants";
+
+const FEATURED_NAV_ID = "youyacao-aimeigong";
 
 const navLinks = [
   { label: "产品大全", href: "/products" },
@@ -39,19 +41,19 @@ export default function Header() {
               </Link>
             ))}
 
-            {/* 产品下拉：默认显示软标网，悬停展开其他 */}
+            {/* 产品下拉：默认显示 AI 美工，悬停展开其他 */}
             <div
               className="relative"
               onMouseEnter={() => setProductsOpen(true)}
               onMouseLeave={() => setProductsOpen(false)}
             >
               <a
-                href={SOFTBID_URL}
+                href={MEIGONG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/45 text-amber-300 font-semibold text-sm hover:bg-amber-400/25 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-400/15 border border-violet-400/45 text-violet-300 font-semibold text-sm hover:bg-violet-400/25 transition-colors"
               >
-                软标网
+                AI美工
                 <svg
                   className={`w-3.5 h-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`}
                   fill="none"
@@ -77,15 +79,15 @@ export default function Header() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`block px-4 py-2.5 hover:bg-tech-card transition-colors ${
-                            item.id === "softbid-ruanbiao"
-                              ? "bg-amber-400/10 border-b border-tech-border"
+                            item.id === FEATURED_NAV_ID
+                              ? "bg-violet-400/10 border-b border-tech-border"
                               : ""
                           }`}
                         >
                           <span
                             className={`block text-sm font-medium ${
-                              item.id === "softbid-ruanbiao"
-                                ? "text-amber-300"
+                              item.id === FEATURED_NAV_ID
+                                ? "text-violet-300"
                                 : "text-gray-200"
                             }`}
                           >
@@ -162,8 +164,8 @@ export default function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`mx-2 px-4 py-2 rounded-lg text-sm ${
-                      item.id === "softbid-ruanbiao"
-                        ? "bg-amber-400/15 border border-amber-400/40 text-amber-300 font-semibold"
+                      item.id === FEATURED_NAV_ID
+                        ? "bg-violet-400/15 border border-violet-400/40 text-violet-300 font-semibold"
                         : "text-gray-300 hover:bg-tech-card"
                     }`}
                     onClick={() => setMobileMenuOpen(false)}

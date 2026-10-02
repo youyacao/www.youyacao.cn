@@ -7,6 +7,10 @@ export const RENJIDUN_URL = "https://renjidun.youyacao.com" as const;
 /** 优雅草 AI 美工平台 · 电商视觉创作 */
 export const MEIGONG_URL = "https://meigong.youyacao.com" as const;
 
+/** 优雅草清理器 · 官方下载（蓝奏云）v1.0 */
+export const YOUYACAO_CLEANER_DOWNLOAD_URL =
+  "https://youyacao.lanzouq.com/ivVks48fwfyj" as const;
+
 /** 优雅草断网急救箱 · 官方下载（蓝奏云） */
 export const YOUYACAO_NET_REVIVER_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/iQlXu3ry78wh" as const;

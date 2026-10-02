@@ -5,16 +5,20 @@ import {
   getAllProducts,
   sortProductsForDisplay,
 } from "@/lib/catalog";
-import SoftBidShowcase, { SOFTBID_SCREENSHOTS } from "@/components/SoftBidShowcase";
+import MeigongShowcase from "@/components/MeigongShowcase";
+import { SOFTBID_SCREENSHOTS } from "@/components/SoftBidShowcase";
 import { PICTURE_VIEWER_SCREENSHOTS } from "@/components/PictureViewerShowcase";
+import { CLEANER_SCREENSHOTS } from "@/lib/cleaner-screenshots";
 
+const FEATURED_PRODUCT_ID = "youyacao-aimeigong";
 const SOFTBID_PRODUCT_ID = "softbid-ruanbiao";
 const PICTURE_VIEWER_PRODUCT_ID = "youyacao-picture-viewer";
+const CLEANER_PRODUCT_ID = "youyacao-cleaner";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
   description:
-    "浏览优雅草科技全部软件产品，包括软标网、AI写作、AI音乐、效率工具等。",
+    "浏览优雅草科技全部软件产品，包括AI美工、软标网、清理器、人机盾、AI写作与效率工具等。",
 };
 
 export const dynamic = "force-dynamic";
@@ -25,15 +29,15 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen">
-      <SoftBidShowcase />
+      <MeigongShowcase />
 
       <div className="border-b border-tech-border bg-tech-darker py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">产品大全</h1>
           <p className="text-tech-muted-light max-w-2xl">
             优雅草科技自研软件一览。最新主推{" "}
-            <strong className="text-amber-300">软标网 SoftBid</strong>
-            （川渝软件行业招标情报）；其余产品按列表默认排列。
+            <strong className="text-violet-300">优雅草 AI 美工平台</strong>
+            （电商视觉创作 · 画布工作流 · 算力计费）；其余产品按列表默认排列。
           </p>
         </div>
       </div>
@@ -74,8 +78,8 @@ export default function ProductsPage() {
               key={product.id}
               id={product.id}
               className={`bg-tech-card rounded-2xl p-8 border transition-colors card-hover ${
-                product.id === SOFTBID_PRODUCT_ID
-                  ? "border-amber-400/45 ring-1 ring-amber-400/15 hover:border-amber-400/60"
+                product.id === FEATURED_PRODUCT_ID
+                  ? "border-violet-400/45 ring-1 ring-violet-400/15 hover:border-violet-400/60"
                   : "border-tech-border hover:border-accent/50"
               }`}
             >
@@ -154,6 +158,28 @@ export default function ProductsPage() {
                   <h3 className="text-sm font-semibold text-white mb-4">平台截图</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {SOFTBID_SCREENSHOTS.map((shot) => (
+                      <figure
+                        key={shot.src}
+                        className="rounded-xl overflow-hidden border border-tech-border bg-tech-black/40"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={shot.src}
+                          alt={shot.alt}
+                          loading="lazy"
+                          className="w-full h-auto object-cover object-top"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {product.id === CLEANER_PRODUCT_ID && (
+                <div className="mt-8 pt-8 border-t border-tech-border">
+                  <h3 className="text-sm font-semibold text-white mb-4">产品截图</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {CLEANER_SCREENSHOTS.map((shot) => (
                       <figure
                         key={shot.src}
                         className="rounded-xl overflow-hidden border border-tech-border bg-tech-black/40"

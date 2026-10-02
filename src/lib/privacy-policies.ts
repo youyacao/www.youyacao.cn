@@ -275,6 +275,51 @@ export const PRODUCT_PRIVACY_POLICIES: ProductPrivacyPolicy[] = [
     ],
   },
   {
+    id: "youyacao-cleaner",
+    productName: "优雅草清理器",
+    productType: "Windows 本地桌面工具",
+    lastUpdated: "2026-09-14",
+    summary:
+      "浏览器缓存、软件/扩展与大文件扫描均在本机完成；默认保留 Cookies 与登录态；无账号、无默认联网上报、不嵌入广告。",
+    dataTags: ["本地清理", "保留登录态", "开源", "无账号"],
+    sections: [
+      {
+        title: "1. 适用范围",
+        paragraphs: [
+          "本政策适用于「优雅草清理器」Windows 客户端（含 v1.0 及后续版本）的下载、安装与运行。",
+          `制定主体：${COMPANY_LEGAL_NAME}。`,
+        ],
+      },
+      {
+        title: "2. 我们处理的信息",
+        bullets: [
+          "浏览器缓存目录：在您确认清理时，扫描并删除本机 Chrome / Edge / Firefox / Brave 等缓存相关目录（默认保留 Cookies、登录相关数据）。",
+          "已安装软件与浏览器扩展：读取本机注册表卸载信息与扩展目录，用于展示「长期未使用」列表；卸载/删除仅在您勾选并确认后执行。",
+          "大文件扫描：按您设定的阈值与目录在本机枚举文件路径与大小，供您自行决定是否删除；扫描日志展示在本地界面。",
+          "部分卸载操作可能需要管理员权限，仅用于本机软件卸载，不用于上传数据。",
+        ],
+      },
+      {
+        title: "3. 我们不收集的内容",
+        bullets: [
+          "不上传浏览器 Cookie、登录态、浏览历史或私人文件内容至优雅草服务器。",
+          "无强制账号注册，不嵌入广告或行为追踪 SDK。",
+          "不静默安装无关组件；开源仓库见 gitcode.com/youyacao/youyacaocleaner。",
+        ],
+      },
+      {
+        title: "4. 使用建议",
+        paragraphs: [
+          "清理浏览器缓存前请先关闭对应浏览器，避免文件占用导致删除失败。删除大文件或卸载软件前请确认目标无误，重要数据请自行备份。",
+        ],
+      },
+      {
+        title: "5. 联系我们",
+        paragraphs: [`${COMPANY_LEGAL_NAME} · 422108995@qq.com · QQ 群 929353806`],
+      },
+    ],
+  },
+  {
     id: "youyacao-net-reviver",
     productName: "优雅草断网急救箱（NetReviver）",
     productType: "Windows 本地桌面工具",
