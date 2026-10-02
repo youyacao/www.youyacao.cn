@@ -14,6 +14,20 @@
     "releaseDate": "2026-08-27"
   },
   {
+    "id": "youyacao-renjidun",
+    "name": "优雅草人机盾",
+    "description": "优雅草科技人工智能人机验证平台（Renjidun）：提供控制台、嵌入式验证码 Widget、前端 SDK 与服务端校验 API，支持滑块、点选等人机验证，防止机器人滥用。支持 AI 一键接入平台——控制台创建应用获取 site_key、配置私钥后即可在业务页 mount SDK，后端通过 pass_token 校验。官网 https://renjidun.youyacao.com。",
+    "category": "ai-efficiency",
+    "categoryName": "AI创作工具类",
+    "subCategory": "AI效率增强工具",
+    "tags": ["新品", "AI验证码", "防机器人", "SDK", "一键接入"],
+    "platforms": ["Web应用"],
+    "link": "https://renjidun.youyacao.com",
+    "featured": true,
+    "actionText": "打开人机盾控制台",
+    "releaseDate": "2026-10-02"
+  },
+  {
     "id": "youyacao-net-reviver",
     "name": "优雅草断网急救箱",
     "description": "Windows 便携绿色版网络诊断与修复工具（NetReviver v1.0.0，口号「一键诊断，网络即通」）：一键检测网卡/DHCP、DNS 测速与优化、Hosts 劫持、系统代理、Winsock/LSP、延迟与上网连通性等；支持在确认后修复 DNS、Hosts、代理等项，修复前自动备份，全程本地不上传隐私。解压即用、自包含单文件 exe，面向普通用户与 IT 运维。",

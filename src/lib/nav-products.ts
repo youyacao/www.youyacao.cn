@@ -16,6 +16,13 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     external: true,
   },
   {
+    id: "youyacao-renjidun",
+    label: "优雅草人机盾",
+    href: "https://renjidun.youyacao.com",
+    desc: "AI 人机验证码 · 防机器人 · 一键接入",
+    external: true,
+  },
+  {
     id: "writing-hub",
     label: "优雅草·写作中枢",
     href: "https://xiezuo.youyacao.com",
