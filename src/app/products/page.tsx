@@ -7,12 +7,10 @@ import {
 } from "@/lib/catalog";
 import MeigongShowcase from "@/components/MeigongShowcase";
 import { SOFTBID_SCREENSHOTS } from "@/components/SoftBidShowcase";
-import { PICTURE_VIEWER_SCREENSHOTS } from "@/components/PictureViewerShowcase";
 import { CLEANER_SCREENSHOTS } from "@/lib/cleaner-screenshots";
 
 const FEATURED_PRODUCT_ID = "youyacao-aimeigong";
 const SOFTBID_PRODUCT_ID = "softbid-ruanbiao";
-const PICTURE_VIEWER_PRODUCT_ID = "youyacao-picture-viewer";
 const CLEANER_PRODUCT_ID = "youyacao-cleaner";
 
 export const metadata = {
@@ -180,28 +178,6 @@ export default function ProductsPage() {
                   <h3 className="text-sm font-semibold text-white mb-4">产品截图</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {CLEANER_SCREENSHOTS.map((shot) => (
-                      <figure
-                        key={shot.src}
-                        className="rounded-xl overflow-hidden border border-tech-border bg-tech-black/40"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={shot.src}
-                          alt={shot.alt}
-                          loading="lazy"
-                          className="w-full h-auto object-cover object-top"
-                        />
-                      </figure>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {product.id === PICTURE_VIEWER_PRODUCT_ID && (
-                <div className="mt-8 pt-8 border-t border-tech-border">
-                  <h3 className="text-sm font-semibold text-white mb-4">产品截图</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {PICTURE_VIEWER_SCREENSHOTS.map((shot) => (
                       <figure
                         key={shot.src}
                         className="rounded-xl overflow-hidden border border-tech-border bg-tech-black/40"

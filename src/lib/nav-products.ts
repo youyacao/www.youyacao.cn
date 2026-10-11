@@ -59,10 +59,10 @@ export const NAV_PRODUCTS: NavProductItem[] = [
   },
   {
     id: "youyacao-picture-viewer",
-    label: "免费看图软件",
-    href: "https://youyacao.lanzouq.com/itWIq4ah37vi",
-    desc: "Windows 本地看图 v1.0.7",
-    external: true,
+    label: "优雅草看图软件",
+    href: "/products/picture-viewer",
+    desc: "Windows 本地看图 v1.0.11 · 无广告",
+    external: false,
   },
   {
     id: "youyacao-net-reviver",

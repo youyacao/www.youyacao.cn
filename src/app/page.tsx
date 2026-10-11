@@ -6,17 +6,9 @@ import { MEIGONG_URL } from "@/lib/site-constants";
 
 export const dynamic = "force-dynamic";
 
-function productCardOpensInNewTab(href: string): boolean {
-  return (
-    /^https?:\/\//i.test(href) &&
-    (/lanzouq\.com/i.test(href) ||
-      /\.(zip|exe|msi)(\?|$)/i.test(href) ||
-      /download\.youyacao\.com/i.test(href))
-  );
-}
-
 function FeaturedProductCard({ product }: { product: Product }) {
   const href = product.link || "#";
+  const isExternal = /^https?:\/\//i.test(href);
   const className =
     "group block bg-tech-card rounded-2xl p-8 border border-tech-border card-hover";
   const inner = (
@@ -47,7 +39,7 @@ function FeaturedProductCard({ product }: { product: Product }) {
     </>
   );
 
-  if (productCardOpensInNewTab(href) || /^https?:\/\//i.test(href)) {
+  if (isExternal) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
         {inner}

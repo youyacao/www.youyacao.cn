@@ -24,6 +24,12 @@ export default function SitemapPage() {
             <Link href="/products" className="block text-tech-muted-light hover:text-accent transition-colors">
               产品大全
             </Link>
+            <Link
+              href="/products/picture-viewer"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草看图软件（产品介绍）
+            </Link>
             <Link href="/about" className="block text-tech-muted-light hover:text-accent transition-colors">
               关于我们
             </Link>

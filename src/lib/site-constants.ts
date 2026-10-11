@@ -19,9 +19,9 @@ export const YOUYACAO_NET_REVIVER_DOWNLOAD_URL =
 export const YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/imOtj3qot6rg" as const;
 
-/** 优雅草免费看图软件 · 官方下载（蓝奏云）v1.0.7 */
+/** 优雅草看图软件 · 官方下载（蓝奏云）v1.0.11 */
 export const YOUYACAO_VIEWER_DOWNLOAD_URL =
-  "https://youyacao.lanzouq.com/itWIq4ah37vi" as const;
+  "https://youyacao.lanzouq.com/iwlNw4bc3z6h" as const;
 
 /** 优雅草·公信查 · PC 网页端 */
 export const GONGXIN_CHECK_URL_PC = "https://gxcpc.youyacao.com" as const;

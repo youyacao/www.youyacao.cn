@@ -71,44 +71,51 @@ export default function Header() {
               {productsOpen && (
                 <div className="absolute right-0 top-full pt-2 w-72 z-50">
                   <div className="rounded-xl border border-tech-border bg-tech-darker shadow-xl shadow-black/40 py-2 overflow-hidden">
-                    {NAV_PRODUCTS.map((item) =>
-                      item.external ? (
-                        <a
-                          key={item.id}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`block px-4 py-2.5 hover:bg-tech-card transition-colors ${
+                    {NAV_PRODUCTS.map((item) => {
+                      const isFooterLink = item.id === "all-products";
+                      const className = isFooterLink
+                        ? "block px-4 py-2.5 text-sm text-accent hover:bg-tech-card border-t border-tech-border"
+                        : `block px-4 py-2.5 hover:bg-tech-card transition-colors ${
                             item.id === FEATURED_NAV_ID
                               ? "bg-violet-400/10 border-b border-tech-border"
                               : ""
-                          }`}
-                        >
-                          <span
-                            className={`block text-sm font-medium ${
-                              item.id === FEATURED_NAV_ID
-                                ? "text-violet-300"
-                                : "text-gray-200"
-                            }`}
-                          >
-                            {item.label}
-                          </span>
+                          }`;
+                      const labelClass = isFooterLink
+                        ? undefined
+                        : `block text-sm font-medium ${
+                            item.id === FEATURED_NAV_ID
+                              ? "text-violet-300"
+                              : "text-gray-200"
+                          }`;
+                      const body = isFooterLink ? (
+                        item.label
+                      ) : (
+                        <>
+                          <span className={labelClass}>{item.label}</span>
                           {item.desc && (
                             <span className="block text-xs text-tech-muted mt-0.5">
                               {item.desc}
                             </span>
                           )}
-                        </a>
-                      ) : (
-                        <Link
+                        </>
+                      );
+
+                      return item.external ? (
+                        <a
                           key={item.id}
                           href={item.href}
-                          className="block px-4 py-2.5 text-sm text-accent hover:bg-tech-card border-t border-tech-border"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={className}
                         >
-                          {item.label}
+                          {body}
+                        </a>
+                      ) : (
+                        <Link key={item.id} href={item.href} className={className}>
+                          {body}
                         </Link>
-                      )
-                    )}
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -156,18 +163,22 @@ export default function Header() {
               <p className="px-4 pt-3 pb-1 text-xs text-tech-muted uppercase tracking-wider">
                 产品入口
               </p>
-              {NAV_PRODUCTS.map((item) =>
-                item.external ? (
+              {NAV_PRODUCTS.map((item) => {
+                const isFooterLink = item.id === "all-products";
+                const className = isFooterLink
+                  ? "mx-2 px-4 py-2 text-accent text-sm"
+                  : `mx-2 px-4 py-2 rounded-lg text-sm ${
+                      item.id === FEATURED_NAV_ID
+                        ? "bg-violet-400/15 border border-violet-400/40 text-violet-300 font-semibold"
+                        : "text-gray-300 hover:bg-tech-card"
+                    }`;
+                return item.external ? (
                   <a
                     key={item.id}
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mx-2 px-4 py-2 rounded-lg text-sm ${
-                      item.id === FEATURED_NAV_ID
-                        ? "bg-violet-400/15 border border-violet-400/40 text-violet-300 font-semibold"
-                        : "text-gray-300 hover:bg-tech-card"
-                    }`}
+                    className={className}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.label}
@@ -176,13 +187,13 @@ export default function Header() {
                   <Link
                     key={item.id}
                     href={item.href}
-                    className="mx-2 px-4 py-2 text-accent text-sm"
+                    className={className}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.label}
                   </Link>
-                )
-              )}
+                );
+              })}
             </div>
           </nav>
         )}
