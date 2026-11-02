@@ -1,5 +1,19 @@
 [
   {
+    "id": "youyacao-digicard",
+    "name": "优雅草递个名片",
+    "description": "面向个人、企业和店铺的电子名片微信小程序（v1.0.4，2026-10-19 正式发布）：名片创建与多模板、分享海报/小程序码、名片夹收藏、发现广场按行业地区筛选；联系方式按字段控公开，草稿与发布分离。基础免费、永久不接第三方广告，Plus VIP 可选提升产品介绍额度。微信搜索「优雅草递个名片」。",
+    "category": "light-apps",
+    "categoryName": "娱乐与互动类",
+    "subCategory": "轻量互动应用",
+    "tags": ["新品", "微信小程序", "电子名片", "无广告", "v1.0.4"],
+    "platforms": ["Android", "IOS应用"],
+    "link": "/products/digicard",
+    "featured": true,
+    "actionText": "查看介绍",
+    "releaseDate": "2026-10-19"
+  },
+  {
     "id": "youyacao-aimeigong",
     "name": "优雅草AI美工平台",
     "description": "面向电商用户的 AI 视觉创作平台：画布工作流编排（主图、广告物料等模板）、图片生成与对话创作、素材/产品/作品资产管理，以及钱包套餐与算力计费。少切工具、成本可控，适合上新改图与多店铺复用。官网 https://meigong.youyacao.com。",

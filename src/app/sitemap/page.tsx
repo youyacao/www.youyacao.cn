@@ -25,6 +25,12 @@ export default function SitemapPage() {
               产品大全
             </Link>
             <Link
+              href="/products/digicard"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草递个名片（产品介绍）
+            </Link>
+            <Link
               href="/products/picture-viewer"
               className="block text-tech-muted-light hover:text-accent transition-colors"
             >

@@ -172,6 +172,7 @@ export function getAllProducts(): Product[] {
 
 /** 产品大全与精选区排序（靠前优先；md-editor 与 yeditor 相邻，补发产品不置顶） */
 export const PRODUCT_DISPLAY_ORDER: string[] = [
+  "youyacao-digicard",
   "youyacao-aimeigong",
   "softbid-ruanbiao",
   "youyacao-renjidun",

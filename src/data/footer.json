@@ -13,6 +13,7 @@
   "products": {
     "title": "重点软件",
     "links": [
+      { "label": "优雅草递个名片（新品）", "href": "/products/digicard" },
       { "label": "优雅草AI美工平台（最新）", "href": "https://meigong.youyacao.com" },
       { "label": "软标网 SoftBid", "href": "https://ruanbiao.youyacao.com" },
       { "label": "优雅草人机盾", "href": "https://renjidun.youyacao.com" },

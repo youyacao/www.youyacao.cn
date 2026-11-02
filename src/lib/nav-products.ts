@@ -9,6 +9,13 @@ export type NavProductItem = {
 
 export const NAV_PRODUCTS: NavProductItem[] = [
   {
+    id: "youyacao-digicard",
+    label: "优雅草递个名片",
+    href: "/products/digicard",
+    desc: "电子名片小程序 · 新品 v1.0.4",
+    external: false,
+  },
+  {
     id: "youyacao-aimeigong",
     label: "优雅草AI美工平台",
     href: "https://meigong.youyacao.com",
