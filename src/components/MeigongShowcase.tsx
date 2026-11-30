@@ -16,7 +16,7 @@ export default function MeigongShowcase() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-violet-300 mb-2">
-              最新主推 · 电商 AI 美工 · 务实好用
+              电商 AI 美工 · 务实好用
             </p>
             <h2 className="text-2xl md:text-4xl font-bold text-white">
               优雅草 AI 美工平台

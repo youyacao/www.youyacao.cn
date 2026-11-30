@@ -13,13 +13,15 @@
   "products": {
     "title": "重点软件",
     "links": [
-      { "label": "优雅草递个名片（新品）", "href": "/products/digicard" },
-      { "label": "优雅草AI美工平台（最新）", "href": "https://meigong.youyacao.com" },
+      { "label": "优雅草AI音乐平台（最新）", "href": "/products/music" },
+      { "label": "优雅草 Lito（新品）", "href": "/products/lito" },
+      { "label": "优雅草 ZipZip", "href": "/products/zipzip" },
+      { "label": "优雅草递个名片", "href": "/products/digicard" },
+      { "label": "优雅草AI美工平台", "href": "https://meigong.youyacao.com" },
       { "label": "软标网 SoftBid", "href": "https://ruanbiao.youyacao.com" },
       { "label": "优雅草人机盾", "href": "https://renjidun.youyacao.com" },
       { "label": "优雅草清理器", "href": "https://youyacao.lanzouq.com/ivVks48fwfyj" },
       { "label": "优雅草·写作中枢", "href": "https://xiezuo.youyacao.com" },
-      { "label": "优雅草·超自然AI音乐平台", "href": "https://music.youyacao.com" },
       { "label": "优雅草·公信查（PC）", "href": "https://gxcpc.youyacao.com" },
       { "label": "优雅草看图软件 v1.0.11", "href": "/products/picture-viewer" }
     ]

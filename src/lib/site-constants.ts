@@ -23,6 +23,20 @@ export const YOUYACAO_PROCESS_MANAGER_DOWNLOAD_URL =
 export const YOUYACAO_VIEWER_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/iwlNw4bc3z6h" as const;
 
+/** 优雅草 ZipZip · 官方下载（蓝奏云）v1.0.5 */
+export const YOUYACAO_ZIPZIP_DOWNLOAD_URL =
+  "https://youyacao.lanzouq.com/iOjBL4hwm2ad" as const;
+
+/** 优雅草 Lito · 官方下载（蓝奏云）v0.1.3 */
+export const YOUYACAO_LITO_DOWNLOAD_URL =
+  "https://youyacao.lanzouq.com/iKu6G4hwvm7e" as const;
+
+/** 优雅草 AI 音乐平台 · 引导站 / 平台介绍 */
+export const MUSIC_FUN_URL = "https://musicfun.youyacao.com/" as const;
+
+/** 优雅草 AI 音乐平台 · PC 产业工作台 */
+export const MUSIC_WORKBENCH_URL = "https://music.youyacao.com" as const;
+
 /** 优雅草·公信查 · PC 网页端 */
 export const GONGXIN_CHECK_URL_PC = "https://gxcpc.youyacao.com" as const;
 

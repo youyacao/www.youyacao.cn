@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import MeigongShowcase from "@/components/MeigongShowcase";
-import { MEIGONG_URL } from "@/lib/site-constants";
+import MusicShowcase from "@/components/MusicShowcase";
+import { MUSIC_PAGE_PATH, MUSIC_WORKBENCH_URL } from "@/lib/music-platform";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +59,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <MeigongShowcase />
+      <MusicShowcase />
 
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
@@ -69,27 +69,22 @@ export default function HomePage() {
               优雅草软件大全
             </h1>
             <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
-              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件，涵盖电商 AI
-              美工、行业情报、效率工具与人机验证等。2026
+              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件，涵盖 AI
+              音乐产业工作台、轻量办公、压缩解压、效率工具与人机验证等。2026
               年起研发与产品发布持续加速；最新主推{" "}
-              <a
-                href={MEIGONG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-violet-300 hover:underline"
-              >
-                优雅草 AI 美工平台
-              </a>
+              <Link href={MUSIC_PAGE_PATH} className="text-blue-300 hover:underline">
+                优雅草 AI 音乐平台
+              </Link>
               。更多动态可关注抖音号「卓伊凡」。
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href={MEIGONG_URL}
+                href={MUSIC_WORKBENCH_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary bg-violet-400 hover:bg-violet-300 text-tech-black"
+                className="btn-primary bg-blue-500 hover:bg-blue-400 text-white"
               >
-                进入 AI 美工平台
+                进入 AI 音乐工作台
               </a>
               <Link href="/products" className="btn-outline">
                 浏览全部产品

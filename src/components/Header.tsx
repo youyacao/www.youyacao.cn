@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { NAV_PRODUCTS } from "@/lib/nav-products";
-import { MEIGONG_URL } from "@/lib/site-constants";
 
-const FEATURED_NAV_ID = "youyacao-aimeigong";
+const FEATURED_NAV_ID = "supernatural-music";
+const FEATURED_NAV_HREF = "/products/music";
 
 const navLinks = [
   { label: "产品大全", href: "/products" },
@@ -41,19 +41,17 @@ export default function Header() {
               </Link>
             ))}
 
-            {/* 产品下拉：默认显示 AI 美工，悬停展开其他 */}
+            {/* 产品下拉：默认显示 AI 音乐，悬停展开其他 */}
             <div
               className="relative"
               onMouseEnter={() => setProductsOpen(true)}
               onMouseLeave={() => setProductsOpen(false)}
             >
-              <a
-                href={MEIGONG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-400/15 border border-violet-400/45 text-violet-300 font-semibold text-sm hover:bg-violet-400/25 transition-colors"
+              <Link
+                href={FEATURED_NAV_HREF}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/45 text-blue-300 font-semibold text-sm hover:bg-blue-500/25 transition-colors"
               >
-                AI美工
+                AI音乐
                 <svg
                   className={`w-3.5 h-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`}
                   fill="none"
@@ -67,7 +65,7 @@ export default function Header() {
                     d="M19 9l-7 7-7-7"
                   />
                 </svg>
-              </a>
+              </Link>
               {productsOpen && (
                 <div className="absolute right-0 top-full pt-2 w-72 z-50">
                   <div className="rounded-xl border border-tech-border bg-tech-darker shadow-xl shadow-black/40 py-2 overflow-hidden">
@@ -77,14 +75,14 @@ export default function Header() {
                         ? "block px-4 py-2.5 text-sm text-accent hover:bg-tech-card border-t border-tech-border"
                         : `block px-4 py-2.5 hover:bg-tech-card transition-colors ${
                             item.id === FEATURED_NAV_ID
-                              ? "bg-violet-400/10 border-b border-tech-border"
+                              ? "bg-blue-500/10 border-b border-tech-border"
                               : ""
                           }`;
                       const labelClass = isFooterLink
                         ? undefined
                         : `block text-sm font-medium ${
                             item.id === FEATURED_NAV_ID
-                              ? "text-violet-300"
+                              ? "text-blue-300"
                               : "text-gray-200"
                           }`;
                       const body = isFooterLink ? (
@@ -169,7 +167,7 @@ export default function Header() {
                   ? "mx-2 px-4 py-2 text-accent text-sm"
                   : `mx-2 px-4 py-2 rounded-lg text-sm ${
                       item.id === FEATURED_NAV_ID
-                        ? "bg-violet-400/15 border border-violet-400/40 text-violet-300 font-semibold"
+                        ? "bg-blue-500/15 border border-blue-400/40 text-blue-300 font-semibold"
                         : "text-gray-300 hover:bg-tech-card"
                     }`;
                 return item.external ? (

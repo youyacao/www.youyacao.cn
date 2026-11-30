@@ -25,6 +25,24 @@ export default function SitemapPage() {
               产品大全
             </Link>
             <Link
+              href="/products/lito"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草 Lito（产品介绍）
+            </Link>
+            <Link
+              href="/products/zipzip"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草 ZipZip（产品介绍）
+            </Link>
+            <Link
+              href="/products/music"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草AI音乐平台（产品介绍）
+            </Link>
+            <Link
               href="/products/digicard"
               className="block text-tech-muted-light hover:text-accent transition-colors"
             >
@@ -51,7 +69,7 @@ export default function SitemapPage() {
               rel="noopener noreferrer"
               className="block text-amber-300 hover:text-amber-200 transition-colors"
             >
-              软标网 SoftBid（最新主推）
+              软标网 SoftBid
             </a>
           </nav>
         </section>

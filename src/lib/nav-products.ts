@@ -1,4 +1,4 @@
-/** 顶栏产品下拉：AI 美工置顶，其余为补充入口 */
+/** 顶栏产品下拉：AI 音乐置顶，其余为补充入口 */
 export type NavProductItem = {
   id: string;
   label: string;
@@ -8,6 +8,27 @@ export type NavProductItem = {
 };
 
 export const NAV_PRODUCTS: NavProductItem[] = [
+  {
+    id: "supernatural-music",
+    label: "优雅草AI音乐平台",
+    href: "/products/music",
+    desc: "产业工作台 v3.0.0 · 最新主推",
+    external: false,
+  },
+  {
+    id: "youyacao-lito",
+    label: "优雅草 Lito",
+    href: "/products/lito",
+    desc: "轻量 Word / Excel / PPT · v0.1.3",
+    external: false,
+  },
+  {
+    id: "youyacao-zipzip",
+    label: "优雅草 ZipZip",
+    href: "/products/zipzip",
+    desc: "纯净无广告压缩解压 · v1.0.5",
+    external: false,
+  },
   {
     id: "youyacao-digicard",
     label: "优雅草递个名片",
@@ -19,7 +40,7 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     id: "youyacao-aimeigong",
     label: "优雅草AI美工平台",
     href: "https://meigong.youyacao.com",
-    desc: "电商 AI 视觉创作 · 最新主推",
+    desc: "电商 AI 视觉创作 · 画布工作流",
     external: true,
   },
   {
@@ -48,13 +69,6 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     label: "优雅草·写作中枢",
     href: "https://xiezuo.youyacao.com",
     desc: "AI 小说优化与创作辅助",
-    external: true,
-  },
-  {
-    id: "supernatural-music",
-    label: "超自然AI音乐平台",
-    href: "https://music.youyacao.com",
-    desc: "AI 音乐检测与优化",
     external: true,
   },
   {
