@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: `优雅草 Lito v${LITO_VERSION} - 优雅草软件大全`,
   description:
-    "优雅草 Lito v1.0.6：纯本地、无广告、打开即用的轻量 Word / Excel / PPT。不联网、不上传、不登录。提供蓝奏云与百度网盘官方下载，已开源可审阅。",
+    "优雅草 Lito v1.0.8：纯本地、无广告、打开即用的轻量 Word / Excel / PPT。不联网、不上传、不登录。提供蓝奏云与百度网盘官方下载，已开源可审阅。",
 };
 
 export default function LitoPage() {

@@ -19,7 +19,7 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     id: "youyacao-lito",
     label: "优雅草 Lito",
     href: "/products/lito",
-    desc: "轻量 Word / Excel / PPT · v1.0.6",
+    desc: "轻量 Word / Excel / PPT · v1.0.8",
     external: false,
   },
   {

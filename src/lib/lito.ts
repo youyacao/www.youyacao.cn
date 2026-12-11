@@ -1,22 +1,22 @@
-/** 优雅草 Lito · 轻量办公软件产品页数据（v1.0.6） */
+/** 优雅草 Lito · 轻量办公软件产品页数据（v1.0.8） */
 
 export const LITO_PAGE_PATH = "/products/lito" as const;
 
-export const LITO_VERSION = "1.0.6";
+export const LITO_VERSION = "1.0.8";
 
 export const LITO_RELEASE_DATE = "2026 年 12 月 10 日";
 
-export const LITO_SETUP_FILENAME = "YouyacaoLito-Setup-1.0.6.exe" as const;
+export const LITO_SETUP_FILENAME = "YouyacaoLito-Setup-1.0.8.exe" as const;
 
 /** 蓝奏云下载 */
 export const LITO_DOWNLOAD_LANZOU_URL =
-  "https://youyacao.lanzouq.com/iZpcu4jccegd" as const;
+  "https://youyacao.lanzouq.com/ip9X04jcu8sh" as const;
 
 /** 百度网盘下载 */
 export const LITO_DOWNLOAD_BAIDU_URL =
-  "https://pan.baidu.com/s/1XOlQPCpsyCy1gkda7RIciQ?pwd=wxwr" as const;
+  "https://pan.baidu.com/s/1mnC05eUaxAYr2p-ivsshSw?pwd=nn4i" as const;
 
-export const LITO_DOWNLOAD_BAIDU_PWD = "wxwr" as const;
+export const LITO_DOWNLOAD_BAIDU_PWD = "nn4i" as const;
 
 /** @deprecated 兼容旧引用，默认指向蓝奏云 */
 export const LITO_DOWNLOAD_URL = LITO_DOWNLOAD_LANZOU_URL;
@@ -65,6 +65,22 @@ export const LITO_SCREENSHOTS = [
     src: "https://qiniudoccun.youyacao.com//youyacaodoc_417514f208a008b5696d63e66a3616f4.png",
     alt: "优雅草 Lito 界面截图 7",
   },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_b8599abded3d97b7b96894401b16f967.png",
+    alt: "优雅草 Lito 界面截图 8",
+  },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_b131c2b4179871ad95d0b0cd1b746933.png",
+    alt: "优雅草 Lito 界面截图 9",
+  },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_07ce6e9b9c96a54ec576f9b99436b84b.png",
+    alt: "优雅草 Lito 界面截图 10",
+  },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_a92e68c66935c805ca5dbf2ba572c911.png",
+    alt: "优雅草 Lito 界面截图 11",
+  },
 ] as const;
 
 export const LITO_PROMISES: { title: string; detail: string }[] = [
@@ -91,6 +107,7 @@ export const LITO_CAPABILITIES: { title: string; items: string[] }[] = [
     title: "文字（.doc / .docx）",
     items: [
       "打开 .doc 和 .docx。.docx 保留标题、段落、加粗、列表和简单表格",
+      "可以插入表格；在表格里可上下插入行、左右插入列，也可删除行、列或整张表",
       ".doc 打开后按段落编辑；保存写成 .docx，不会把新格式写回原来的 .doc",
       "粘贴文字或图片，也可以打印",
     ],
@@ -100,9 +117,10 @@ export const LITO_CAPABILITIES: { title: string; items: string[] }[] = [
     items: [
       "编辑单元格，插入或删除行列；多个工作表可改名、添加和删除",
       "计算 = 开头的加减乘除，以及 SUM、AVERAGE、MIN、MAX、COUNT、ROUND、ABS",
-      "选中格子后按 +、−、*、/ 或点工具栏按钮再勾选单元格完成计算；函数下拉默认求和",
-      "选区右下角可拖动：Ctrl 原样复制；不按 Ctrl 时数字按序列增加，公式引用跟着移动",
-      "打开后保留黑框、粗体、字号、字体、对齐、换行、列宽、行高和合并单元格",
+      "选中格子后按 +、−、*、/ 或点工具栏按钮，再拖过要计算的格子，Enter 完成；Ctrl 可再加一片；函数下拉默认求和",
+      "选区右下角可拖动：Ctrl 原样复制；不按 Ctrl 时数字按序列增加，公式行列号跟着移动",
+      "打开后保留黑框、粗体、斜体、下划线、删除线、文字颜色、文字背景、字号、字体、对齐、换行、列宽、行高和合并单元格",
+      "选中几格后可加外框或每格各自有框；线型含实线、虚线、粗线、点线、双线",
       "复制、剪切、粘贴表格区域；当前表可导出 CSV；保存一律写成 .xlsx",
     ],
   },
@@ -112,6 +130,7 @@ export const LITO_CAPABILITIES: { title: string; items: string[] }[] = [
       "按页修改已有文字，版式、图片、主题色和背景图尽量原样留下",
       "添加或删除幻灯片，添加文本框",
       ".ppt 和 .pptx 都可打开；旧版 .ppt 保存写成 .pptx，不覆盖原文件",
+      "可导出 PDF、JPG、PNG；导出前可预览当前页；水印可选单行/多行，默认倾斜 30 度也可自填",
       "打开 Word、Excel、PPT 时，任务栏使用各自的图标",
     ],
   },
