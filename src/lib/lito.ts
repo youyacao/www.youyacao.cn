@@ -1,86 +1,136 @@
-/** 优雅草 Lito · 轻量办公软件产品页数据 */
+/** 优雅草 Lito · 轻量办公软件产品页数据（v1.0.6） */
 
 export const LITO_PAGE_PATH = "/products/lito" as const;
 
-/** 当前下载包版本（蓝奏云） */
-export const LITO_VERSION = "0.1.3";
+export const LITO_VERSION = "1.0.6";
 
-export const LITO_RELEASE_DATE = "2026 年 11 月 30 日";
+export const LITO_RELEASE_DATE = "2026 年 12 月 10 日";
 
-export const LITO_DOWNLOAD_URL =
-  "https://youyacao.lanzouq.com/iKu6G4hwvm7e" as const;
+export const LITO_SETUP_FILENAME = "YouyacaoLito-Setup-1.0.6.exe" as const;
+
+/** 蓝奏云下载 */
+export const LITO_DOWNLOAD_LANZOU_URL =
+  "https://youyacao.lanzouq.com/iZpcu4jccegd" as const;
+
+/** 百度网盘下载 */
+export const LITO_DOWNLOAD_BAIDU_URL =
+  "https://pan.baidu.com/s/1XOlQPCpsyCy1gkda7RIciQ?pwd=wxwr" as const;
+
+export const LITO_DOWNLOAD_BAIDU_PWD = "wxwr" as const;
+
+/** @deprecated 兼容旧引用，默认指向蓝奏云 */
+export const LITO_DOWNLOAD_URL = LITO_DOWNLOAD_LANZOU_URL;
+
+export const LITO_DOWNLOADS = [
+  {
+    id: "lanzou",
+    label: "蓝奏云",
+    href: LITO_DOWNLOAD_LANZOU_URL,
+    note: "官方安装包直链",
+  },
+  {
+    id: "baidu",
+    label: "百度网盘",
+    href: LITO_DOWNLOAD_BAIDU_URL,
+    note: `提取码 ${LITO_DOWNLOAD_BAIDU_PWD}`,
+  },
+] as const;
 
 export const LITO_SCREENSHOTS = [
   {
-    src: "https://qiniudoccun.youyacao.com//youyacaodoc_1b7ae8226b5b5a7a61df3554e6edbc3b.png",
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_8d01cf36c33ea2f24d47b7009077876d.png",
     alt: "优雅草 Lito 界面截图 1",
   },
   {
-    src: "https://qiniudoccun.youyacao.com//youyacaodoc_6fb9bd1b968cb217f17e3d2ef5823a47.png",
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_53acf12593c317ff75ae627feb8a85a0.png",
     alt: "优雅草 Lito 界面截图 2",
   },
   {
-    src: "https://qiniudoccun.youyacao.com//youyacaodoc_33619e7a9c97e1fc7e9ea3a999b6c61b.png",
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_d418e49d856f431f89f5797abe0d4f19.png",
     alt: "优雅草 Lito 界面截图 3",
   },
   {
-    src: "https://qiniudoccun.youyacao.com//youyacaodoc_bee4bf2deefea19697a3f5ec21feb10b.png",
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_f7a3d377d67082c49b95b7567c0c7841.png",
     alt: "优雅草 Lito 界面截图 4",
+  },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_63b216239f724a54965ed8b412729258.png",
+    alt: "优雅草 Lito 界面截图 5",
+  },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_43318093bad7305cf3500ac0dd827758.png",
+    alt: "优雅草 Lito 界面截图 6",
+  },
+  {
+    src: "https://qiniudoccun.youyacao.com//youyacaodoc_417514f208a008b5696d63e66a3616f4.png",
+    alt: "优雅草 Lito 界面截图 7",
   },
 ] as const;
 
 export const LITO_PROMISES: { title: string; detail: string }[] = [
-  { title: "不登录", detail: "打开就能改，改完写回本机" },
-  { title: "不上传", detail: "文件留在手上，不经别人的云" },
-  { title: "无广告", detail: "编辑时不弹推荐，不插资讯" },
+  { title: "纯本地", detail: "不联网、不上传、不登录" },
+  { title: "轻便", detail: "启动快，只做打开和编辑" },
+  { title: "无广告", detail: "不弹窗、不推荐、不捆绑" },
 ];
 
-export type LitoVersionRow = {
-  version: string;
-  nature: string;
-  summary: string;
-};
-
-export const LITO_VERSION_TABLE: LitoVersionRow[] = [
-  {
-    version: "v0.0.0",
-    nature: "内测",
-    summary: "三件套能打开、能改、能保存，并打出安装包",
-  },
-  {
-    version: "v0.0.1",
-    nature: "内测",
-    summary: "Word 排版与导出、加密表格、查找替换",
-  },
-  {
-    version: "v0.0.2",
-    nature: "内测",
-    summary: "快捷键、设置、缓存位置",
-  },
-  {
-    version: "v0.0.3",
-    nature: "2026 年 11 月 30 日公开发布",
-    summary: "演示文稿导出 PDF、JPG、PNG，免费文字水印，任务栏图标",
-  },
+export const LITO_COMPARE_ROWS: {
+  feature: string;
+  office: string;
+  wps: string;
+  lito: string;
+}[] = [
+  { feature: "云端", office: "有", wps: "有", lito: "无" },
+  { feature: "广告", office: "无（付费）", wps: "有", lito: "无" },
+  { feature: "账号", office: "需要", wps: "需要", lito: "不需要" },
+  { feature: "轻便", office: "重", wps: "中", lito: "轻" },
+  { feature: "本地文件", office: "支持", wps: "支持", lito: "支持" },
 ];
 
-export const LITO_CAPABILITIES: string[] = [
-  "本地打开和编辑 Word、Excel、PPT，不登录、不上传、无广告",
-  ".doc 打开后按段落编辑，保存为 .docx",
-  ".docx 保留标题、对齐、字号、缩进、列表和简单表格，并可导出 PNG、PDF",
-  ".xlsx、.xls、.csv 编辑、多工作表、行列增删、常用公式，保存为 .xlsx，当前表可导出 CSV",
-  "标准加密的表格输入密码后打开，并按原密码保存",
-  "Word、Excel、PPT 查找和替换；Excel 可查本表或整个工作簿",
-  "快捷键可改，缓存目录可换",
-  "安装时可关联格式、添加右键菜单和桌面快捷方式",
-  "演示文稿可导出 PDF / JPG / PNG，可选免费斜向文字水印",
+export const LITO_CAPABILITIES: { title: string; items: string[] }[] = [
+  {
+    title: "文字（.doc / .docx）",
+    items: [
+      "打开 .doc 和 .docx。.docx 保留标题、段落、加粗、列表和简单表格",
+      ".doc 打开后按段落编辑；保存写成 .docx，不会把新格式写回原来的 .doc",
+      "粘贴文字或图片，也可以打印",
+    ],
+  },
+  {
+    title: "表格（.xlsx / .xls / .csv）",
+    items: [
+      "编辑单元格，插入或删除行列；多个工作表可改名、添加和删除",
+      "计算 = 开头的加减乘除，以及 SUM、AVERAGE、MIN、MAX、COUNT、ROUND、ABS",
+      "选中格子后按 +、−、*、/ 或点工具栏按钮再勾选单元格完成计算；函数下拉默认求和",
+      "选区右下角可拖动：Ctrl 原样复制；不按 Ctrl 时数字按序列增加，公式引用跟着移动",
+      "打开后保留黑框、粗体、字号、字体、对齐、换行、列宽、行高和合并单元格",
+      "复制、剪切、粘贴表格区域；当前表可导出 CSV；保存一律写成 .xlsx",
+    ],
+  },
+  {
+    title: "演示（.ppt / .pptx）",
+    items: [
+      "按页修改已有文字，版式、图片、主题色和背景图尽量原样留下",
+      "添加或删除幻灯片，添加文本框",
+      ".ppt 和 .pptx 都可打开；旧版 .ppt 保存写成 .pptx，不覆盖原文件",
+      "打开 Word、Excel、PPT 时，任务栏使用各自的图标",
+    ],
+  },
 ];
 
 export const LITO_BOUNDARIES: string[] = [
-  "带宏的 .docm、.pptm、.xlsm 不打开",
-  "批注、修订和协同编辑不做",
-  "超过大约 5 万行、300 列或 80MB 的文件会拒绝打开，避免截断还不告知",
-  "Word 里较复杂的颜色、文本框、艺术字，打开后再保存不一定与原来完全一致",
-  "演示文稿以改文字为主，主题背景有时显示不出来，图片和页面结构会尽量保留",
-  "旧版二进制 .ppt 需先另存为 .pptx 再编辑",
+  "带宏的 .docm、.pptm、.xlsm",
+  "批注、修订、加密文档、协同编辑",
+  "云同步、账号、广告",
+  "Word 里较复杂的颜色、文本框、艺术字，打开后再保存不一定和原来完全一致",
+  "表格里不会计算的公式会显示原公式并在保存时原样留下；插入或删除行列不会改写公式引用",
+  "Word 超过 80MB 会拒绝打开；表格与演示可更大（单份约 2GB 上限），超大约 10 万行或 200 列的部分不显示",
+  "演示文稿以改文字为主；主题背景有时显示不出来，图片和页面结构会尽量保留",
+];
+
+export const LITO_SHORTCUTS: { action: string; keys: string }[] = [
+  { action: "打开", keys: "Ctrl+O" },
+  { action: "保存", keys: "Ctrl+S" },
+  { action: "另存为", keys: "Ctrl+Shift+S" },
+  { action: "撤销 / 重做", keys: "Ctrl+Z / Ctrl+Y" },
+  { action: "查找 / 替换", keys: "Ctrl+F / Ctrl+H" },
 ];

@@ -27,9 +27,13 @@ export const YOUYACAO_VIEWER_DOWNLOAD_URL =
 export const YOUYACAO_ZIPZIP_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/iOjBL4hwm2ad" as const;
 
-/** 优雅草 Lito · 官方下载（蓝奏云）v0.1.3 */
+/** 优雅草 Lito · 官方下载（蓝奏云）v1.0.6 */
 export const YOUYACAO_LITO_DOWNLOAD_URL =
-  "https://youyacao.lanzouq.com/iKu6G4hwvm7e" as const;
+  "https://youyacao.lanzouq.com/iZpcu4jccegd" as const;
+
+/** 优雅草 Lito · 官方下载（百度网盘）v1.0.6 · 提取码 wxwr */
+export const YOUYACAO_LITO_DOWNLOAD_BAIDU_URL =
+  "https://pan.baidu.com/s/1XOlQPCpsyCy1gkda7RIciQ?pwd=wxwr" as const;
 
 /** 优雅草 AI 音乐平台 · 引导站 / 平台介绍 */
 export const MUSIC_FUN_URL = "https://musicfun.youyacao.com/" as const;
