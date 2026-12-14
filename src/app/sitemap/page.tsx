@@ -37,6 +37,12 @@ export default function SitemapPage() {
               优雅草 ZipZip（产品介绍）
             </Link>
             <Link
+              href="/products/cleaner"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草清理器（产品介绍）
+            </Link>
+            <Link
               href="/products/music"
               className="block text-tech-muted-light hover:text-accent transition-colors"
             >
