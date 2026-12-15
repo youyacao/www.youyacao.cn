@@ -1,22 +1,22 @@
-/** 优雅草 Lito · 轻量办公软件产品页数据（v1.0.8） */
+/** 优雅草 Lito · 轻量办公软件产品页数据（v1.0.9） */
 
 export const LITO_PAGE_PATH = "/products/lito" as const;
 
-export const LITO_VERSION = "1.0.8";
+export const LITO_VERSION = "1.0.9";
 
 export const LITO_RELEASE_DATE = "2026 年 12 月 10 日";
 
-export const LITO_SETUP_FILENAME = "YouyacaoLito-Setup-1.0.8.exe" as const;
+export const LITO_SETUP_FILENAME = "YouyacaoLito-Setup-1.0.9.exe" as const;
 
 /** 蓝奏云下载 */
 export const LITO_DOWNLOAD_LANZOU_URL =
-  "https://youyacao.lanzouq.com/ip9X04jcu8sh" as const;
+  "https://youyacao.lanzouq.com/ihp8A4jtgead" as const;
 
 /** 百度网盘下载 */
 export const LITO_DOWNLOAD_BAIDU_URL =
-  "https://pan.baidu.com/s/1mnC05eUaxAYr2p-ivsshSw?pwd=nn4i" as const;
+  "https://pan.baidu.com/s/1v44oEhAKwSnK8rPYH9hSFw?pwd=8797" as const;
 
-export const LITO_DOWNLOAD_BAIDU_PWD = "nn4i" as const;
+export const LITO_DOWNLOAD_BAIDU_PWD = "8797" as const;
 
 /** @deprecated 兼容旧引用，默认指向蓝奏云 */
 export const LITO_DOWNLOAD_URL = LITO_DOWNLOAD_LANZOU_URL;

@@ -2,11 +2,11 @@
   {
     "id": "youyacao-lito",
     "name": "优雅草 Lito",
-    "description": "Windows 轻量办公软件 v1.0.8（开源）：纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。支持 Word 插表、Excel 边框与公式拖填、PPT 导出 PDF/JPG/PNG 与水印。官方下载提供蓝奏云与百度网盘。安装包 YouyacaoLito-Setup-1.0.8.exe。",
+    "description": "Windows 轻量办公软件 v1.0.9（开源）：纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。支持 Word 插表、Excel 边框与公式拖填、PPT 导出 PDF/JPG/PNG 与水印。官方下载提供蓝奏云与百度网盘。安装包 YouyacaoLito-Setup-1.0.9.exe。",
     "category": "file-mgmt",
     "categoryName": "效率与生产力工具",
     "subCategory": "文件管理工具",
-    "tags": ["新品", "免费", "无广告", "开源", "Windows", "办公三件套", "v1.0.8"],
+    "tags": ["新品", "免费", "无广告", "开源", "Windows", "办公三件套", "v1.0.9"],
     "platforms": ["Windows"],
     "link": "/products/lito",
     "featured": true,
