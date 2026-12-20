@@ -61,7 +61,7 @@ export default function AboutPage() {
             },
             {
               title: "产品节奏",
-              text: "2026 年已陆续发布或更新断网急救箱、进程管理器、看图软件 v1.0.3、公信查公测等产品；写作中枢、超自然 AI 音乐等平台持续迭代。",
+              text: "2026 年已陆续发布或更新断网急救箱、进程管理器、看图软件、公信查公测等产品；写作中枢、AI 音乐等平台持续迭代。2026 年 12 月 20 日正式发布优雅草游戏工作室。",
             },
             {
               title: "办公与资产",
@@ -118,6 +118,7 @@ export default function AboutPage() {
           优雅草软件大全仅收录<strong className="text-white/90">自研官方产品</strong>，不提供第三方软件下载。当前重点方向包括：
         </p>
         <ul className="space-y-2 text-tech-muted-light mb-6">
+          <li>· 最新主推：优雅草游戏工作室（明日之后代肝 / 训练 / 打榜）</li>
           <li>· AI 创作：写作中枢、超自然 AI 音乐平台</li>
           <li>· 创作者 SDK：yeditor、Markdown 编辑器 SDK</li>
           <li>· 桌面效率：断网急救箱、进程管理器、免费看图、推流助手等</li>

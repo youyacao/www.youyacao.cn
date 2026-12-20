@@ -59,7 +59,34 @@ function initSchema(database: Database.Database) {
       id INTEGER PRIMARY KEY CHECK (id = 1),
       data TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS catalog_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
   `);
+}
+
+/** 目录种子版本：变更后会把 products.json / footer.json 同步进 SQLite，避免首页仍跳旧下载地址 */
+const CATALOG_SEED_VERSION = "2026-12-20-all-landing-pages";
+
+function getCatalogMeta(database: Database.Database, key: string): string | null {
+  try {
+    const row = database
+      .prepare("SELECT value FROM catalog_meta WHERE key = ?")
+      .get(key) as { value: string } | undefined;
+    return row?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function setCatalogMeta(database: Database.Database, key: string, value: string) {
+  database
+    .prepare(
+      `INSERT OR REPLACE INTO catalog_meta (key, value) VALUES (?, ?)`
+    )
+    .run(key, value);
 }
 
 function buildCategoryParentMap(categoriesJsonPath: string): Map<string, { id: string; name: string }> {
@@ -145,7 +172,11 @@ function seedIfEmpty(database: Database.Database) {
   const footerJsonPath = path.join(process.cwd(), "src", "data", "footer.json");
   const categoryParentMap = buildCategoryParentMap(categoriesJsonPath);
 
-  if (productsCount === 0) {
+  const catalogVersion = getCatalogMeta(database, "catalog_seed_version");
+  const shouldRefreshCatalog = catalogVersion !== CATALOG_SEED_VERSION;
+
+  if (productsCount === 0 || shouldRefreshCatalog) {
+    // JSON 为目录源：覆盖同 id 产品，纠正旧下载链接 / 过期简介
     seedProductsFromJson(database, productsJsonPath, categoryParentMap, "replace");
   } else {
     // 如果数据库里产品数量不足（例如缺少部分默认产品），补齐缺失项但不覆盖已有内容
@@ -177,11 +208,15 @@ function seedIfEmpty(database: Database.Database) {
     tx(categories);
   }
 
-  if (footerCount === 0) {
+  if (footerCount === 0 || shouldRefreshCatalog) {
     const footer = readJsonFile<any>(footerJsonPath, null);
     database
       .prepare(`INSERT OR REPLACE INTO footer (id, data) VALUES (1, ?)`)
       .run(footer ? JSON.stringify(footer) : JSON.stringify({}));
+  }
+
+  if (shouldRefreshCatalog) {
+    setCatalogMeta(database, "catalog_seed_version", CATALOG_SEED_VERSION);
   }
 }
 

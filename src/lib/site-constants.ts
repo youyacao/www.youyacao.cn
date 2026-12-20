@@ -39,6 +39,9 @@ export const YOUYACAO_LITO_DOWNLOAD_URL =
 export const YOUYACAO_LITO_DOWNLOAD_BAIDU_URL =
   "https://pan.baidu.com/s/1v44oEhAKwSnK8rPYH9hSFw?pwd=8797" as const;
 
+/** 优雅草游戏工作室 · 正式官网（PC / H5 共用） */
+export const GAME_STUDIO_URL = "https://game.youyacao.com" as const;
+
 /** 优雅草 AI 音乐平台 · 引导站 / 平台介绍 */
 export const MUSIC_FUN_URL = "https://musicfun.youyacao.com/" as const;
 

@@ -16,6 +16,147 @@
 - **品牌信任**：仅收录优雅草科技自研或官方授权产品，不做采集站、不挂第三方软件、不堆砌流量，坚持纯净、原创、长期维护。
 - **长期规划**：随公司产品线扩展，新发布的 C 端软件将陆续接入本站，形成「一个官网、全系产品」的体验。
 
+## 优雅草软件大全产品列表介绍
+
+当前收录 **17** 款 C 端产品。每个产品在优雅草软件大全均有独立介绍页；首页、产品大全、导航与页脚入口指向该独立页。下载安装包或打开产品业务官网，在独立页内完成。
+
+产品大全总览：https://www.youyacao.cn/products
+
+### 1. 优雅草游戏工作室
+
+- **产品名字**：优雅草游戏工作室
+- **独立页**：https://www.youyacao.cn/products/game-studio
+- **介绍**：2026 年 12 月 20 日发布。面向《明日之后》提供企业化代肝、训练、打榜和巅峰赛专项服务。电脑浏览器与手机 H5 共用业务官网。
+- **业务入口**：https://game.youyacao.com
+
+### 2. 优雅草AI音乐平台
+
+- **产品名字**：优雅草AI音乐平台
+- **独立页**：https://www.youyacao.cn/products/music
+- **介绍**：v3.0.0 产业大版。PC 端音乐产业工作台，含超自然处理、AI 母带、格式转换、艺人档案、发行申请与版权代办。
+- **业务入口**：https://music.youyacao.com ；引导站 https://musicfun.youyacao.com/
+
+### 3. 优雅草 Lito
+
+- **产品名字**：优雅草 Lito
+- **独立页**：https://www.youyacao.cn/products/lito
+- **介绍**：Windows 轻量办公软件 v1.0.9（开源）。纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。
+- **下载**：独立页提供蓝奏云与百度网盘；安装包 `YouyacaoLito-Setup-1.0.9.exe`
+
+### 4. 优雅草 ZipZip
+
+- **产品名字**：优雅草 ZipZip
+- **独立页**：https://www.youyacao.cn/products/zipzip
+- **介绍**：Windows 快速纯净无广告免费压缩解压工具 v1.0.5。ZIP 压缩/解压（含 AES-256）、RAR/7z 等解压、右键菜单与拖拽批量。
+
+### 5. 优雅草递个名片
+
+- **产品名字**：优雅草递个名片
+- **独立页**：https://www.youyacao.cn/products/digicard
+- **介绍**：电子名片微信小程序 v1.0.4。名片创建与多模板、分享海报/小程序码、名片夹、发现广场。基础免费、不接第三方广告。
+- **使用方式**：微信搜索「优雅草递个名片」
+
+### 6. 优雅草AI美工平台
+
+- **产品名字**：优雅草AI美工平台
+- **独立页**：https://www.youyacao.cn/products/meigong
+- **介绍**：面向电商的 AI 视觉创作。画布工作流、图片生成、对话创作、素材资产管理与算力计费。
+- **业务入口**：https://meigong.youyacao.com
+
+### 7. 软标网 SoftBid
+
+- **产品名字**：软标网 SoftBid
+- **独立页**：https://www.youyacao.cn/products/softbid
+- **介绍**：四川省与重庆市软件与信息技术服务业垂直招标情报。采购意向、招标公告、中标成交、合同公示；收藏、项目雷达与会员服务。当前公测。
+- **业务入口**：https://ruanbiao.youyacao.com
+
+### 8. 优雅草人机盾
+
+- **产品名字**：优雅草人机盾
+- **独立页**：https://www.youyacao.cn/products/renjidun
+- **介绍**：AI 人机验证平台。控制台、嵌入式 Widget、前端 SDK 与服务端校验 API，支持滑块、点选等人机验证与防机器人接入。
+- **业务入口**：https://renjidun.youyacao.com
+
+### 9. 优雅草清理器
+
+- **产品名字**：优雅草清理器
+- **独立页**：https://www.youyacao.cn/products/cleaner
+- **介绍**：开源 Windows PC 清理工具。浏览器缓存清理、无用软件与扩展清理、大文件扫描；含 C 盘专清与智能分析。独立页提供官方下载。
+
+### 10. 优雅草断网急救箱
+
+- **产品名字**：优雅草断网急救箱
+- **独立页**：https://www.youyacao.cn/products/net-reviver
+- **介绍**：Windows 便携绿色版网络诊断与修复工具 NetReviver v1.0.0。一键检测网卡/DHCP、DNS、Hosts、系统代理、Winsock/LSP 与连通性；修复前自动备份，本地处理。
+
+### 11. 优雅草进程管理器
+
+- **产品名字**：优雅草进程管理器
+- **独立页**：https://www.youyacao.cn/products/process-manager
+- **介绍**：Windows 10/11（x64）免费单机进程管理工具。查看进程、端口与路径，支持结束异常进程、按进程或文件解除占用。
+
+### 12. 优雅草·公信查
+
+- **产品名字**：优雅草·公信查
+- **独立页**：https://www.youyacao.cn/products/gongxin
+- **介绍**：非官方、民间参考的公开信息辅助查询。协助防诈与招考公开信息参考。当前公测暂未收费；重要结论请以官方渠道为准。
+- **业务入口**：PC https://gxcpc.youyacao.com ；H5 https://gxch5.youyacao.com
+
+### 13. 优雅草看图软件
+
+- **产品名字**：优雅草看图软件
+- **独立页**：https://www.youyacao.cn/products/picture-viewer
+- **介绍**：Windows 桌面本地看图工具 v1.0.11。无广告、无捆绑。支持常见图片与 PDF，可旋转、裁剪、水印、压缩、格式转换与打印。
+
+### 14. 优雅草·写作中枢
+
+- **产品名字**：优雅草·写作中枢
+- **独立页**：https://www.youyacao.cn/products/writing-hub
+- **介绍**：AI 小说优化、开篇 6000 字诊断、AI 成分检测、封面简介检测与原创保护。
+- **业务入口**：https://xiezuo.youyacao.com
+
+### 15. yeditor 轻量 HTML 编辑器 SDK
+
+- **产品名字**：yeditor 轻量 HTML 编辑器 SDK
+- **独立页**：https://www.youyacao.cn/products/yeditor
+- **介绍**：轻量 HTML 富文本编辑器 SDK，便于集成到 Web 与创作应用。默认浏览器本地编辑，是否上传由集成方决定。
+- **演示入口**：https://yeditor.youyacao.com
+
+### 16. 优雅草 Markdown 编辑器 SDK
+
+- **产品名字**：优雅草 Markdown 编辑器 SDK
+- **独立页**：https://www.youyacao.cn/products/md-editor
+- **介绍**：可嵌入 Markdown 编辑器。左侧编辑、右侧安全预览，支持工具栏、图片上传、选区保持与滚动同步。零构建即可引入。
+- **演示入口**：https://mdeditor.youyacao.com/
+
+### 17. 优雅草推流助手 PushTool
+
+- **产品名字**：优雅草推流助手 PushTool
+- **独立页**：https://www.youyacao.cn/products/pushtool
+- **介绍**：Windows 桌面推流辅助工具。从抖音直播/直播伴侣复制的推流信息中解析标准推流地址与密钥，供 OBS 等软件填写。解析在本地完成。
+
+### 产品名与独立页对照表
+
+| 产品名字 | 优雅草软件大全独立页 |
+|----------|----------------------|
+| 优雅草游戏工作室 | https://www.youyacao.cn/products/game-studio |
+| 优雅草AI音乐平台 | https://www.youyacao.cn/products/music |
+| 优雅草 Lito | https://www.youyacao.cn/products/lito |
+| 优雅草 ZipZip | https://www.youyacao.cn/products/zipzip |
+| 优雅草递个名片 | https://www.youyacao.cn/products/digicard |
+| 优雅草AI美工平台 | https://www.youyacao.cn/products/meigong |
+| 软标网 SoftBid | https://www.youyacao.cn/products/softbid |
+| 优雅草人机盾 | https://www.youyacao.cn/products/renjidun |
+| 优雅草清理器 | https://www.youyacao.cn/products/cleaner |
+| 优雅草断网急救箱 | https://www.youyacao.cn/products/net-reviver |
+| 优雅草进程管理器 | https://www.youyacao.cn/products/process-manager |
+| 优雅草·公信查 | https://www.youyacao.cn/products/gongxin |
+| 优雅草看图软件 | https://www.youyacao.cn/products/picture-viewer |
+| 优雅草·写作中枢 | https://www.youyacao.cn/products/writing-hub |
+| yeditor 轻量 HTML 编辑器 SDK | https://www.youyacao.cn/products/yeditor |
+| 优雅草 Markdown 编辑器 SDK | https://www.youyacao.cn/products/md-editor |
+| 优雅草推流助手 PushTool | https://www.youyacao.cn/products/pushtool |
+
 ## 关于项目
 
 优雅草软件大全是优雅草科技重磅产品之一，也是开源产品之一。本站寄托着一份纪念——献给一位离开的大佬。技术栈为 Node.js 后端 + TypeScript 前端，基于 Next.js 构建，即将正式发布。优雅草科技后续将陆续发布更多软件产品，用简单直接的方式证明研发实力，争取更多稳定的合作。正如卓伊凡所言：「其实靠谱的软件研发团队很少。」我们愿成为那少数的、靠谱的一支。
@@ -389,19 +530,18 @@ pm2 restart youyacao-web
 ### 为什么推代码后服务器页面没变化？（SQLite 未随 Git 更新）
 
 - 数据库文件 `src/data/youyacao.sqlite` 已加入 `.gitignore`，**不会随 Git 推送**，只存在于服务器本地。
-- 应用**仅在数据库为空时**从 `products.json` / `categories.json` / `footer.json` 做一次初始化；之后只读库，不会自动再跟 JSON 同步。
-- 因此：你改了本地的 `products.json` 或 `categories.json` 并推送到仓库，在服务器上 `git pull` 后，JSON 已更新，但**服务器上已有的 SQLite 里仍是旧数据**，页面看起来“没变化”。
+- 产品目录以 `src/data/products.json` 为源。应用启动时若 `catalog_seed_version` 与代码中的目录版本不一致，会按当前 JSON **覆盖同 id 产品并刷新 footer**，避免首页仍跳到旧下载地址。
+- 若只改了 JSON、未提升目录版本号，已有库可能仍显示旧链接。发布产品列表变更时，请同步更新 `src/lib/db.ts` 中的 `CATALOG_SEED_VERSION`，或在必要时删除服务器上的 SQLite 后重启。
 
-**处理办法**：若本次发布**改动了产品/分类的 JSON**，希望站点展示最新内容，在 `npm run build` 之后、`pm2 restart` 之前执行一次：
+**必要时的处理办法**：在 `npm run build` 之后、`pm2 restart` 之前执行：
 
 ```bash
-# 删除旧库，下次请求时会按当前 JSON 重新建库并导入
 rm -f src/data/youyacao.sqlite
 # 若通过 SQLITE_PATH 指定了路径，则删除对应路径下的 .sqlite 文件
 ```
 
 然后再执行 `pm2 restart youyacao-web`。  
-注意：删除数据库会清空**后台已保存的底部内容**（footer），若只在后台改过页脚、未改 JSON，可不必删库，仅重启即可。
+注意：删除数据库会清空**后台已保存的底部内容**（footer），重启后会按当前 `footer.json` 重新导入。
 
 ---
 
@@ -421,7 +561,7 @@ rm -f src/data/youyacao.sqlite
 │   │   └── categories.json # 分类结构
 │   ├── app/              # 页面与路由
 │   │   ├── page.tsx      # 首页
-│   │   ├── products/     # 产品大全
+│   │   ├── products/     # 产品大全与各产品独立介绍页
 │   │   ├── about/        # 关于我们
 │   │   ├── admin/        # 后台管理
 │   │   └── api/          # API 接口

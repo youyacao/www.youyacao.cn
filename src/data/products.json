@@ -1,5 +1,19 @@
 [
   {
+    "id": "youyacao-game-studio",
+    "name": "优雅草游戏工作室",
+    "description": "2026 年 12 月 20 日正式发布：优雅草科技旗下工作室，由卓伊凡领衔。面向《明日之后》提供企业化代肝、训练、打榜和巅峰赛专项服务，共 4 类服务、24 个套餐。官网、老板工作台与管理后台同步开放；电脑浏览器与手机 H5 共用 https://game.youyacao.com。支持短信登录、选服下单、支付宝支付、进度报备、验收评价、售后与自助开票。",
+    "category": "game-assist",
+    "categoryName": "娱乐与互动类",
+    "subCategory": "游戏辅助工具",
+    "tags": ["最新主推", "游戏工作室", "明日之后", "代肝", "PC+H5"],
+    "platforms": ["Web应用"],
+    "link": "/products/game-studio",
+    "featured": true,
+    "actionText": "查看介绍",
+    "releaseDate": "2026-12-20"
+  },
+  {
     "id": "youyacao-lito",
     "name": "优雅草 Lito",
     "description": "Windows 轻量办公软件 v1.0.9（开源）：纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。支持 Word 插表、Excel 边框与公式拖填、PPT 导出 PDF/JPG/PNG 与水印。官方下载提供蓝奏云与百度网盘。安装包 YouyacaoLito-Setup-1.0.9.exe。",
@@ -50,9 +64,9 @@
     "subCategory": "AI图像工具",
     "tags": ["电商美工", "AI绘图", "画布工作流", "算力计费"],
     "platforms": ["Web应用"],
-    "link": "https://meigong.youyacao.com",
+    "link": "/products/meigong",
     "featured": true,
-    "actionText": "打开AI美工平台",
+    "actionText": "查看介绍",
     "releaseDate": "2026-10-02"
   },
   {
@@ -64,9 +78,9 @@
     "subCategory": "行业情报工具",
     "tags": ["公测", "川渝", "招标情报", "软标网"],
     "platforms": ["Web应用"],
-    "link": "https://ruanbiao.youyacao.com",
+    "link": "/products/softbid",
     "featured": true,
-    "actionText": "打开软标网",
+    "actionText": "查看介绍",
     "releaseDate": "2026-08-27"
   },
   {
@@ -78,9 +92,9 @@
     "subCategory": "AI效率增强工具",
     "tags": ["新品", "AI验证码", "防机器人", "SDK", "一键接入"],
     "platforms": ["Web应用"],
-    "link": "https://renjidun.youyacao.com",
+    "link": "/products/renjidun",
     "featured": true,
-    "actionText": "打开人机盾控制台",
+    "actionText": "查看介绍",
     "releaseDate": "2026-10-02"
   },
   {
@@ -106,9 +120,9 @@
     "subCategory": "桌面效率工具",
     "tags": ["免费", "Windows", "断网修复", "绿色便携", "v1.0.0"],
     "platforms": ["Windows"],
-    "link": "https://youyacao.lanzouq.com/iQlXu3ry78wh",
+    "link": "/products/net-reviver",
     "featured": true,
-    "actionText": "免费下载",
+    "actionText": "查看介绍",
     "releaseDate": "2026-06-13"
   },
   {
@@ -120,9 +134,9 @@
     "subCategory": "桌面效率工具",
     "tags": ["免费", "Windows", "进程管理", "解除占用", "v0.1.0"],
     "platforms": ["Windows"],
-    "link": "https://youyacao.lanzouq.com/imOtj3qot6rg",
+    "link": "/products/process-manager",
     "featured": true,
-    "actionText": "免费下载",
+    "actionText": "查看介绍",
     "releaseDate": "2026-05-30"
   },
   {
@@ -134,9 +148,9 @@
     "subCategory": "Beta测试产品",
     "tags": ["公测", "防诈参考", "招考参考", "PC+H5"],
     "platforms": ["Web应用"],
-    "link": "https://gxcpc.youyacao.com",
+    "link": "/products/gongxin",
     "featured": true,
-    "actionText": "打开 PC 网页版",
+    "actionText": "查看介绍",
     "releaseDate": "2026-05-06"
   },
   {
@@ -162,8 +176,9 @@
     "subCategory": "AI写作工具",
     "tags": ["AI小说优化", "开篇6000字诊断", "AI成分检测", "封面简介检测", "原创保护"],
     "platforms": ["Windows", "Web应用"],
-    "link": "https://xiezuo.youyacao.com",
+    "link": "/products/writing-hub",
     "featured": true,
+    "actionText": "查看介绍",
     "logo": "/logos/writing-hub.svg"
   },
   {
@@ -173,7 +188,7 @@
     "category": "ai-music",
     "categoryName": "AI创作工具类",
     "subCategory": "AI音乐工具",
-    "tags": ["最新主推", "产业大版", "v3.0.0", "AI母带", "艺人发行版权"],
+    "tags": ["产业大版", "v3.0.0", "AI母带", "艺人发行版权"],
     "platforms": ["Web应用"],
     "link": "/products/music",
     "featured": true,
@@ -190,8 +205,9 @@
     "subCategory": "文本编辑工具",
     "tags": ["HTML 编辑器", "富文本", "SDK", "轻量", "Web 集成"],
     "platforms": ["Web应用"],
-    "link": "https://yeditor.youyacao.com",
+    "link": "/products/yeditor",
     "featured": true,
+    "actionText": "查看介绍",
     "logo": "/logos/yeditor.svg",
     "releaseDate": "2025-02-26"
   },
@@ -204,9 +220,9 @@
     "subCategory": "文本编辑工具",
     "tags": ["Markdown", "SDK", "实时预览", "开源", "零依赖"],
     "platforms": ["Web应用"],
-    "link": "https://mdeditor.youyacao.com/",
+    "link": "/products/md-editor",
     "featured": true,
-    "actionText": "打开官方演示",
+    "actionText": "查看介绍",
     "releaseDate": "2026-03-21"
   },
   {
@@ -218,9 +234,9 @@
     "subCategory": "视频辅助工具",
     "tags": ["推流地址解析", "抖音直播", "OBS", "服务器/密钥", "桌面工具"],
     "platforms": ["Windows"],
-    "link": "https://download.youyacao.com/PushTool1.0.0.zip",
+    "link": "/products/pushtool",
     "featured": true,
-    "actionText": "下载",
+    "actionText": "查看介绍",
     "releaseDate": "2026-03-18"
   }
 ]

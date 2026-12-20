@@ -5,18 +5,18 @@ import {
   getAllProducts,
   sortProductsForDisplay,
 } from "@/lib/catalog";
-import MusicShowcase from "@/components/MusicShowcase";
+import GameStudioShowcase from "@/components/GameStudioShowcase";
 import { SOFTBID_SCREENSHOTS } from "@/components/SoftBidShowcase";
 import { CLEANER_SCREENSHOTS } from "@/lib/cleaner-screenshots";
 
-const FEATURED_PRODUCT_ID = "supernatural-music";
+const FEATURED_PRODUCT_ID = "youyacao-game-studio";
 const SOFTBID_PRODUCT_ID = "softbid-ruanbiao";
 const CLEANER_PRODUCT_ID = "youyacao-cleaner";
 
 export const metadata = {
   title: "产品大全 - 优雅草软件大全",
   description:
-    "浏览优雅草科技全部软件产品，包括AI音乐、Lito轻量办公、ZipZip、递个名片、AI美工与效率工具等。",
+    "浏览优雅草科技全部软件与工作室产品，包括游戏工作室、AI音乐、Lito轻量办公、ZipZip、递个名片、AI美工与效率工具等。",
 };
 
 export const dynamic = "force-dynamic";
@@ -27,15 +27,15 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen">
-      <MusicShowcase />
+      <GameStudioShowcase />
 
       <div className="border-b border-tech-border bg-tech-darker py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">产品大全</h1>
           <p className="text-tech-muted-light max-w-2xl">
-            优雅草科技自研软件一览。最新主推{" "}
-            <strong className="text-blue-300">优雅草 AI 音乐平台</strong>
-            （产业大版 · 创作引擎 · 艺人 / 发行 / 版权）；其余产品按列表默认排列。
+            优雅草科技自研软件与工作室一览。最新主推{" "}
+            <strong className="text-emerald-300">优雅草游戏工作室</strong>
+            （明日之后 · 代肝 / 训练 / 打榜 / 巅峰赛）；其余产品按列表默认排列。
           </p>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function ProductsPage() {
               id={product.id}
               className={`bg-tech-card rounded-2xl p-8 border transition-colors card-hover ${
                 product.id === FEATURED_PRODUCT_ID
-                  ? "border-blue-400/45 ring-1 ring-blue-400/15 hover:border-blue-400/60"
+                  ? "border-emerald-400/45 ring-1 ring-emerald-400/15 hover:border-emerald-400/60"
                   : "border-tech-border hover:border-accent/50"
               }`}
             >

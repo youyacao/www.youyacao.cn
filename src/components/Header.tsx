@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { NAV_PRODUCTS } from "@/lib/nav-products";
 
-const FEATURED_NAV_ID = "supernatural-music";
-const FEATURED_NAV_HREF = "/products/music";
+const FEATURED_NAV_ID = "youyacao-game-studio";
+const FEATURED_NAV_HREF = "/products/game-studio";
 
 const navLinks = [
   { label: "产品大全", href: "/products" },
@@ -41,7 +41,7 @@ export default function Header() {
               </Link>
             ))}
 
-            {/* 产品下拉：默认显示 AI 音乐，悬停展开其他 */}
+            {/* 产品下拉：默认显示游戏工作室，悬停展开其他 */}
             <div
               className="relative"
               onMouseEnter={() => setProductsOpen(true)}
@@ -49,9 +49,9 @@ export default function Header() {
             >
               <Link
                 href={FEATURED_NAV_HREF}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/45 text-blue-300 font-semibold text-sm hover:bg-blue-500/25 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 font-semibold text-sm hover:bg-emerald-500/25 transition-colors"
               >
-                AI音乐
+                游戏工作室
                 <svg
                   className={`w-3.5 h-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`}
                   fill="none"
@@ -75,14 +75,14 @@ export default function Header() {
                         ? "block px-4 py-2.5 text-sm text-accent hover:bg-tech-card border-t border-tech-border"
                         : `block px-4 py-2.5 hover:bg-tech-card transition-colors ${
                             item.id === FEATURED_NAV_ID
-                              ? "bg-blue-500/10 border-b border-tech-border"
+                              ? "bg-emerald-500/10 border-b border-tech-border"
                               : ""
                           }`;
                       const labelClass = isFooterLink
                         ? undefined
                         : `block text-sm font-medium ${
                             item.id === FEATURED_NAV_ID
-                              ? "text-blue-300"
+                              ? "text-emerald-300"
                               : "text-gray-200"
                           }`;
                       const body = isFooterLink ? (
@@ -167,7 +167,7 @@ export default function Header() {
                   ? "mx-2 px-4 py-2 text-accent text-sm"
                   : `mx-2 px-4 py-2 rounded-lg text-sm ${
                       item.id === FEATURED_NAV_ID
-                        ? "bg-blue-500/15 border border-blue-400/40 text-blue-300 font-semibold"
+                        ? "bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-semibold"
                         : "text-gray-300 hover:bg-tech-card"
                     }`;
                 return item.external ? (

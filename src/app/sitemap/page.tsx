@@ -25,6 +25,12 @@ export default function SitemapPage() {
               产品大全
             </Link>
             <Link
+              href="/products/game-studio"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草游戏工作室（产品介绍）
+            </Link>
+            <Link
               href="/products/lito"
               className="block text-tech-muted-light hover:text-accent transition-colors"
             >
@@ -60,6 +66,36 @@ export default function SitemapPage() {
             >
               优雅草看图软件（产品介绍）
             </Link>
+            <Link href="/products/meigong" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草AI美工平台（产品介绍）
+            </Link>
+            <Link href="/products/softbid" className="block text-tech-muted-light hover:text-accent transition-colors">
+              软标网 SoftBid（产品介绍）
+            </Link>
+            <Link href="/products/renjidun" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草人机盾（产品介绍）
+            </Link>
+            <Link href="/products/writing-hub" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草·写作中枢（产品介绍）
+            </Link>
+            <Link href="/products/gongxin" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草·公信查（产品介绍）
+            </Link>
+            <Link href="/products/net-reviver" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草断网急救箱（产品介绍）
+            </Link>
+            <Link href="/products/process-manager" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草进程管理器（产品介绍）
+            </Link>
+            <Link href="/products/yeditor" className="block text-tech-muted-light hover:text-accent transition-colors">
+              yeditor 轻量 HTML 编辑器 SDK（产品介绍）
+            </Link>
+            <Link href="/products/md-editor" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草 Markdown 编辑器 SDK（产品介绍）
+            </Link>
+            <Link href="/products/pushtool" className="block text-tech-muted-light hover:text-accent transition-colors">
+              优雅草推流助手 PushTool（产品介绍）
+            </Link>
             <Link href="/about" className="block text-tech-muted-light hover:text-accent transition-colors">
               关于我们
             </Link>
@@ -69,14 +105,12 @@ export default function SitemapPage() {
             <Link href="/terms" className="block text-tech-muted-light hover:text-accent transition-colors">
               注册协议中心
             </Link>
-            <a
-              href="https://ruanbiao.youyacao.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-amber-300 hover:text-amber-200 transition-colors"
+            <Link
+              href="/products/softbid"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
             >
-              软标网 SoftBid
-            </a>
+              软标网 SoftBid（官网独立页）
+            </Link>
           </nav>
         </section>
 

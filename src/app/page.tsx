@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import MusicShowcase from "@/components/MusicShowcase";
-import { MUSIC_PAGE_PATH, MUSIC_WORKBENCH_URL } from "@/lib/music-platform";
+import GameStudioShowcase from "@/components/GameStudioShowcase";
+import { GAME_STUDIO_PAGE_PATH, GAME_STUDIO_URL } from "@/lib/game-studio";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +59,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <MusicShowcase />
+      <GameStudioShowcase />
 
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
@@ -69,22 +69,22 @@ export default function HomePage() {
               优雅草软件大全
             </h1>
             <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
-              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件，涵盖 AI
+              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件与工作室服务，涵盖游戏工作室、AI
               音乐产业工作台、轻量办公、压缩解压、效率工具与人机验证等。2026
               年起研发与产品发布持续加速；最新主推{" "}
-              <Link href={MUSIC_PAGE_PATH} className="text-blue-300 hover:underline">
-                优雅草 AI 音乐平台
+              <Link href={GAME_STUDIO_PAGE_PATH} className="text-emerald-300 hover:underline">
+                优雅草游戏工作室
               </Link>
               。更多动态可关注抖音号「卓伊凡」。
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href={MUSIC_WORKBENCH_URL}
+                href={GAME_STUDIO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary bg-blue-500 hover:bg-blue-400 text-white"
+                className="btn-primary bg-emerald-500 hover:bg-emerald-400 text-white"
               >
-                进入 AI 音乐工作台
+                进入游戏工作室官网
               </a>
               <Link href="/products" className="btn-outline">
                 浏览全部产品

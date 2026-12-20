@@ -1,4 +1,4 @@
-/** 顶栏产品下拉：AI 音乐置顶，其余为补充入口 */
+/** 顶栏产品下拉：游戏工作室置顶，其余为补充入口 */
 export type NavProductItem = {
   id: string;
   label: string;
@@ -9,10 +9,17 @@ export type NavProductItem = {
 
 export const NAV_PRODUCTS: NavProductItem[] = [
   {
+    id: "youyacao-game-studio",
+    label: "优雅草游戏工作室",
+    href: "/products/game-studio",
+    desc: "明日之后 · 代肝 / 训练 / 打榜 · 最新主推",
+    external: false,
+  },
+  {
     id: "supernatural-music",
     label: "优雅草AI音乐平台",
     href: "/products/music",
-    desc: "产业工作台 v3.0.0 · 最新主推",
+    desc: "产业工作台 v3.0.0",
     external: false,
   },
   {
@@ -39,23 +46,23 @@ export const NAV_PRODUCTS: NavProductItem[] = [
   {
     id: "youyacao-aimeigong",
     label: "优雅草AI美工平台",
-    href: "https://meigong.youyacao.com",
+    href: "/products/meigong",
     desc: "电商 AI 视觉创作 · 画布工作流",
-    external: true,
+    external: false,
   },
   {
     id: "softbid-ruanbiao",
     label: "软标网 SoftBid",
-    href: "https://ruanbiao.youyacao.com",
+    href: "/products/softbid",
     desc: "川渝软件行业招标情报",
-    external: true,
+    external: false,
   },
   {
     id: "youyacao-renjidun",
     label: "优雅草人机盾",
-    href: "https://renjidun.youyacao.com",
+    href: "/products/renjidun",
     desc: "AI 人机验证码 · 防机器人 · 一键接入",
-    external: true,
+    external: false,
   },
   {
     id: "youyacao-cleaner",
@@ -67,16 +74,16 @@ export const NAV_PRODUCTS: NavProductItem[] = [
   {
     id: "writing-hub",
     label: "优雅草·写作中枢",
-    href: "https://xiezuo.youyacao.com",
+    href: "/products/writing-hub",
     desc: "AI 小说优化与创作辅助",
-    external: true,
+    external: false,
   },
   {
     id: "yacyer-gongxin-check",
     label: "优雅草·公信查",
-    href: "https://gxcpc.youyacao.com",
-    desc: "公开信息辅助查询（PC）",
-    external: true,
+    href: "/products/gongxin",
+    desc: "公开信息辅助查询（PC + H5）",
+    external: false,
   },
   {
     id: "youyacao-picture-viewer",
@@ -88,16 +95,37 @@ export const NAV_PRODUCTS: NavProductItem[] = [
   {
     id: "youyacao-net-reviver",
     label: "断网急救箱",
-    href: "https://youyacao.lanzouq.com/iQlXu3ry78wh",
+    href: "/products/net-reviver",
     desc: "网络诊断与修复",
-    external: true,
+    external: false,
   },
   {
     id: "youyacao-process-manager",
     label: "进程管理器",
-    href: "https://youyacao.lanzouq.com/imOtj3qot6rg",
+    href: "/products/process-manager",
     desc: "进程 / 端口 / 解除占用",
-    external: true,
+    external: false,
+  },
+  {
+    id: "yeditor",
+    label: "yeditor HTML 编辑器 SDK",
+    href: "/products/yeditor",
+    desc: "轻量富文本 SDK · 官方演示",
+    external: false,
+  },
+  {
+    id: "youyacao-md-editor",
+    label: "Markdown 编辑器 SDK",
+    href: "/products/md-editor",
+    desc: "左侧编辑 · 右侧安全预览",
+    external: false,
+  },
+  {
+    id: "pushtool",
+    label: "推流助手 PushTool",
+    href: "/products/pushtool",
+    desc: "解析推流地址与密钥",
+    external: false,
   },
   {
     id: "all-products",
