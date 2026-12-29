@@ -19,6 +19,8 @@ interface FooterData {
   contact: {
     title: string;
     customerService: string;
+    wechat: string;
+    qq: string;
     businessCooperation: string;
     userGroup: string;
   };
@@ -70,6 +72,8 @@ const EMPTY_FOOTER_DATA: FooterData = {
   contact: {
     title: "联系我们",
     customerService: "",
+    wechat: "",
+    qq: "",
     businessCooperation: "",
     userGroup: "",
   },
@@ -609,6 +613,50 @@ export default function AdminPage() {
                         contact: {
                           ...base.contact,
                           customerService: e.target.value,
+                        },
+                      };
+                    })
+                  }
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-tech-muted-light mb-1">
+                  微信
+                </label>
+                <input
+                  type="text"
+                  value={footerData.contact.wechat}
+                  onChange={(e) =>
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return {
+                        ...base,
+                        contact: {
+                          ...base.contact,
+                          wechat: e.target.value,
+                        },
+                      };
+                    })
+                  }
+                  className="w-full px-3 py-2 border border-tech-border rounded-lg bg-tech-black text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-tech-muted-light mb-1">
+                  QQ号
+                </label>
+                <input
+                  type="text"
+                  value={footerData.contact.qq}
+                  onChange={(e) =>
+                    setData((prev) => {
+                      const base = prev ?? footerData;
+                      return {
+                        ...base,
+                        contact: {
+                          ...base.contact,
+                          qq: e.target.value,
                         },
                       };
                     })

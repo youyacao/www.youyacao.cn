@@ -14,6 +14,8 @@ export default function Footer() {
       contact: {
         title: "联系我们",
         customerService: "",
+        wechat: "",
+        qq: "",
         businessCooperation: "",
         userGroup: "",
       },

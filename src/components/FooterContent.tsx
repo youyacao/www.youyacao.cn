@@ -61,6 +61,8 @@ export default function FooterContent({ data }: FooterContentProps) {
             <h4 className="font-semibold text-white mb-4">{data.contact.title}</h4>
             <ul className="space-y-2 text-tech-muted-light text-sm">
               <li>{data.contact.customerService}</li>
+              {data.contact.wechat ? <li>{data.contact.wechat}</li> : null}
+              {data.contact.qq ? <li>{data.contact.qq}</li> : null}
               <li>{data.contact.businessCooperation}</li>
               <li>{data.contact.userGroup}</li>
             </ul>
@@ -124,7 +126,7 @@ export default function FooterContent({ data }: FooterContentProps) {
         <div className="mt-10 pt-8 border-t border-tech-border">
           <div className="flex flex-col items-center text-center gap-4">
             <p className="text-tech-muted text-sm">
-              Copyright © 2015-2026 优雅草科技 | 国家高新技术企业：GR202251001737
+              Copyright © 2015-2027 优雅草科技 | 国家高新技术企业：GR202251001737
             </p>
             <div className="flex flex-wrap gap-4 justify-center text-sm">
               <a

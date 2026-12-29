@@ -20,6 +20,8 @@ export interface FooterData {
   contact: {
     title: string;
     customerService: string;
+    wechat: string;
+    qq: string;
     businessCooperation: string;
     userGroup: string;
   };
@@ -37,6 +39,8 @@ function getEmptyFooterData(): FooterData {
     contact: {
       title: "联系我们",
       customerService: "",
+      wechat: "",
+      qq: "",
       businessCooperation: "",
       userGroup: "",
     },
@@ -108,6 +112,9 @@ export function normalizeFooterData(raw: unknown): FooterData {
       title: typeof contact.title === "string" ? contact.title : empty.contact.title,
       customerService:
         typeof contact.customerService === "string" ? contact.customerService : "",
+      wechat:
+        typeof contact.wechat === "string" ? contact.wechat : "微信：yikeyouyacao",
+      qq: typeof contact.qq === "string" ? contact.qq : "QQ号：422108995",
       businessCooperation:
         typeof contact.businessCooperation === "string" ? contact.businessCooperation : "",
       userGroup: typeof contact.userGroup === "string" ? contact.userGroup : "",
