@@ -639,17 +639,17 @@ export const PRODUCT_PRIVACY_POLICIES: ProductPrivacyPolicy[] = [
     id: "youyacao-lito",
     productName: "优雅草 Lito",
     productType: "Windows 本地桌面工具 · 轻量办公",
-    lastUpdated: "2026-12-10",
+    lastUpdated: "2026-12-30",
     summary:
-      "Lito 为 Windows 本地轻量办公软件（当前下载 v1.0.9）：Word / Excel / PPT 在本机打开、编辑与保存。不登录、不上传文档内容、无广告；最近文件只记录本机路径。官方下载提供蓝奏云与百度网盘。源码已开源可审阅。",
+      "Lito 为 Windows 本地轻量办公软件（当前下载 v1.1.0）：Word / Excel / PPT 在本机打开、编辑与保存。不登录、不上传文档内容、无广告；最近文件只记录本机路径。官方下载提供蓝奏云与百度网盘。源码已开源可审阅。",
     dataTags: ["本地办公", "无账号", "无上传", "无广告", "开源", "Word/Excel/PPT"],
     sections: [
       {
         title: "1. 适用范围",
         paragraphs: [
-          "本政策适用于「优雅草 Lito」Windows 客户端（含 v1.0.9 及后续版本）的下载、安装与运行。",
+          "本政策适用于「优雅草 Lito」Windows 客户端（含 v1.1.0 及后续版本）的下载、安装与运行。",
           `制定与解释主体：${COMPANY_LEGAL_NAME}。`,
-          "请仅通过官方蓝奏云、百度网盘或优雅草软件大全公示链接获取安装包 YouyacaoLito-Setup-1.0.9.exe。",
+          "请仅通过官方蓝奏云、百度网盘或优雅草软件大全公示链接获取安装包 YouyacaoLito-Setup-1.1.0.exe。",
         ],
       },
       {

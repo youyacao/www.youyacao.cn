@@ -172,9 +172,9 @@ export function getAllProducts(): Product[] {
 
 /** 产品大全与精选区排序（靠前优先；md-editor 与 yeditor 相邻，补发产品不置顶） */
 export const PRODUCT_DISPLAY_ORDER: string[] = [
+  "youyacao-lito",
   "youyacao-game-studio",
   "supernatural-music",
-  "youyacao-lito",
   "youyacao-zipzip",
   "youyacao-digicard",
   "youyacao-aimeigong",

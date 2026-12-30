@@ -118,7 +118,7 @@ export default function AboutPage() {
           优雅草软件大全仅收录<strong className="text-white/90">自研官方产品</strong>，不提供第三方软件下载。当前重点方向包括：
         </p>
         <ul className="space-y-2 text-tech-muted-light mb-6">
-          <li>· 最新主推：优雅草游戏工作室（明日之后代肝 / 训练 / 打榜）</li>
+          <li>· 最新主推：优雅草 Lito v1.1.0（Windows 轻量办公 · 纯本地 · 无广告）</li>
           <li>· AI 创作：写作中枢、超自然 AI 音乐平台</li>
           <li>· 创作者 SDK：yeditor、Markdown 编辑器 SDK</li>
           <li>· 桌面效率：断网急救箱、进程管理器、免费看图、推流助手等</li>

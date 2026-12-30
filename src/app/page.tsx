@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { getAllCategories, getFeaturedProducts } from "@/lib/catalog";
-import GameStudioShowcase from "@/components/GameStudioShowcase";
-import { GAME_STUDIO_PAGE_PATH, GAME_STUDIO_URL } from "@/lib/game-studio";
+import LitoShowcase from "@/components/LitoShowcase";
+import { LITO_PAGE_PATH, LITO_VERSION } from "@/lib/lito";
 
 export const dynamic = "force-dynamic";
 
@@ -59,7 +59,7 @@ export default function HomePage() {
 
   return (
     <div>
-      <GameStudioShowcase />
+      <LitoShowcase />
 
       <section className="relative bg-tech-black overflow-hidden border-b border-tech-border">
         <div className="absolute inset-0 bg-gradient-to-b from-accent/5 to-transparent" />
@@ -69,23 +69,18 @@ export default function HomePage() {
               优雅草软件大全
             </h1>
             <p className="text-xl text-tech-muted-light mb-8 leading-relaxed">
-              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件与工作室服务，涵盖游戏工作室、AI
-              音乐产业工作台、轻量办公、压缩解压、效率工具与人机验证等。2026
+              优雅草科技官方 C 端软件聚合平台。本站收录自研原创软件与工作室服务，涵盖轻量办公、游戏工作室、AI
+              音乐产业工作台、压缩解压、效率工具与人机验证等。2026
               年起研发与产品发布持续加速；最新主推{" "}
-              <Link href={GAME_STUDIO_PAGE_PATH} className="text-emerald-300 hover:underline">
-                优雅草游戏工作室
+              <Link href={LITO_PAGE_PATH} className="text-accent hover:underline">
+                优雅草 Lito v{LITO_VERSION}
               </Link>
               。更多动态可关注抖音号「卓伊凡」。
             </p>
             <div className="flex flex-wrap gap-4">
-              <a
-                href={GAME_STUDIO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary bg-emerald-500 hover:bg-emerald-400 text-white"
-              >
-                进入游戏工作室官网
-              </a>
+              <Link href={LITO_PAGE_PATH} className="btn-primary">
+                查看 Lito 介绍并下载
+              </Link>
               <Link href="/products" className="btn-outline">
                 浏览全部产品
               </Link>

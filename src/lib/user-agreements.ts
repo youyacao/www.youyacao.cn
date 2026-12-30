@@ -378,9 +378,9 @@ export const USER_AGREEMENTS: ProductUserAgreement[] = [
     id: "youyacao-lito",
     productName: "优雅草 Lito",
     productType: "Windows 桌面软件 · 轻量办公",
-    lastUpdated: "2026-12-10",
+    lastUpdated: "2026-12-30",
     summary:
-      "免费轻量办公工具（v1.0.9，已开源）。安装与使用即表示同意：文档在本地编辑保存；请从官方蓝奏云或百度网盘下载；重要文件请先备份；不得二次打包捆绑广告或恶意软件。",
+      "免费轻量办公工具（v1.1.0，已开源）。安装与使用即表示同意：文档在本地编辑保存；请从官方蓝奏云或百度网盘下载；重要文件请先备份；不得二次打包捆绑广告或恶意软件。",
     sections: [
       {
         title: "1. 许可授予",

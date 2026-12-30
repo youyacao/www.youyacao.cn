@@ -31,13 +31,13 @@ export const YOUYACAO_VIEWER_DOWNLOAD_URL =
 export const YOUYACAO_ZIPZIP_DOWNLOAD_URL =
   "https://youyacao.lanzouq.com/iOjBL4hwm2ad" as const;
 
-/** 优雅草 Lito · 官方下载（蓝奏云）v1.0.9 */
+/** 优雅草 Lito · 官方下载（蓝奏云）v1.1.0 */
 export const YOUYACAO_LITO_DOWNLOAD_URL =
-  "https://youyacao.lanzouq.com/ihp8A4jtgead" as const;
+  "https://youyacao.lanzouq.com/icZai4l8zzrg" as const;
 
-/** 优雅草 Lito · 官方下载（百度网盘）v1.0.9 · 提取码 8797 */
+/** 优雅草 Lito · 官方下载（百度网盘）v1.1.0 · 提取码 hrn9 */
 export const YOUYACAO_LITO_DOWNLOAD_BAIDU_URL =
-  "https://pan.baidu.com/s/1v44oEhAKwSnK8rPYH9hSFw?pwd=8797" as const;
+  "https://pan.baidu.com/s/1f_IhJrpQ9oELe_n8gFN_XA?pwd=hrn9" as const;
 
 /** 优雅草游戏工作室 · 正式官网（PC / H5 共用） */
 export const GAME_STUDIO_URL = "https://game.youyacao.com" as const;

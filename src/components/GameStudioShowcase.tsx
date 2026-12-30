@@ -13,7 +13,7 @@ const HIGHLIGHTS = [
   "电脑浏览器与手机 H5 共用同一官网，无需再单独部署手机站",
 ];
 
-/** 首页 / 产品页主推：优雅草游戏工作室 */
+/** 游戏工作室介绍横幅（当前主推已回到优雅草 Lito） */
 export default function GameStudioShowcase() {
   return (
     <section className="relative border-b border-emerald-400/30 bg-gradient-to-b from-emerald-500/15 via-tech-black to-tech-black overflow-hidden">
@@ -22,7 +22,7 @@ export default function GameStudioShowcase() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-2">
-              最新主推 · {GAME_STUDIO_RELEASE_DATE} 正式发布 · 优雅草科技旗下工作室
+              {GAME_STUDIO_RELEASE_DATE} 正式发布 · 优雅草科技旗下工作室
             </p>
             <h2 className="text-2xl md:text-4xl font-bold text-white">
               优雅草游戏工作室

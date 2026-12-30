@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: `优雅草 Lito v${LITO_VERSION} - 优雅草软件大全`,
   description:
-    "优雅草 Lito v1.0.9：纯本地、无广告、打开即用的轻量 Word / Excel / PPT。不联网、不上传、不登录。提供蓝奏云与百度网盘官方下载，已开源可审阅。",
+    `优雅草 Lito v${LITO_VERSION}：纯本地、无广告、打开即用的轻量 Word / Excel / PPT。不联网、不上传、不登录。提供蓝奏云与百度网盘官方下载，已开源可审阅。`,
 };
 
 export default function LitoPage() {
@@ -130,8 +130,8 @@ export default function LitoPage() {
               <h3 className="text-xl font-bold text-white group-hover:text-accent transition-colors mb-2">
                 蓝奏云
               </h3>
-              <p className="text-sm text-tech-muted-light mb-4">
-                官方安装包直链，打开后按页面提示下载。
+              <p className="text-sm text-tech-muted-light mb-4 break-all">
+                {LITO_DOWNLOADS[0].href}
               </p>
               <span className="text-accent text-sm font-medium">前往蓝奏云 →</span>
             </a>
@@ -149,6 +149,9 @@ export default function LitoPage() {
               </h3>
               <p className="text-sm text-tech-muted-light mb-1">
                 文件：{LITO_SETUP_FILENAME}
+              </p>
+              <p className="text-sm text-tech-muted-light mb-1 break-all">
+                {LITO_DOWNLOADS[1].href}
               </p>
               <p className="text-sm text-accent mb-4">
                 提取码：<strong className="tracking-widest">{LITO_DOWNLOAD_BAIDU_PWD}</strong>

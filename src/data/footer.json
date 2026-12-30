@@ -13,9 +13,9 @@
   "products": {
     "title": "重点软件",
     "links": [
-      { "label": "优雅草游戏工作室（最新主推）", "href": "/products/game-studio" },
+      { "label": "优雅草 Lito v1.1.0（最新主推）", "href": "/products/lito" },
+      { "label": "优雅草游戏工作室", "href": "/products/game-studio" },
       { "label": "优雅草AI音乐平台", "href": "/products/music" },
-      { "label": "优雅草 Lito（新品）", "href": "/products/lito" },
       { "label": "优雅草 ZipZip", "href": "/products/zipzip" },
       { "label": "优雅草递个名片", "href": "/products/digicard" },
       { "label": "优雅草AI美工平台", "href": "/products/meigong" },

@@ -25,16 +25,16 @@ export default function SitemapPage() {
               产品大全
             </Link>
             <Link
-              href="/products/game-studio"
-              className="block text-tech-muted-light hover:text-accent transition-colors"
-            >
-              优雅草游戏工作室（产品介绍）
-            </Link>
-            <Link
               href="/products/lito"
               className="block text-tech-muted-light hover:text-accent transition-colors"
             >
               优雅草 Lito（产品介绍）
+            </Link>
+            <Link
+              href="/products/game-studio"
+              className="block text-tech-muted-light hover:text-accent transition-colors"
+            >
+              优雅草游戏工作室（产品介绍）
             </Link>
             <Link
               href="/products/zipzip"

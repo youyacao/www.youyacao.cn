@@ -1,4 +1,4 @@
-/** 顶栏产品下拉：游戏工作室置顶，其余为补充入口 */
+/** 顶栏产品下拉：Lito 置顶，其余为补充入口 */
 export type NavProductItem = {
   id: string;
   label: string;
@@ -9,10 +9,17 @@ export type NavProductItem = {
 
 export const NAV_PRODUCTS: NavProductItem[] = [
   {
+    id: "youyacao-lito",
+    label: "优雅草 Lito",
+    href: "/products/lito",
+    desc: "轻量 Word / Excel / PPT · v1.1.0 · 最新主推",
+    external: false,
+  },
+  {
     id: "youyacao-game-studio",
     label: "优雅草游戏工作室",
     href: "/products/game-studio",
-    desc: "明日之后 · 代肝 / 训练 / 打榜 · 最新主推",
+    desc: "明日之后 · 代肝 / 训练 / 打榜",
     external: false,
   },
   {
@@ -20,13 +27,6 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     label: "优雅草AI音乐平台",
     href: "/products/music",
     desc: "产业工作台 v3.0.0",
-    external: false,
-  },
-  {
-    id: "youyacao-lito",
-    label: "优雅草 Lito",
-    href: "/products/lito",
-    desc: "轻量 Word / Excel / PPT · v1.0.9",
     external: false,
   },
   {

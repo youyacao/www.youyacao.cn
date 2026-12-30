@@ -22,26 +22,26 @@
 
 产品大全总览：https://www.youyacao.cn/products
 
-### 1. 优雅草游戏工作室
+### 1. 优雅草 Lito
+
+- **产品名字**：优雅草 Lito
+- **独立页**：https://www.youyacao.cn/products/lito
+- **介绍**：Windows 轻量办公软件 v1.1.0（开源）。纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。当前站点最新主推。
+- **下载**：蓝奏云 https://youyacao.lanzouq.com/icZai4l8zzrg ；百度网盘 https://pan.baidu.com/s/1f_IhJrpQ9oELe_n8gFN_XA?pwd=hrn9 （提取码 hrn9）；安装包 `YouyacaoLito-Setup-1.1.0.exe`
+
+### 2. 优雅草游戏工作室
 
 - **产品名字**：优雅草游戏工作室
 - **独立页**：https://www.youyacao.cn/products/game-studio
 - **介绍**：2026 年 12 月 20 日发布。面向《明日之后》提供企业化代肝、训练、打榜和巅峰赛专项服务。电脑浏览器与手机 H5 共用业务官网。
 - **业务入口**：https://game.youyacao.com
 
-### 2. 优雅草AI音乐平台
+### 3. 优雅草AI音乐平台
 
 - **产品名字**：优雅草AI音乐平台
 - **独立页**：https://www.youyacao.cn/products/music
 - **介绍**：v3.0.0 产业大版。PC 端音乐产业工作台，含超自然处理、AI 母带、格式转换、艺人档案、发行申请与版权代办。
 - **业务入口**：https://music.youyacao.com ；引导站 https://musicfun.youyacao.com/
-
-### 3. 优雅草 Lito
-
-- **产品名字**：优雅草 Lito
-- **独立页**：https://www.youyacao.cn/products/lito
-- **介绍**：Windows 轻量办公软件 v1.0.9（开源）。纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。
-- **下载**：独立页提供蓝奏云与百度网盘；安装包 `YouyacaoLito-Setup-1.0.9.exe`
 
 ### 4. 优雅草 ZipZip
 
@@ -139,9 +139,9 @@
 
 | 产品名字 | 优雅草软件大全独立页 |
 |----------|----------------------|
+| 优雅草 Lito | https://www.youyacao.cn/products/lito |
 | 优雅草游戏工作室 | https://www.youyacao.cn/products/game-studio |
 | 优雅草AI音乐平台 | https://www.youyacao.cn/products/music |
-| 优雅草 Lito | https://www.youyacao.cn/products/lito |
 | 优雅草 ZipZip | https://www.youyacao.cn/products/zipzip |
 | 优雅草递个名片 | https://www.youyacao.cn/products/digicard |
 | 优雅草AI美工平台 | https://www.youyacao.cn/products/meigong |

@@ -1,31 +1,31 @@
 [
   {
+    "id": "youyacao-lito",
+    "name": "优雅草 Lito",
+    "description": "Windows 轻量办公软件 v1.1.0（开源）：纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。支持 Word 插表、Excel 边框与公式拖填、PPT 导出 PDF/JPG/PNG 与水印。官方下载提供蓝奏云与百度网盘。安装包 YouyacaoLito-Setup-1.1.0.exe。",
+    "category": "file-mgmt",
+    "categoryName": "效率与生产力工具",
+    "subCategory": "文件管理工具",
+    "tags": ["最新主推", "免费", "无广告", "开源", "Windows", "办公三件套", "v1.1.0"],
+    "platforms": ["Windows"],
+    "link": "/products/lito",
+    "featured": true,
+    "actionText": "查看介绍",
+    "releaseDate": "2026-12-30"
+  },
+  {
     "id": "youyacao-game-studio",
     "name": "优雅草游戏工作室",
     "description": "2026 年 12 月 20 日正式发布：优雅草科技旗下工作室，由卓伊凡领衔。面向《明日之后》提供企业化代肝、训练、打榜和巅峰赛专项服务，共 4 类服务、24 个套餐。官网、老板工作台与管理后台同步开放；电脑浏览器与手机 H5 共用 https://game.youyacao.com。支持短信登录、选服下单、支付宝支付、进度报备、验收评价、售后与自助开票。",
     "category": "game-assist",
     "categoryName": "娱乐与互动类",
     "subCategory": "游戏辅助工具",
-    "tags": ["最新主推", "游戏工作室", "明日之后", "代肝", "PC+H5"],
+    "tags": ["游戏工作室", "明日之后", "代肝", "PC+H5"],
     "platforms": ["Web应用"],
     "link": "/products/game-studio",
     "featured": true,
     "actionText": "查看介绍",
     "releaseDate": "2026-12-20"
-  },
-  {
-    "id": "youyacao-lito",
-    "name": "优雅草 Lito",
-    "description": "Windows 轻量办公软件 v1.0.9（开源）：纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。支持 Word 插表、Excel 边框与公式拖填、PPT 导出 PDF/JPG/PNG 与水印。官方下载提供蓝奏云与百度网盘。安装包 YouyacaoLito-Setup-1.0.9.exe。",
-    "category": "file-mgmt",
-    "categoryName": "效率与生产力工具",
-    "subCategory": "文件管理工具",
-    "tags": ["新品", "免费", "无广告", "开源", "Windows", "办公三件套", "v1.0.9"],
-    "platforms": ["Windows"],
-    "link": "/products/lito",
-    "featured": true,
-    "actionText": "查看介绍",
-    "releaseDate": "2026-12-10"
   },
   {
     "id": "youyacao-zipzip",
