@@ -457,9 +457,9 @@ export const USER_AGREEMENTS: ProductUserAgreement[] = [
     id: "youyacao-cleaner",
     productName: "优雅草清理器",
     productType: "Windows 桌面软件",
-    lastUpdated: "2026-12-14",
+    lastUpdated: "2026-12-30",
     summary:
-      "免费开源 Windows 清理工具（v1.0.1）。安装与使用即表示同意：清理、卸载与删除操作均由您确认，风险自负；请从官方蓝奏云或百度网盘下载；不得二次打包捆绑恶意软件。",
+      "免费开源 Windows 清理工具（v1.0.2）。安装与使用即表示同意：清理、卸载与删除操作均由您确认，风险自负；请从官方蓝奏云或百度网盘下载；不得二次打包捆绑恶意软件。",
     sections: [
       {
         title: "1. 许可授予",
@@ -471,7 +471,7 @@ export const USER_AGREEMENTS: ProductUserAgreement[] = [
       {
         title: "2. 功能与操作确认",
         bullets: [
-          "主要功能包括：浏览器缓存清理（默认保留 Cookies/登录态）、无用软件与扩展清理、大文件扫描与可选删除、C 盘专清，以及可选的 DeepSeek 智能分析。",
+          "主要功能包括：浏览器缓存清理含搜狗（默认保留 Cookies/登录态）、软件清理、插件清理、大文件扫描与可选删除（可自定义扫描目录）、C 盘专清，以及可选的 DeepSeek 智能分析与联网分析。",
           "上述破坏性操作均需您主动勾选并确认；请仔细核对待删目标；高风险 C 盘项建议先 AI 分析。",
           "清理浏览器前请先关闭对应浏览器；部分卸载可能需要管理员权限并弹出系统卸载窗口。",
           "删除文件与卸载软件通常不可轻易恢复，重要数据请事先备份。",

@@ -752,25 +752,26 @@ export const PRODUCT_PRIVACY_POLICIES: ProductPrivacyPolicy[] = [
     id: "youyacao-cleaner",
     productName: "优雅草清理器",
     productType: "Windows 本地桌面工具",
-    lastUpdated: "2026-12-14",
+    lastUpdated: "2026-12-30",
     summary:
-      "优雅草清理器为 Windows 本地工具（当前下载 v1.0.1）：浏览器缓存清理、无用软件/扩展清理、大文件扫描、C 盘专清；可选 DeepSeek 智能分析（用户自备 API Key）。处理均在本机完成；默认保留 Cookies 与登录态；无账号体系、无默认向优雅草上报、不嵌入广告。官方下载提供蓝奏云与百度网盘。开源地址见 gitcode.com/youyacao/youyacaocleaner。",
+      "优雅草清理器为 Windows 本地工具（当前下载 v1.0.2）：浏览器缓存清理含搜狗、软件清理、插件清理、大文件扫描（可自定义目录）、C 盘专清；可选 DeepSeek 智能分析与联网分析（用户自备 API Key）。处理均在本机完成；默认保留 Cookies 与登录态；无账号体系、无默认向优雅草上报、不嵌入广告。官方下载提供蓝奏云与百度网盘。开源地址见 gitcode.com/youyacao/youyacaocleaner。",
     dataTags: ["本地清理", "保留登录态", "开源", "无账号", "C盘专清", "可选AI分析"],
     sections: [
       {
         title: "1. 适用范围",
         paragraphs: [
-          "本政策适用于「优雅草清理器」Windows 客户端（含 v1.0.1 及后续版本）的下载、安装与运行。",
+          "本政策适用于「优雅草清理器」Windows 客户端（含 v1.0.2 及后续版本）的下载、安装与运行。",
           `制定与解释主体：${COMPANY_LEGAL_NAME}。`,
-          "请仅通过官方蓝奏云、百度网盘、优雅草软件大全或开源仓库发布页获取安装包「优雅草清理器 Setup 1.0.1.exe」。",
+          "请仅通过官方蓝奏云、百度网盘、优雅草软件大全或开源仓库发布页获取安装包「优雅草清理器 Setup 1.0.2.exe」。",
         ],
       },
       {
         title: "2. 我们在本机处理的信息",
         bullets: [
-          "浏览器缓存：在您确认后，扫描并清理本机 Chrome / Edge / Firefox / Brave 等缓存目录（Cache、Code Cache、GPUCache、ShaderCache 等）；默认勾选保留 Cookies 与登录相关数据，避免登录态丢失。",
-          "已安装软件与扩展：读取本机注册表卸载信息与浏览器扩展目录，展示「超过 N 天未使用」等列表；卸载或删除仅在您勾选并确认后执行。",
-          "大文件扫描：按您设定的阈值与目录枚举本机文件路径与大小，并在界面展示扫描日志；是否删除由您决定。",
+          "浏览器缓存：在您确认后，扫描并清理本机 Chrome / Edge / Firefox / Brave / 搜狗浏览器等缓存目录（Cache、Code Cache、GPUCache、ShaderCache 等）；默认勾选保留 Cookies 与登录相关数据，避免登录态丢失。",
+          "已安装软件：读取本机注册表卸载信息，展示发布者、版本、路径、最近使用等；中文软件名按本地编码解码。卸载仅在您勾选并确认后执行。",
+          "浏览器扩展：读取 Chrome / Edge / Brave / 搜狗等浏览器扩展目录并列出；删除仅在您勾选并确认后执行。",
+          "大文件扫描：按您设定的阈值与目录（含自定义扫描根目录）枚举本机文件路径与大小，并在界面展示扫描日志；是否删除由您决定。",
           "C 盘专清：枚举临时文件、更新缓存、开发缓存、崩溃转储及疑似卸载残留等本机路径，并给出风险判断；高风险项默认不勾选，清理仅在您确认后执行。",
           "权限：部分卸载或清理操作可能触发 UAC 管理员权限，仅用于本机操作，不用于向优雅草上传数据。",
         ],
@@ -778,8 +779,8 @@ export const PRODUCT_PRIVACY_POLICIES: ProductPrivacyPolicy[] = [
       {
         title: "3. DeepSeek 智能分析（可选）",
         bullets: [
-          "若您自行填写 DeepSeek API Key，可对可疑项发起 AI 研判。Key 以 AES-GCM 加密保存在本机 userData，界面脱敏显示；开源仓库不会提交任何用户 Key。",
-          "分析时通常仅向 DeepSeek 服务传递路径、大小、类别等研判所需元数据，不向优雅草服务器上报您的 Key 或清理目标列表。",
+          "若您自行填写 DeepSeek API Key，可对可疑项发起 AI 研判或联网分析。Key 以 AES-GCM 加密保存在本机 userData，界面脱敏显示；开源仓库不会提交任何用户 Key。",
+          "分析时通常仅向 DeepSeek 服务传递路径、大小、类别等研判所需元数据；联网分析会先检索再研判。不向优雅草服务器上报您的 Key 或清理目标列表。",
           "不填写 Key 时，核心清理功能仍可本地使用，不依赖该联网能力。",
         ],
       },

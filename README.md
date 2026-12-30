@@ -81,7 +81,8 @@
 
 - **产品名字**：优雅草清理器
 - **独立页**：https://www.youyacao.cn/products/cleaner
-- **介绍**：开源 Windows PC 清理工具。浏览器缓存清理、无用软件与扩展清理、大文件扫描；含 C 盘专清与智能分析。独立页提供官方下载。
+- **介绍**：开源 Windows PC 清理工具 v1.0.2。浏览器缓存清理含搜狗、软件清理与插件清理分开、大文件扫描可自定义目录；含 C 盘专清与 DeepSeek 智能分析 / 联网分析。
+- **下载**：蓝奏云 https://youyacao.lanzouq.com/i5Amw4l9jq5a ；百度网盘 https://pan.baidu.com/s/1OsiLLmb6imajsOs1RwRZBw?pwd=tfkf （提取码 tfkf）；安装包 `优雅草清理器 Setup 1.0.2.exe`
 
 ### 10. 优雅草断网急救箱
 

@@ -1,24 +1,24 @@
-/** 优雅草清理器 · 产品页数据（v1.0.1） */
+/** 优雅草清理器 · 产品页数据（v1.0.2） */
 
 export const CLEANER_PAGE_PATH = "/products/cleaner" as const;
 
-export const CLEANER_VERSION = "1.0.1";
+export const CLEANER_VERSION = "1.0.2";
 
-export const CLEANER_RELEASE_DATE = "2026 年 12 月 14 日";
+export const CLEANER_RELEASE_DATE = "2026 年 12 月 30 日";
 
 export const CLEANER_FIRST_RELEASE_DATE = "2026 年 9 月 14 日";
 
-export const CLEANER_SETUP_FILENAME = "优雅草清理器 Setup 1.0.1.exe" as const;
+export const CLEANER_SETUP_FILENAME = "优雅草清理器 Setup 1.0.2.exe" as const;
 
 /** 蓝奏云下载 */
 export const CLEANER_DOWNLOAD_LANZOU_URL =
-  "https://youyacao.lanzouq.com/iYZVw4jok16f" as const;
+  "https://youyacao.lanzouq.com/i5Amw4l9jq5a" as const;
 
 /** 百度网盘下载 */
 export const CLEANER_DOWNLOAD_BAIDU_URL =
-  "https://pan.baidu.com/s/1rNTA7YHLVg89RT8M5Jx9IA?pwd=xgv3" as const;
+  "https://pan.baidu.com/s/1OsiLLmb6imajsOs1RwRZBw?pwd=tfkf" as const;
 
-export const CLEANER_DOWNLOAD_BAIDU_PWD = "xgv3" as const;
+export const CLEANER_DOWNLOAD_BAIDU_PWD = "tfkf" as const;
 
 /** @deprecated 兼容旧引用，默认指向蓝奏云 */
 export const CLEANER_DOWNLOAD_URL = CLEANER_DOWNLOAD_LANZOU_URL;
@@ -112,30 +112,39 @@ export const CLEANER_CAPABILITIES: { title: string; items: string[] }[] = [
   {
     title: "浏览器缓存清理（核心）",
     items: [
-      "支持 Google Chrome / Microsoft Edge / Mozilla Firefox / Brave",
+      "支持 Google Chrome / Microsoft Edge / Mozilla Firefox / Brave / 搜狗浏览器（SogouExplorer）",
       "默认保留 Cookies 与登录状态，只清 Cache、Code Cache、GPUCache、ShaderCache 等真正占空间的缓存",
       "清理前请先关闭对应浏览器",
     ],
   },
   {
-    title: "无用插件与软件",
+    title: "软件清理",
     items: [
-      "扫描已安装软件（注册表）与 Chrome / Edge 扩展",
-      "可按「超过 N 天未使用」筛选（默认 90 天）",
-      "可勾选卸载软件或删除扩展目录",
+      "列出全部已安装软件及已知信息（发布者、版本、路径、最近使用等）",
+      "软件名称按 Windows 本地编码正确解码，避免中文名称乱码",
+      "支持卸载，以及 AI 分析 / AI 联网分析",
+    ],
+  },
+  {
+    title: "插件清理",
+    items: [
+      "列出 Chrome / Edge / Brave / 搜狗等浏览器全部扩展",
+      "支持删除扩展目录，以及 AI 分析 / AI 联网分析",
     ],
   },
   {
     title: "大文件清理",
     items: [
       "默认阈值 5 GB（可调）",
-      "扫描桌面、文档、下载、视频等，以及 D:\\ / E:\\（若存在）",
-      "黑底绿字扫描日志，支持暂停 / 继续 / 停止",
+      "默认扫描桌面、文档、下载、视频等，以及 D:\\ / E:\\（若存在）",
+      "可自定义扫描根目录：手动添加路径，或点击「选择目录」",
+      "可关闭默认目录，仅扫描自定义根目录",
+      "黑底绿字扫描日志，支持暂停 / 继续 / 停止；顶部常驻停止 / 强制停止",
       "每条结果可 AI 分析、打开位置",
     ],
   },
   {
-    title: "C 盘专清（v1.0.1）",
+    title: "C 盘专清",
     items: [
       "临时文件、Internet / DirectX / 开发缓存（npm、pip、NuGet 等）",
       "Windows Update / 传递优化缓存、崩溃转储",
@@ -145,10 +154,11 @@ export const CLEANER_CAPABILITIES: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "DeepSeek 智能分析（v1.0.1）",
+    title: "DeepSeek 智能分析 + 联网分析",
     items: [
       "用户自备 DeepSeek API Key，支持「校验 Key」",
-      "对可疑项一键 AI 研判是否可删",
+      "弹窗置顶可拖动；对可疑项一键 AI 研判是否可删",
+      "联网分析会先检索再研判",
       "Key 以 AES-GCM 加密存本机 userData，界面脱敏显示；开源仓库不会提交任何用户 Key",
     ],
   },
@@ -170,10 +180,15 @@ export const CLEANER_VERSION_HISTORY: {
   current?: boolean;
 }[] = [
   {
+    version: "v1.0.2",
+    date: "2026-12-30",
+    note: "软件/插件拆分、联网分析、搜狗缓存、名称编码修复、大文件自定义目录",
+    current: true,
+  },
+  {
     version: "v1.0.1",
     date: "2026-12-14",
-    note: "C 盘专清 + DeepSeek 智能分析 + 状态提示增强",
-    current: true,
+    note: "C 盘专清 + DeepSeek 智能分析",
   },
   {
     version: "v1.0.0",

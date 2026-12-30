@@ -7,13 +7,13 @@ export const RENJIDUN_URL = "https://renjidun.youyacao.com" as const;
 /** 优雅草 AI 美工平台 · 电商视觉创作 */
 export const MEIGONG_URL = "https://meigong.youyacao.com" as const;
 
-/** 优雅草清理器 · 官方下载（蓝奏云）v1.0.1 */
+/** 优雅草清理器 · 官方下载（蓝奏云）v1.0.2 */
 export const YOUYACAO_CLEANER_DOWNLOAD_URL =
-  "https://youyacao.lanzouq.com/iYZVw4jok16f" as const;
+  "https://youyacao.lanzouq.com/i5Amw4l9jq5a" as const;
 
-/** 优雅草清理器 · 官方下载（百度网盘）v1.0.1 · 提取码 xgv3 */
+/** 优雅草清理器 · 官方下载（百度网盘）v1.0.2 · 提取码 tfkf */
 export const YOUYACAO_CLEANER_DOWNLOAD_BAIDU_URL =
-  "https://pan.baidu.com/s/1rNTA7YHLVg89RT8M5Jx9IA?pwd=xgv3" as const;
+  "https://pan.baidu.com/s/1OsiLLmb6imajsOs1RwRZBw?pwd=tfkf" as const;
 
 /** 优雅草断网急救箱 · 官方下载（蓝奏云） */
 export const YOUYACAO_NET_REVIVER_DOWNLOAD_URL =

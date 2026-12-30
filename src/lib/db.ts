@@ -68,7 +68,7 @@ function initSchema(database: Database.Database) {
 }
 
 /** 目录种子版本：变更后会把 products.json / footer.json 同步进 SQLite，避免首页仍跳旧下载地址 */
-const CATALOG_SEED_VERSION = "2026-12-30-lito-1.1.0";
+const CATALOG_SEED_VERSION = "2026-12-30-cleaner-1.0.2";
 
 function getCatalogMeta(database: Database.Database, key: string): string | null {
   try {

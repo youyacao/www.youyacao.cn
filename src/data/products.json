@@ -100,16 +100,16 @@
   {
     "id": "youyacao-cleaner",
     "name": "优雅草清理器",
-    "description": "小巧、独立、开源的 Windows PC 清理工具 v1.0.1（2026-12-14）：浏览器缓存清理（默认保留 Cookies 与登录态）、无用软件与扩展清理、可调阈值大文件扫描；新增 C 盘专清（逐项风险判断）与 DeepSeek 智能分析。官方下载提供蓝奏云与百度网盘。安装包「优雅草清理器 Setup 1.0.1.exe」。",
+    "description": "小巧、独立、开源的 Windows PC 清理工具 v1.0.2（2026-12-30）：浏览器缓存清理含搜狗（默认保留 Cookies 与登录态）、软件清理与插件清理分开、可调阈值大文件扫描并支持自定义目录；含 C 盘专清（逐项风险判断）与 DeepSeek 智能分析 / 联网分析。官方下载提供蓝奏云与百度网盘。安装包「优雅草清理器 Setup 1.0.2.exe」。",
     "category": "desktop-tools",
     "categoryName": "效率与生产力工具",
     "subCategory": "桌面效率工具",
-    "tags": ["新品", "免费", "开源", "Windows", "缓存清理", "C盘专清", "v1.0.1"],
+    "tags": ["新品", "免费", "开源", "Windows", "缓存清理", "C盘专清", "v1.0.2"],
     "platforms": ["Windows"],
     "link": "/products/cleaner",
     "featured": true,
     "actionText": "查看介绍",
-    "releaseDate": "2026-12-14"
+    "releaseDate": "2026-12-30"
   },
   {
     "id": "youyacao-net-reviver",

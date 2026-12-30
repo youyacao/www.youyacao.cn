@@ -68,7 +68,7 @@ export const NAV_PRODUCTS: NavProductItem[] = [
     id: "youyacao-cleaner",
     label: "优雅草清理器",
     href: "/products/cleaner",
-    desc: "缓存 / C 盘专清 / DeepSeek · v1.0.1",
+    desc: "缓存 / 软件 / 插件 / C 盘专清 · v1.0.2",
     external: false,
   },
   {

@@ -18,7 +18,7 @@ import {
 export const metadata: Metadata = {
   title: `优雅草清理器 v${CLEANER_VERSION} - 优雅草软件大全`,
   description:
-    "优雅草清理器 v1.0.1：小巧开源的 Windows 清理工具。浏览器缓存清理、无用插件/软件、大文件扫描、C 盘专清与 DeepSeek 智能分析。提供蓝奏云与百度网盘官方下载。",
+    `优雅草清理器 v${CLEANER_VERSION}：小巧开源的 Windows 清理工具。浏览器缓存清理含搜狗、软件清理与插件清理分开、大文件扫描可自定义目录、C 盘专清与 DeepSeek 智能分析 / 联网分析。提供蓝奏云与百度网盘官方下载。`,
 };
 
 export default function CleanerPage() {
@@ -50,7 +50,7 @@ export default function CleanerPage() {
           </nav>
 
           <p className="text-accent text-sm font-semibold tracking-wide mb-3">
-            Windows · 缓存 / 插件 / 大文件 / C 盘专清 · 开源 · v{CLEANER_VERSION}
+            Windows · 缓存 / 软件 / 插件 / 大文件 / C 盘专清 · 开源 · v{CLEANER_VERSION}
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight max-w-3xl">
             优雅草清理器
@@ -130,8 +130,8 @@ export default function CleanerPage() {
               <h3 className="text-xl font-bold text-white group-hover:text-accent transition-colors mb-2">
                 蓝奏云
               </h3>
-              <p className="text-sm text-tech-muted-light mb-4">
-                官方安装包直链，打开后按页面提示下载。
+              <p className="text-sm text-tech-muted-light mb-4 break-all">
+                {CLEANER_DOWNLOADS[0].href}
               </p>
               <span className="text-accent text-sm font-medium">前往蓝奏云 →</span>
             </a>
@@ -150,6 +150,9 @@ export default function CleanerPage() {
               <p className="text-sm text-tech-muted-light mb-1">
                 文件：{CLEANER_SETUP_FILENAME}
               </p>
+              <p className="text-sm text-tech-muted-light mb-1 break-all">
+                {CLEANER_DOWNLOADS[1].href}
+              </p>
               <p className="text-sm text-accent mb-4">
                 提取码：
                 <strong className="tracking-widest">{CLEANER_DOWNLOAD_BAIDU_PWD}</strong>
@@ -165,7 +168,7 @@ export default function CleanerPage() {
           <h2 className="section-title mb-6">为什么做这个工具</h2>
           <div className="space-y-4 text-tech-muted-light leading-relaxed">
             <p>
-              浏览器缓存经常悄悄吃掉大量磁盘空间。作为程序员，既要节约电脑空间，又经常做软件测试；开发工作者基本也不装杀毒软件。市面上很难找到一款独立、小巧、好用的浏览器缓存与无用插件清理工具。
+              浏览器缓存经常悄悄吃掉大量磁盘空间。作为程序员，既要节约电脑空间，又经常做软件测试；开发工作者基本也不装杀毒软件。市面上很难找到一款独立、小巧、好用的浏览器缓存清理软件，以及靠谱的无用插件清理工具。
             </p>
             <p>
               因此优雅草清理器应运而生：{CLEANER_FIRST_RELEASE_DATE} 首发 v1.0.0，当前版本
@@ -233,7 +236,7 @@ export default function CleanerPage() {
           <h2 className="section-title mb-3">功能概览</h2>
           <p className="text-tech-muted-light mb-10">
             不是大而全的全家桶杀毒套件，而是聚焦缓存、冗余与磁盘空间的专业清理工具。v
-            {CLEANER_VERSION} 新增 C 盘专清与 DeepSeek 智能分析。
+            {CLEANER_VERSION} 将软件清理与插件清理分开，并加入联网分析、搜狗浏览器缓存、名称编码修复和大文件自定义扫描目录。
           </p>
           <div className="space-y-8">
             {CLEANER_CAPABILITIES.map((block) => (
@@ -277,7 +280,7 @@ export default function CleanerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
           <h2 className="section-title mb-3">产品截图</h2>
           <p className="text-tech-muted-light mb-10">
-            v{CLEANER_VERSION} 界面，含 C 盘专清与智能分析相关页面。
+            v{CLEANER_VERSION} 界面，含软件清理、插件清理、搜狗缓存、C 盘专清与智能分析相关页面。
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {CLEANER_SCREENSHOTS.map((shot) => (
