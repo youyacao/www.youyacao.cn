@@ -85,7 +85,7 @@ export const LITO_SCREENSHOTS = [
 
 export const LITO_PROMISES: { title: string; detail: string }[] = [
   { title: "纯本地", detail: "不联网、不上传、不登录" },
-  { title: "轻便", detail: "启动快，只做打开和编辑" },
+  { title: "轻便", detail: "启动快，打开就能编辑" },
   { title: "无广告", detail: "不弹窗、不推荐、不捆绑" },
 ];
 
@@ -106,9 +106,9 @@ export const LITO_CAPABILITIES: { title: string; items: string[] }[] = [
   {
     title: "文字（.doc / .docx）",
     items: [
-      "打开 .doc 和 .docx。.docx 保留标题、段落、加粗、列表和简单表格",
-      "可以插入表格；在表格里可上下插入行、左右插入列，也可删除行、列或整张表",
-      ".doc 打开后按段落编辑；保存写成 .docx，不会把新格式写回原来的 .doc",
+      "打开 .doc 和 .docx，保留标题、段落、加粗、列表和表格",
+      "可以插入表格，并在表格里增删行、列或整张表",
+      "支持按段落编辑文字，保存为常用的 .docx",
       "粘贴文字或图片，也可以打印",
     ],
   },
@@ -121,29 +121,19 @@ export const LITO_CAPABILITIES: { title: string; items: string[] }[] = [
       "选区右下角可拖动：Ctrl 原样复制；不按 Ctrl 时数字按序列增加，公式行列号跟着移动",
       "打开后保留黑框、粗体、斜体、下划线、删除线、文字颜色、文字背景、字号、字体、对齐、换行、列宽、行高和合并单元格",
       "选中几格后可加外框或每格各自有框；线型含实线、虚线、粗线、点线、双线",
-      "复制、剪切、粘贴表格区域；当前表可导出 CSV；保存一律写成 .xlsx",
+      "复制、剪切、粘贴表格区域；当前表可导出 CSV；可保存为 .xlsx",
     ],
   },
   {
     title: "演示（.ppt / .pptx）",
     items: [
-      "按页修改已有文字，版式、图片、主题色和背景图尽量原样留下",
+      "按页修改已有文字，保留版式、图片、主题色和背景图",
       "添加或删除幻灯片，添加文本框",
-      ".ppt 和 .pptx 都可打开；旧版 .ppt 保存写成 .pptx，不覆盖原文件",
-      "可导出 PDF、JPG、PNG；导出前可预览当前页；水印可选单行/多行，默认倾斜 30 度也可自填",
+      "支持打开 .ppt 和 .pptx，旧版 .ppt 可另存为 .pptx",
+      "可导出 PDF、JPG、PNG；导出前可预览当前页；水印可选单行或多行",
       "打开 Word、Excel、PPT 时，任务栏使用各自的图标",
     ],
   },
-];
-
-export const LITO_BOUNDARIES: string[] = [
-  "带宏的 .docm、.pptm、.xlsm",
-  "批注、修订、加密文档、协同编辑",
-  "云同步、账号、广告",
-  "Word 里较复杂的颜色、文本框、艺术字，打开后再保存不一定和原来完全一致",
-  "表格里不会计算的公式会显示原公式并在保存时原样留下；插入或删除行列不会改写公式引用",
-  "Word 超过 80MB 会拒绝打开；表格与演示可更大（单份约 2GB 上限），超大约 10 万行或 200 列的部分不显示",
-  "演示文稿以改文字为主；主题背景有时显示不出来，图片和页面结构会尽量保留",
 ];
 
 export const LITO_SHORTCUTS: { action: string; keys: string }[] = [

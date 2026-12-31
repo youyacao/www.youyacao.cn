@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  LITO_BOUNDARIES,
   LITO_CAPABILITIES,
   LITO_COMPARE_ROWS,
   LITO_DOWNLOAD_BAIDU_PWD,
@@ -55,7 +54,7 @@ export default function LitoPage() {
             优雅草 Lito
           </h1>
           <p className="mt-5 text-lg md:text-xl text-tech-muted-light max-w-2xl leading-relaxed">
-            纯本地、打开即用的轻量办公三件套。没有云，没有广告，没有账号。文件只留在你自己的电脑上。
+            纯本地、打开即用的轻量办公三件套。支持 Word、Excel、PPT，启动快、无广告、不用登录，文件只留在你自己的电脑上。
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
@@ -92,7 +91,7 @@ export default function LitoPage() {
 
           <p className="mt-6 text-xs text-tech-muted leading-relaxed max-w-2xl">
             安装包 {LITO_SETUP_FILENAME} · {LITO_RELEASE_DATE} 开源发布 ·
-            成都市一颗优雅草科技有限公司 · 未做代码签名，Windows 可能提示「未知发布者」，请核对官方渠道后再继续
+            成都市一颗优雅草科技有限公司 · 请从本页蓝奏云或百度网盘下载官方安装包
           </p>
         </div>
       </section>
@@ -160,25 +159,20 @@ export default function LitoPage() {
             </a>
           </div>
           <p className="text-xs text-tech-muted mt-6 leading-relaxed">
-            本产品不联网、不上传文件，也没有广告、账号和推广组件。未签名只说明 Windows
-            还不能用证书核对发布者，不表示程序有毒。请核对下载来源后再安装。
+            本产品不联网、不上传文件，也没有广告、账号和推广组件。请认准本页公示的官方下载地址。
           </p>
         </div>
       </section>
 
       <section className="border-b border-tech-border bg-tech-darker">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="section-title mb-6">开源，请大家自己看有没有毒</h2>
+          <h2 className="section-title mb-6">开源可审阅，官方渠道可下载</h2>
           <div className="space-y-4 text-tech-muted-light leading-relaxed">
             <p>
-              2026 年 12 月 10 日，优雅草 Lito 直接开源，源码公开，谁都可以逐行查看。有没有病毒，不由某一家公司下结论，由看过代码的人自己说。欢迎把看到的问题指出来。
+              优雅草 Lito 已开源，源码公开，谁都可以查看。纯本地办公，打开就能用，适合日常改文档、做表格、改幻灯片。
             </p>
             <p>
-              已经有公司把本产品提示成病毒。没有代码证据就把竞争对手标成病毒，使用户无法正常安装，这是不正当竞争。代码已经公开，这件事可以让所有人核对。
-            </p>
-            <p>
-              本产品也会陆续登录应用商店。在那之前，请认准官方仓库与成都市一颗优雅草科技有限公司发布的{" "}
-              {LITO_SETUP_FILENAME}。
+              请认准成都市一颗优雅草科技有限公司发布的 {LITO_SETUP_FILENAME}，从本页蓝奏云或百度网盘下载。
             </p>
           </div>
         </div>
@@ -301,20 +295,6 @@ export default function LitoPage() {
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
-
-      <section className="border-b border-tech-border bg-tech-darker">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="section-title mb-6">这版先不做</h2>
-          <ul className="space-y-3">
-            {LITO_BOUNDARIES.map((item) => (
-              <li key={item.slice(0, 28)} className="flex gap-3 text-tech-muted-light leading-relaxed">
-                <span className="text-accent shrink-0">·</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

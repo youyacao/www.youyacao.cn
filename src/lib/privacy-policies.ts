@@ -679,9 +679,8 @@ export const PRODUCT_PRIVACY_POLICIES: ProductPrivacyPolicy[] = [
       {
         title: "5. 安全与使用提示",
         bullets: [
-          "过大或不受支持的格式（如带宏的 docm/pptm/xlsm）可能被拒绝打开并说明原因。",
-          "复杂版式保存后可能与原文件不完全一致；重要文件请先备份再编辑。",
-          "安装包若无代码签名，系统可能提示未知发布者，请核对下载来源。",
+          "请从官方蓝奏云、百度网盘或优雅草软件大全公示链接下载安装包。",
+          "重要文件请先备份再编辑或导出。",
         ],
       },
       rightsSection([

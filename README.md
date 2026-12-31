@@ -26,7 +26,7 @@
 
 - **产品名字**：优雅草 Lito
 - **独立页**：https://www.youyacao.cn/products/lito
-- **介绍**：Windows 轻量办公软件 v1.1.0（开源）。纯本地 Word / Excel / PPT，不联网、不上传、不登录、无广告。当前站点最新主推。
+- **介绍**：Windows 轻量办公软件 v1.1.0（开源）。纯本地 Word / Excel / PPT，打开即用，不联网、不上传、不登录、无广告。支持文档编辑、表格计算和幻灯片导出。当前站点最新主推。
 - **下载**：蓝奏云 https://youyacao.lanzouq.com/icZai4l8zzrg ；百度网盘 https://pan.baidu.com/s/1f_IhJrpQ9oELe_n8gFN_XA?pwd=hrn9 （提取码 hrn9）；安装包 `YouyacaoLito-Setup-1.1.0.exe`
 
 ### 2. 优雅草游戏工作室

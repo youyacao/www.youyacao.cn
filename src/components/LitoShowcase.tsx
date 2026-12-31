@@ -8,10 +8,10 @@ import {
 } from "@/lib/lito";
 
 const HIGHLIGHTS = [
-  "纯本地 Word / Excel / PPT，不联网、不上传、不登录",
-  "无广告、无捆绑、无账号，打开即用",
+  "纯本地 Word / Excel / PPT，打开即用",
+  "支持文档编辑、表格计算、幻灯片修改与导出",
+  "无广告、无捆绑、无账号，文件只留在本机",
   "官方下载提供蓝奏云与百度网盘，安装包 " + LITO_SETUP_FILENAME,
-  "源码已开源，可自行审阅",
 ];
 
 /** 首页 / 产品页主推：优雅草 Lito */
@@ -29,7 +29,7 @@ export default function LitoShowcase() {
               优雅草 Lito
             </h2>
             <p className="text-tech-muted-light text-sm md:text-base mt-3 leading-relaxed">
-              Windows 轻量办公三件套。没有云，没有广告，没有账号。文件只留在你自己的电脑上。
+              Windows 轻量办公三件套。支持 Word、Excel、PPT，启动快、无广告、不用登录，文件只留在你自己的电脑上。
               先看产品介绍，再从蓝奏云或百度网盘下载官方安装包。
             </p>
             <ul className="mt-4 space-y-1.5 text-sm text-tech-muted-light">
